@@ -66,7 +66,7 @@ msgstr "{learned} / {words} 語 覚えた"
 msgid "{learned} learned"
 msgstr "{learned}語 覚えた"
 
-#: app/components/quiz/SubmitBar.tsx:59
+#: app/components/quiz/SubmitBar.tsx:61
 msgid "{left, plural, one {# question is unanswered. Submit anyway?} other {# questions are unanswered. Submit anyway?}}"
 msgstr "{left, plural, other {未回答が#問あります。提出しますか？}}"
 
@@ -82,7 +82,7 @@ msgstr "この章であと {left} 語（全 {words} 語）· {togo}"
 msgid "{left} of {words} words in this lesson still to learn · {togo}"
 msgstr "このレッスンであと {left} 語（全 {words} 語）· {togo}"
 
-#: app/components/quiz/SubmitBar.tsx:28
+#: app/components/quiz/SubmitBar.tsx:30
 msgid "{left} unanswered"
 msgstr "未回答 {left}問"
 
@@ -274,7 +274,7 @@ msgstr "アカウント"
 msgid "Again"
 msgstr "もう一度"
 
-#: app/components/quiz/SubmitBar.tsx:28
+#: app/components/quiz/SubmitBar.tsx:30
 msgid "All answered"
 msgstr "すべて回答済み"
 
@@ -308,7 +308,7 @@ msgstr "回答済み"
 msgid "Answered {answered} / {total}"
 msgstr "回答済み {answered} / {total}"
 
-#: app/components/quiz/SubmitBar.tsx:50
+#: app/components/quiz/SubmitBar.tsx:52
 msgid "Answered {done} / {total}"
 msgstr "回答済み {done} / {total}"
 
@@ -372,7 +372,7 @@ msgstr "不合格"
 msgid "Best"
 msgstr "最高"
 
-#: app/components/quiz/QuestionCard.tsx:45
+#: app/components/quiz/QuestionCard.tsx:48
 msgid "Blank （{num}） in the passage"
 msgstr "文章中の（{num}）に入るもの"
 
@@ -753,7 +753,7 @@ msgid "Kanji reading"
 msgstr "漢字読み"
 
 #: app/components/quiz/CheckSection.tsx:56
-#: app/components/quiz/SubmitBar.tsx:67
+#: app/components/quiz/SubmitBar.tsx:69
 msgid "Keep answering"
 msgstr "解答を続ける"
 
@@ -987,7 +987,7 @@ msgstr "その他"
 msgid "Page not found"
 msgstr "ページが見つかりません"
 
-#: app/components/quiz/question-nav/QuestionGrid.tsx:58
+#: app/components/quiz/question-nav/QuestionGrid.tsx:66
 #: app/components/quiz/Section.tsx:44
 #: app/components/results/section-review/index.tsx:18
 #: app/components/welcome/ExamSections.tsx:57
@@ -999,7 +999,7 @@ msgstr "問題{no}"
 msgid "Part {no} checked"
 msgstr "問題{no}の採点結果"
 
-#: app/components/quiz/QuestionCard.tsx:94
+#: app/components/quiz/QuestionCard.tsx:97
 msgid "Passage （{num}）"
 msgstr "文章（{num}）"
 
@@ -1061,19 +1061,19 @@ msgstr "「{piece}」を{zone}に置きました。"
 msgid "Put 4 pieces in order, and choose the one that goes in ★."
 msgstr "4つの言葉を並べかえて、★に入るものを選びます。"
 
-#: app/components/quiz/question-nav/QuestionGrid.tsx:74
+#: app/components/quiz/question-nav/QuestionGrid.tsx:82
 msgid "Question {num} (answered)"
 msgstr "問題{num}（回答済み）"
 
-#: app/components/quiz/question-nav/QuestionGrid.tsx:76
+#: app/components/quiz/question-nav/QuestionGrid.tsx:84
 msgid "Question {num} (correct)"
 msgstr "問題{num}（正解）"
 
-#: app/components/quiz/question-nav/QuestionGrid.tsx:75
+#: app/components/quiz/question-nav/QuestionGrid.tsx:83
 msgid "Question {num} (unanswered)"
 msgstr "問題{num}（未回答）"
 
-#: app/components/quiz/question-nav/QuestionGrid.tsx:77
+#: app/components/quiz/question-nav/QuestionGrid.tsx:85
 msgid "Question {num} (wrong)"
 msgstr "問題{num}（不正解）"
 
@@ -1388,12 +1388,12 @@ msgstr "個別の内容を、一般的な主張にまで広げています。"
 msgid "Subject"
 msgstr "科目"
 
-#: app/components/quiz/SubmitBar.tsx:34
-#: app/components/quiz/SubmitBar.tsx:66
+#: app/components/quiz/SubmitBar.tsx:36
+#: app/components/quiz/SubmitBar.tsx:68
 msgid "Submit"
 msgstr "提出する"
 
-#: app/components/quiz/SubmitBar.tsx:34
+#: app/components/quiz/SubmitBar.tsx:36
 msgid "Submitting…"
 msgstr "提出中…"
 
@@ -1625,7 +1625,7 @@ msgstr "統合理解"
 msgid "Unanswered"
 msgstr "未回答"
 
-#: app/components/quiz/SubmitBar.tsx:65
+#: app/components/quiz/SubmitBar.tsx:67
 msgid "Unanswered questions count as wrong."
 msgstr "未回答の問題は不正解になります。"
 

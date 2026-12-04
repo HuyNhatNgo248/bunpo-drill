@@ -66,7 +66,7 @@ msgstr "{learned} / {words} learned"
 msgid "{learned} learned"
 msgstr "{learned} learned"
 
-#: app/components/quiz/SubmitBar.tsx:59
+#: app/components/quiz/SubmitBar.tsx:61
 msgid "{left, plural, one {# question is unanswered. Submit anyway?} other {# questions are unanswered. Submit anyway?}}"
 msgstr "{left, plural, one {# question is unanswered. Submit anyway?} other {# questions are unanswered. Submit anyway?}}"
 
@@ -82,7 +82,7 @@ msgstr "{left} of {words} words in this chapter still to learn · {togo}"
 msgid "{left} of {words} words in this lesson still to learn · {togo}"
 msgstr "{left} of {words} words in this lesson still to learn · {togo}"
 
-#: app/components/quiz/SubmitBar.tsx:28
+#: app/components/quiz/SubmitBar.tsx:30
 msgid "{left} unanswered"
 msgstr "{left} unanswered"
 
@@ -274,7 +274,7 @@ msgstr "Account"
 msgid "Again"
 msgstr "Again"
 
-#: app/components/quiz/SubmitBar.tsx:28
+#: app/components/quiz/SubmitBar.tsx:30
 msgid "All answered"
 msgstr "All answered"
 
@@ -308,7 +308,7 @@ msgstr "Answered"
 msgid "Answered {answered} / {total}"
 msgstr "Answered {answered} / {total}"
 
-#: app/components/quiz/SubmitBar.tsx:50
+#: app/components/quiz/SubmitBar.tsx:52
 msgid "Answered {done} / {total}"
 msgstr "Answered {done} / {total}"
 
@@ -372,7 +372,7 @@ msgstr "Below the pass line"
 msgid "Best"
 msgstr "Best"
 
-#: app/components/quiz/QuestionCard.tsx:45
+#: app/components/quiz/QuestionCard.tsx:48
 msgid "Blank （{num}） in the passage"
 msgstr "Blank （{num}） in the passage"
 
@@ -753,7 +753,7 @@ msgid "Kanji reading"
 msgstr "Kanji reading"
 
 #: app/components/quiz/CheckSection.tsx:56
-#: app/components/quiz/SubmitBar.tsx:67
+#: app/components/quiz/SubmitBar.tsx:69
 msgid "Keep answering"
 msgstr "Keep answering"
 
@@ -987,7 +987,7 @@ msgstr "Other tests"
 msgid "Page not found"
 msgstr "Page not found"
 
-#: app/components/quiz/question-nav/QuestionGrid.tsx:58
+#: app/components/quiz/question-nav/QuestionGrid.tsx:66
 #: app/components/quiz/Section.tsx:44
 #: app/components/results/section-review/index.tsx:18
 #: app/components/welcome/ExamSections.tsx:57
@@ -999,7 +999,7 @@ msgstr "Part {no}"
 msgid "Part {no} checked"
 msgstr "Part {no} checked"
 
-#: app/components/quiz/QuestionCard.tsx:94
+#: app/components/quiz/QuestionCard.tsx:97
 msgid "Passage （{num}）"
 msgstr "Passage （{num}）"
 
@@ -1061,19 +1061,19 @@ msgstr "Put “{piece}” in {zone}."
 msgid "Put 4 pieces in order, and choose the one that goes in ★."
 msgstr "Put 4 pieces in order, and choose the one that goes in ★."
 
-#: app/components/quiz/question-nav/QuestionGrid.tsx:74
+#: app/components/quiz/question-nav/QuestionGrid.tsx:82
 msgid "Question {num} (answered)"
 msgstr "Question {num} (answered)"
 
-#: app/components/quiz/question-nav/QuestionGrid.tsx:76
+#: app/components/quiz/question-nav/QuestionGrid.tsx:84
 msgid "Question {num} (correct)"
 msgstr "Question {num} (correct)"
 
-#: app/components/quiz/question-nav/QuestionGrid.tsx:75
+#: app/components/quiz/question-nav/QuestionGrid.tsx:83
 msgid "Question {num} (unanswered)"
 msgstr "Question {num} (unanswered)"
 
-#: app/components/quiz/question-nav/QuestionGrid.tsx:77
+#: app/components/quiz/question-nav/QuestionGrid.tsx:85
 msgid "Question {num} (wrong)"
 msgstr "Question {num} (wrong)"
 
@@ -1388,12 +1388,12 @@ msgstr "Stretches a specific point into a general claim."
 msgid "Subject"
 msgstr "Subject"
 
-#: app/components/quiz/SubmitBar.tsx:34
-#: app/components/quiz/SubmitBar.tsx:66
+#: app/components/quiz/SubmitBar.tsx:36
+#: app/components/quiz/SubmitBar.tsx:68
 msgid "Submit"
 msgstr "Submit"
 
-#: app/components/quiz/SubmitBar.tsx:34
+#: app/components/quiz/SubmitBar.tsx:36
 msgid "Submitting…"
 msgstr "Submitting…"
 
@@ -1625,7 +1625,7 @@ msgstr "Two texts compared"
 msgid "Unanswered"
 msgstr "Unanswered"
 
-#: app/components/quiz/SubmitBar.tsx:65
+#: app/components/quiz/SubmitBar.tsx:67
 msgid "Unanswered questions count as wrong."
 msgstr "Unanswered questions count as wrong."
 
