@@ -25,6 +25,14 @@ export function gradedMarks(sections: ResultSection[]) {
   return (id: string): QuestionMark => (right.has(id) ? "correct" : "wrong");
 }
 
+/** A quiz under way with some parts checked: a checked question shows right or wrong, the rest answered or not. */
+export const CHECKED_MARKS: QuestionMark[] = ["answered", "unanswered", "correct", "wrong"];
+export function checkedMarks(answered: Set<string>, checks: Record<number, ResultSection>) {
+  const graded = gradedMarks(Object.values(checks));
+  const inChecked = new Set(Object.values(checks).flatMap((s) => s.groups.flatMap((g) => g.questions.map((q) => q.id))));
+  return (id: string): QuestionMark => (inChecked.has(id) ? graded(id) : answeredMarks(answered)(id));
+}
+
 const MARK_STYLES: Record<QuestionMark, string> = {
   answered: "border-indigo bg-indigo text-indigo-foreground hover:bg-indigo-hover",
   unanswered: "border-border bg-card text-subtle-foreground hover:bg-muted",

@@ -15,7 +15,7 @@ import { takeLocalDraft } from "./helpers/localDraft";
 import { useAutosave } from "./hooks/useAutosave";
 import { useReadingTimer } from "./hooks/useReadingTimer";
 import { QuestionNav } from "./question-nav";
-import { ANSWER_MARKS, answeredMarks } from "./question-nav/QuestionGrid";
+import { CHECKED_MARKS, checkedMarks } from "./question-nav/QuestionGrid";
 import { Section } from "./Section";
 import { SubmitBar } from "./SubmitBar";
 
@@ -132,8 +132,8 @@ export function Quiz({
         <div className="flex flex-col gap-3.5 md:gap-5 lg:grid lg:grid-cols-quiz lg:items-start lg:gap-6">
           <QuestionNav
             sections={quiz.sections}
-            markOf={answeredMarks(answeredIds)}
-            marks={ANSWER_MARKS}
+            markOf={checkedMarks(answeredIds, checks)}
+            marks={CHECKED_MARKS}
             className="hidden lg:sticky lg:top-24 lg:flex"
           />
 
@@ -154,6 +154,7 @@ export function Quiz({
             <SubmitBar
               sections={quiz.sections}
               answered={answeredIds}
+              checks={checks}
               left={left}
               error={error}
               onSubmit={send}

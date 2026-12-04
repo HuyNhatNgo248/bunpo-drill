@@ -2,8 +2,8 @@ import { Plural, useLingui } from "@lingui/react/macro";
 import { useNavigation } from "react-router";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { Button } from "~/components/ui/button";
-import type { QuizSection } from "~/lib/views";
-import { ANSWER_MARKS, answeredMarks } from "./question-nav/QuestionGrid";
+import type { QuizSection, ResultSection } from "~/lib/views";
+import { CHECKED_MARKS, checkedMarks } from "./question-nav/QuestionGrid";
 import { QuestionSheet } from "./question-nav/QuestionSheet";
 
 /**
@@ -13,12 +13,14 @@ import { QuestionSheet } from "./question-nav/QuestionSheet";
 export function SubmitBar({
   sections,
   answered,
+  checks,
   left,
   error,
   onSubmit,
 }: {
   sections: QuizSection[];
   answered: Set<string>;
+  checks: Record<number, ResultSection>;
   left: number;
   error?: string;
   onSubmit: () => void;
@@ -44,8 +46,8 @@ export function SubmitBar({
       )}
       <QuestionSheet
         sections={sections}
-        markOf={answeredMarks(answered)}
-        marks={ANSWER_MARKS}
+        markOf={checkedMarks(answered, checks)}
+        marks={CHECKED_MARKS}
         status={status}
         summary={t`Answered ${done} / ${total}`}
         className="lg:hidden"

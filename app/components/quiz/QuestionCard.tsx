@@ -30,10 +30,13 @@ export const QuestionCard = memo(function QuestionCard({
       tabIndex={-1}
       className={cn(
         "flex flex-col gap-3 p-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/40 md:gap-4 md:p-5",
-        // A jump lands a passage question 12px below the pinned passage (top-16 / md:top-24).
-        question.type === "passage" || isReading(question)
+        // A jump lands a passage question 12px below the pinned passage (top-16 / md:top-24). A reading passage is
+        // pinned on desktop only, so on a phone its questions land like any other.
+        question.type === "passage"
           ? "scroll-mt-passage md:scroll-mt-passage-desktop"
-          : "scroll-mt-20 md:scroll-mt-24",
+          : isReading(question)
+            ? "scroll-mt-20 md:scroll-mt-passage-desktop"
+            : "scroll-mt-20 md:scroll-mt-24",
       )}
     >
       <div className="flex items-center gap-2 md:gap-2.5">
