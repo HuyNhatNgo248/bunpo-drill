@@ -35,7 +35,6 @@ msgid "{again} needed again"
 msgstr "もう一度 {again}枚"
 
 #: app/components/home/test-list/NextTest.tsx:32
-#: app/components/home/test-list/TestRow.tsx:43
 #: app/components/home/test-list/TestTile.tsx:19
 #: app/components/reading/SetRow.tsx:40
 msgid "{answered} / {total} answered"
@@ -69,10 +68,6 @@ msgstr "{learned}語 覚えた"
 #: app/components/quiz/SubmitBar.tsx:61
 msgid "{left, plural, one {# question is unanswered. Submit anyway?} other {# questions are unanswered. Submit anyway?}}"
 msgstr "{left, plural, other {未回答が#問あります。提出しますか？}}"
-
-#: app/components/home/test-list/WeekReview.tsx:24
-msgid "{left} / {total} left"
-msgstr "残り {left} / {total}"
 
 #: app/components/flashcards/index.tsx:78
 msgid "{left} of {words} words in this chapter still to learn · {togo}"
@@ -135,7 +130,6 @@ msgid "{total, plural, one {# card} other {# cards}}"
 msgstr "{total, plural, other {#枚}}"
 
 #: app/components/home/test-list/NextTest.tsx:26
-#: app/components/home/test-list/TestRow.tsx:50
 #: app/components/quiz/index.tsx:99
 #: app/components/reading/SetRow.tsx:48
 #: app/components/reading/SetRow.tsx:76
@@ -364,7 +358,7 @@ msgstr "テスト一覧に戻る"
 msgid "Back to the tests"
 msgstr "テストに戻る"
 
-#: app/components/home/test-list/index.tsx:29
+#: app/components/home/test-list/index.tsx:25
 msgid "Below the pass line"
 msgstr "不合格"
 
@@ -489,7 +483,6 @@ msgid "Close"
 msgstr "閉じる"
 
 #: app/components/home/test-list/NextTest.tsx:39
-#: app/components/home/test-list/TestRow.tsx:65
 #: app/components/reading/SetRow.tsx:71
 msgid "Continue"
 msgstr "続きから"
@@ -666,10 +659,6 @@ msgstr "文法形式の判断"
 msgid "Grammar in a passage"
 msgstr "文章の文法"
 
-#: app/components/home/test-list/WeekReview.tsx:24
-msgid "Grammar to review"
-msgstr "要復習の文法"
-
 #: app/components/results/ReviewCard.tsx:25
 msgid "Grammar worth reviewing"
 msgstr "復習におすすめの文法"
@@ -706,7 +695,7 @@ msgstr "{sent} のアカウントがあれば、リンクを送りました。�
 msgid "If you didn't ask for this, ignore this email. Your password won't change."
 msgstr "心当たりがない場合は、このメールを無視してください。パスワードは変わりません。"
 
-#: app/components/home/test-list/index.tsx:27
+#: app/components/home/test-list/index.tsx:23
 #: app/components/home/test-list/NextTest.tsx:19
 #: app/components/reading/GroupList.tsx:93
 msgid "In progress"
@@ -946,7 +935,7 @@ msgstr "日本語能力試験（JLPT）の公式サービスではありませ�
 msgid "Not learned yet. Study them again now, or they come back after the new cards."
 msgstr "まだ覚えていません。今すぐもう一度学ぶか、新しいカードのあとにまた出ます。"
 
-#: app/components/home/test-list/index.tsx:26
+#: app/components/home/test-list/index.tsx:22
 #: app/components/home/test-list/TestTile.tsx:19
 msgid "Not taken"
 msgstr "未受験"
@@ -979,10 +968,6 @@ msgstr "もう一度"
 msgid "Open the link below and choose a new password. The link works for one hour, and only once."
 msgstr "下のリンクを開いて、新しいパスワードを決めてください。リンクは1時間有効で、一度だけ使えます。"
 
-#: app/components/home/test-list/index.tsx:67
-msgid "Other tests"
-msgstr "その他"
-
 #: app/lib/errors.ts:45
 msgid "Page not found"
 msgstr "ページが見つかりません"
@@ -1003,7 +988,7 @@ msgstr "問題{no}の採点結果"
 msgid "Passage （{num}）"
 msgstr "文章（{num}）"
 
-#: app/components/home/test-list/index.tsx:28
+#: app/components/home/test-list/index.tsx:24
 msgid "Passed"
 msgstr "合格"
 
@@ -1217,7 +1202,6 @@ msgstr "進捗をリセットしますか？"
 msgid "Reset your password"
 msgstr "パスワードの再設定"
 
-#: app/components/home/test-list/TestRow.tsx:65
 #: app/components/kanji/chapter-list/QuizRow.tsx:30
 #: app/components/reading/SetRow.tsx:66
 #: app/components/results/index.tsx:34
@@ -1363,7 +1347,6 @@ msgid "Sounds sensible, but the passage never says it."
 msgstr "もっともらしいですが、本文には書かれていません。"
 
 #: app/components/home/test-list/NextTest.tsx:39
-#: app/components/home/test-list/TestRow.tsx:65
 #: app/components/kanji/chapter-list/QuizRow.tsx:34
 #: app/components/quiz/index.tsx:121
 #: app/components/reading/SetRow.tsx:78
@@ -1426,10 +1409,6 @@ msgstr "テスト名"
 #: app/lib/errors.ts:31
 msgid "Test not found"
 msgstr "テストが見つかりません"
-
-#: app/components/home/test-list/index.tsx:67
-msgid "Tests"
-msgstr "テスト"
 
 #: app/lib/users.ts:14
 msgid "That email address doesn't look right."
@@ -1576,7 +1555,7 @@ msgstr "時間 {time}、目標 {goal}"
 msgid "To do"
 msgstr "未完了"
 
-#: app/components/layout/header/ThemeToggle.tsx:20
+#: app/components/layout/header/ThemeToggle.tsx:25
 msgid "Toggle dark mode"
 msgstr "ダークモードを切り替える"
 

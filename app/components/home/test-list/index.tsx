@@ -3,25 +3,21 @@ import { InfoLink } from "~/components/info/InfoLink";
 import { cn } from "~/lib/utils";
 import type { TestSummary } from "~/lib/views";
 import { Figures } from "./Figures";
-import { reviewList } from "./helpers/reviewList";
 import { seriesList } from "./helpers/seriesList";
 import { NextTest } from "./NextTest";
 import { SeriesBoard } from "./SeriesBoard";
-import { TestRow } from "./TestRow";
-import { WeekReview } from "./WeekReview";
 
 /**
  * A level's `tests` (at least one) under 総合: the test to take next (the one under way, else the first not taken) beside
- * how the tests went; then each series (tests named alike but for a number) as a board of tiles, the other tests as rows,
- * and the grammar of the 文法ノート that any test got wrong. The server sends the tests in order.
+ * how the tests went; then each series (tests named alike but for a number) as a board of tiles. The server sends the
+ * tests in order.
  */
 export function TestList({ tests, isAdmin = false }: { tests: TestSummary[]; isAdmin?: boolean }) {
   const { t } = useLingui();
-  const { series, rest } = seriesList(tests);
+  const { series } = seriesList(tests);
   // In the order the page shows them, so "next" is the first tile or row left to take.
-  const shown = [...series.flatMap((one) => one.tests.map(({ test }) => test)), ...rest];
+  const shown = series.flatMap((one) => one.tests.map(({ test }) => test));
   const next = shown.find((test) => !test.result && test.answered !== null) ?? shown.find((test) => !test.result);
-  const review = reviewList(tests);
   const legend = [
     { label: t`Not taken`, swatch: "bg-card" },
     { label: t`In progress`, swatch: "border-primary-border bg-primary-soft" },
@@ -60,20 +56,6 @@ export function TestList({ tests, isAdmin = false }: { tests: TestSummary[]; isA
       {series.map((one) => (
         <SeriesBoard key={one.name} series={one} isAdmin={isAdmin} />
       ))}
-      {rest.length > 0 && (
-        <section aria-labelledby="tests-rest" className="flex flex-col gap-2.5">
-          {/* Named only beside series; alone, they are simply the tests. */}
-          <h3 id="tests-rest" className={cn("text-caption font-semibold text-subtle-foreground", series.length === 0 && "sr-only")}>
-            {series.length > 0 ? t`Other tests` : t`Tests`}
-          </h3>
-          <ul className="grid overflow-hidden rounded-xl border bg-card md:grid-cols-2">
-            {rest.map((test) => (
-              <TestRow key={test.id} test={test} isAdmin={isAdmin} />
-            ))}
-          </ul>
-        </section>
-      )}
-      {review.length > 0 && <WeekReview items={review} />}
     </section>
   );
 }

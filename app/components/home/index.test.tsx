@@ -10,11 +10,11 @@ import { Home } from ".";
 
 const TAKEN = buildTestSummary({
   id: "20261027-aaaaaa",
-  title: "第1週 1日目",
+  title: "第1〜8週 総合 1",
   result: { score: 2, total: 3, percent: 67 },
 });
 
-const NOT_TAKEN = buildTestSummary({ id: "20261027-bbbbbb", title: "第2週 1日目" });
+const NOT_TAKEN = buildTestSummary({ id: "20261027-bbbbbb", title: "第1〜8週 総合 2" });
 
 /** The home page at `url`, with the API routes that its fetchers reach. */
 function renderHome(
@@ -56,20 +56,20 @@ describe("Home", () => {
 
   describe("renaming or deleting a test", () => {
     it("opens no menu for a user who is not the admin", async () => {
-      renderHome([NOT_TAKEN]);
+      renderHome([TAKEN, NOT_TAKEN]);
 
-      await userEvent.pointer({ keys: "[MouseRight]", target: within(await screen.findByRole("listitem")).getByRole("link", { name: /第2週 1日目/ }) });
+      await userEvent.pointer({ keys: "[MouseRight]", target: await screen.findByRole("link", { name: "第1〜8週 総合 2 Not taken" }) });
 
       expect(screen.queryByRole("menuitem", { name: "Delete" })).toBeNull();
     });
 
     it("lets the admin rename a test from its right-click menu", async () => {
-      const requests = renderHome([NOT_TAKEN], { isAdmin: true });
+      const requests = renderHome([TAKEN, NOT_TAKEN], { isAdmin: true });
 
-      await userEvent.pointer({ keys: "[MouseRight]", target: within(await screen.findByRole("listitem")).getByRole("link", { name: /第2週 1日目/ }) });
+      await userEvent.pointer({ keys: "[MouseRight]", target: await screen.findByRole("link", { name: "第1〜8週 総合 2 Not taken" }) });
       await userEvent.click(await screen.findByRole("menuitem", { name: "Rename" }));
       const name = within(screen.getByRole("dialog", { name: "Rename the test" })).getByRole("textbox", { name: "Test name" });
-      expect(name).toHaveValue("第2週 1日目");
+      expect(name).toHaveValue("第1〜8週 総合 2");
       await userEvent.clear(name);
       await userEvent.type(name, "第2週 まとめ");
       await userEvent.click(screen.getByRole("button", { name: "Save" }));
@@ -78,9 +78,9 @@ describe("Home", () => {
     });
 
     it("lets the admin delete a test from its right-click menu, after asking", async () => {
-      const requests = renderHome([NOT_TAKEN], { isAdmin: true });
+      const requests = renderHome([TAKEN, NOT_TAKEN], { isAdmin: true });
 
-      await userEvent.pointer({ keys: "[MouseRight]", target: within(await screen.findByRole("listitem")).getByRole("link", { name: /第2週 1日目/ }) });
+      await userEvent.pointer({ keys: "[MouseRight]", target: await screen.findByRole("link", { name: "第1〜8週 総合 2 Not taken" }) });
       await userEvent.click(await screen.findByRole("menuitem", { name: "Delete" }));
       expect(requests).toEqual([]);
       await userEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Delete" }));

@@ -35,7 +35,6 @@ msgid "{again} needed again"
 msgstr "{again} needed again"
 
 #: app/components/home/test-list/NextTest.tsx:32
-#: app/components/home/test-list/TestRow.tsx:43
 #: app/components/home/test-list/TestTile.tsx:19
 #: app/components/reading/SetRow.tsx:40
 msgid "{answered} / {total} answered"
@@ -69,10 +68,6 @@ msgstr "{learned} learned"
 #: app/components/quiz/SubmitBar.tsx:61
 msgid "{left, plural, one {# question is unanswered. Submit anyway?} other {# questions are unanswered. Submit anyway?}}"
 msgstr "{left, plural, one {# question is unanswered. Submit anyway?} other {# questions are unanswered. Submit anyway?}}"
-
-#: app/components/home/test-list/WeekReview.tsx:24
-msgid "{left} / {total} left"
-msgstr "{left} / {total} left"
 
 #: app/components/flashcards/index.tsx:78
 msgid "{left} of {words} words in this chapter still to learn · {togo}"
@@ -135,7 +130,6 @@ msgid "{total, plural, one {# card} other {# cards}}"
 msgstr "{total, plural, one {# card} other {# cards}}"
 
 #: app/components/home/test-list/NextTest.tsx:26
-#: app/components/home/test-list/TestRow.tsx:50
 #: app/components/quiz/index.tsx:99
 #: app/components/reading/SetRow.tsx:48
 #: app/components/reading/SetRow.tsx:76
@@ -364,7 +358,7 @@ msgstr "Back to the mock tests"
 msgid "Back to the tests"
 msgstr "Back to the tests"
 
-#: app/components/home/test-list/index.tsx:29
+#: app/components/home/test-list/index.tsx:25
 msgid "Below the pass line"
 msgstr "Below the pass line"
 
@@ -489,7 +483,6 @@ msgid "Close"
 msgstr "Close"
 
 #: app/components/home/test-list/NextTest.tsx:39
-#: app/components/home/test-list/TestRow.tsx:65
 #: app/components/reading/SetRow.tsx:71
 msgid "Continue"
 msgstr "Continue"
@@ -666,10 +659,6 @@ msgstr "Grammar form"
 msgid "Grammar in a passage"
 msgstr "Grammar in a passage"
 
-#: app/components/home/test-list/WeekReview.tsx:24
-msgid "Grammar to review"
-msgstr "Grammar to review"
-
 #: app/components/results/ReviewCard.tsx:25
 msgid "Grammar worth reviewing"
 msgstr "Grammar worth reviewing"
@@ -706,7 +695,7 @@ msgstr "If there's an account for {sent}, we sent the link. It works for one hou
 msgid "If you didn't ask for this, ignore this email. Your password won't change."
 msgstr "If you didn't ask for this, ignore this email. Your password won't change."
 
-#: app/components/home/test-list/index.tsx:27
+#: app/components/home/test-list/index.tsx:23
 #: app/components/home/test-list/NextTest.tsx:19
 #: app/components/reading/GroupList.tsx:93
 msgid "In progress"
@@ -946,7 +935,7 @@ msgstr "Not an official JLPT service. For exam dates and registration, see <0>jl
 msgid "Not learned yet. Study them again now, or they come back after the new cards."
 msgstr "Not learned yet. Study them again now, or they come back after the new cards."
 
-#: app/components/home/test-list/index.tsx:26
+#: app/components/home/test-list/index.tsx:22
 #: app/components/home/test-list/TestTile.tsx:19
 msgid "Not taken"
 msgstr "Not taken"
@@ -979,10 +968,6 @@ msgstr "Once more"
 msgid "Open the link below and choose a new password. The link works for one hour, and only once."
 msgstr "Open the link below and choose a new password. The link works for one hour, and only once."
 
-#: app/components/home/test-list/index.tsx:67
-msgid "Other tests"
-msgstr "Other tests"
-
 #: app/lib/errors.ts:45
 msgid "Page not found"
 msgstr "Page not found"
@@ -1003,7 +988,7 @@ msgstr "Part {no} checked"
 msgid "Passage （{num}）"
 msgstr "Passage （{num}）"
 
-#: app/components/home/test-list/index.tsx:28
+#: app/components/home/test-list/index.tsx:24
 msgid "Passed"
 msgstr "Passed"
 
@@ -1217,7 +1202,6 @@ msgstr "Reset progress?"
 msgid "Reset your password"
 msgstr "Reset your password"
 
-#: app/components/home/test-list/TestRow.tsx:65
 #: app/components/kanji/chapter-list/QuizRow.tsx:30
 #: app/components/reading/SetRow.tsx:66
 #: app/components/results/index.tsx:34
@@ -1363,7 +1347,6 @@ msgid "Sounds sensible, but the passage never says it."
 msgstr "Sounds sensible, but the passage never says it."
 
 #: app/components/home/test-list/NextTest.tsx:39
-#: app/components/home/test-list/TestRow.tsx:65
 #: app/components/kanji/chapter-list/QuizRow.tsx:34
 #: app/components/quiz/index.tsx:121
 #: app/components/reading/SetRow.tsx:78
@@ -1426,10 +1409,6 @@ msgstr "Test name"
 #: app/lib/errors.ts:31
 msgid "Test not found"
 msgstr "Test not found"
-
-#: app/components/home/test-list/index.tsx:67
-msgid "Tests"
-msgstr "Tests"
 
 #: app/lib/users.ts:14
 msgid "That email address doesn't look right."
@@ -1576,7 +1555,7 @@ msgstr "Time {time}, target {goal}"
 msgid "To do"
 msgstr "To do"
 
-#: app/components/layout/header/ThemeToggle.tsx:20
+#: app/components/layout/header/ThemeToggle.tsx:25
 msgid "Toggle dark mode"
 msgstr "Toggle dark mode"
 
