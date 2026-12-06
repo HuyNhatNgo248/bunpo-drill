@@ -262,9 +262,9 @@ msgstr "ユーザー名に「@」は使えません。"
 
 #: app/components/account/index.tsx:19
 #: app/components/account/index.tsx:22
-#: app/components/layout/header/index.tsx:39
-#: app/components/layout/header/index.tsx:45
-#: app/components/layout/header/index.tsx:61
+#: app/components/layout/header/index.tsx:41
+#: app/components/layout/header/index.tsx:47
+#: app/components/layout/header/index.tsx:63
 #: app/routes/account.tsx:11
 msgid "Account"
 msgstr "アカウント"
@@ -355,7 +355,7 @@ msgid "Back to sign in"
 msgstr "ログインに戻る"
 
 #: app/components/error-pages/ErrorPage.tsx:45
-#: app/components/layout/header/index.tsx:29
+#: app/components/layout/header/index.tsx:30
 #: app/components/results/Actions.tsx:63
 msgid "Back to the mock tests"
 msgstr "テスト一覧に戻る"
@@ -512,7 +512,7 @@ msgstr "正解！"
 msgid "Couldn't save a word as learned. Check your connection."
 msgstr "「覚えた」を保存できませんでした。接続を確認してください。"
 
-#: app/components/layout/header/index.tsx:74
+#: app/components/layout/header/index.tsx:76
 #: app/components/login/LoginForm.tsx:69
 #: app/components/results/Actions.tsx:28
 #: app/components/welcome/index.tsx:52
@@ -1324,7 +1324,7 @@ msgstr "答えを見る"
 msgid "Show the question"
 msgstr "表に戻す"
 
-#: app/components/layout/header/index.tsx:67
+#: app/components/layout/header/index.tsx:69
 #: app/components/login/index.tsx:19
 #: app/components/login/LoginForm.tsx:69
 #: app/components/welcome/index.tsx:57
@@ -1333,7 +1333,7 @@ msgid "Sign in"
 msgstr "ログイン"
 
 #: app/components/account/index.tsx:29
-#: app/components/layout/header/index.tsx:54
+#: app/components/layout/header/index.tsx:56
 msgid "Sign out"
 msgstr "ログアウト"
 
@@ -1575,6 +1575,10 @@ msgstr "時間 {time}、目標 {goal}"
 #: app/components/reading/GroupList.tsx:94
 msgid "To do"
 msgstr "未完了"
+
+#: app/components/layout/header/ThemeToggle.tsx:20
+msgid "Toggle dark mode"
+msgstr "ダークモードを切り替える"
 
 #: app/components/kanji/chapter-list/index.tsx:28
 msgid "Topics"

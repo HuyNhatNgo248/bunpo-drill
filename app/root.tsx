@@ -28,6 +28,9 @@ export const links: Route.LinksFunction = () => [
 const JP_FONT_CSS = "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&display=swap";
 const loadJpFont = `addEventListener("load",()=>document.head.append(Object.assign(document.createElement("link"),{rel:"stylesheet",href:"${JP_FONT_CSS}"})))`;
 
+// Runs before first paint, so a dark page never flashes light: the saved choice, else the system setting.
+const setTheme = `try{var t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}`;
+
 /** The language of the cookie, for the meta() of every route: meta() cannot read the request. */
 export function loader({ request }: Route.LoaderArgs) {
   return { locale: localeFromCookie(request.headers.get("Cookie")) };
@@ -40,10 +43,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   // entry.server and entry.client wrap the router in the catalog of the cookie's language.
   const { i18n } = useLingui();
   return (
-    <html lang={i18n.locale}>
+    <html lang={i18n.locale} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script dangerouslySetInnerHTML={{ __html: setTheme }} />
         <script dangerouslySetInnerHTML={{ __html: loadJpFont }} />
         <noscript>
           <link rel="stylesheet" href={JP_FONT_CSS} />

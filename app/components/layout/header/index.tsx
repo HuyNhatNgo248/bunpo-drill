@@ -5,6 +5,7 @@ import { Button } from "~/components/ui/button";
 import { Separator } from "~/components/ui/separator";
 import { Brand } from "./Brand";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { ThemeToggle } from "./ThemeToggle";
 
 /**
  * Desktop: brand on the left; on the right the language switch, then Account and Sign out when `account`
@@ -35,6 +36,7 @@ export function AppHeader({
           <Brand />
           <div className="ml-auto flex items-center gap-1">
             <LanguageSwitch />
+            <ThemeToggle />
             {account && (
               <nav aria-label={t`Account`} className="flex items-center gap-1">
                 <NavSeparator />

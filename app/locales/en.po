@@ -262,9 +262,9 @@ msgstr "A username can't contain “@”."
 
 #: app/components/account/index.tsx:19
 #: app/components/account/index.tsx:22
-#: app/components/layout/header/index.tsx:39
-#: app/components/layout/header/index.tsx:45
-#: app/components/layout/header/index.tsx:61
+#: app/components/layout/header/index.tsx:41
+#: app/components/layout/header/index.tsx:47
+#: app/components/layout/header/index.tsx:63
 #: app/routes/account.tsx:11
 msgid "Account"
 msgstr "Account"
@@ -355,7 +355,7 @@ msgid "Back to sign in"
 msgstr "Back to sign in"
 
 #: app/components/error-pages/ErrorPage.tsx:45
-#: app/components/layout/header/index.tsx:29
+#: app/components/layout/header/index.tsx:30
 #: app/components/results/Actions.tsx:63
 msgid "Back to the mock tests"
 msgstr "Back to the mock tests"
@@ -512,7 +512,7 @@ msgstr "Correct!"
 msgid "Couldn't save a word as learned. Check your connection."
 msgstr "Couldn't save a word as learned. Check your connection."
 
-#: app/components/layout/header/index.tsx:74
+#: app/components/layout/header/index.tsx:76
 #: app/components/login/LoginForm.tsx:69
 #: app/components/results/Actions.tsx:28
 #: app/components/welcome/index.tsx:52
@@ -1324,7 +1324,7 @@ msgstr "Show answer"
 msgid "Show the question"
 msgstr "Show the question"
 
-#: app/components/layout/header/index.tsx:67
+#: app/components/layout/header/index.tsx:69
 #: app/components/login/index.tsx:19
 #: app/components/login/LoginForm.tsx:69
 #: app/components/welcome/index.tsx:57
@@ -1333,7 +1333,7 @@ msgid "Sign in"
 msgstr "Sign in"
 
 #: app/components/account/index.tsx:29
-#: app/components/layout/header/index.tsx:54
+#: app/components/layout/header/index.tsx:56
 msgid "Sign out"
 msgstr "Sign out"
 
@@ -1575,6 +1575,10 @@ msgstr "Time {time}, target {goal}"
 #: app/components/reading/GroupList.tsx:94
 msgid "To do"
 msgstr "To do"
+
+#: app/components/layout/header/ThemeToggle.tsx:20
+msgid "Toggle dark mode"
+msgstr "Toggle dark mode"
 
 #: app/components/kanji/chapter-list/index.tsx:28
 msgid "Topics"
