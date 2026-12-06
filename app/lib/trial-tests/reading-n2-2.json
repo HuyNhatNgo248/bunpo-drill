@@ -39,6 +39,145 @@
               "explanation": "Closed Mondays and Tuesdays instead of Mondays only: one more day off (4). Only some prices change (1), the card still works (2), and Monday stays closed (3)."
             }
           ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "電子書籍が広まり、紙の本はもう必要ないと言う人もいる。確かに、電子書籍は持ち運びに便利で、文字の大きさも自由に変えられる。だが、紙の本には、電子書籍にはない良さがあると私は思う。たとえば、読み終えた本が本棚に並んでいると、背表紙を見るだけで、その本を読んだときの気持ちがよみがえる。本は、読んでいる間だけでなく、読み終えたあとも、持ち主の記憶と結びついているのではないだろうか。"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q2",
+              "prompt": "筆者は、紙の本の良さは何だと考えているか。",
+              "choices": [
+                "持ち運びがしやすく、読む人の荷物にならないという点。",
+                "文字の大きさを、読む人の好みに合わせて変えられる点。",
+                "本棚に並べておくと、部屋の印象がよく見える点。",
+                "読んだあとも、そのときの記憶を思い出させる点。"
+              ],
+              "answerIndex": 3,
+              "kind": "主張",
+              "traps": [
+                "true-not-answer",
+                "true-not-answer",
+                "not-in-text",
+                null
+              ],
+              "evidence": "本は、読んでいる間だけでなく、読み終えたあとも、持ち主の記憶と結びついているのではないだろうか。",
+              "explanation": "Books stay tied to the owner's memories after reading: 4. 1 and 2 are merits of e-books, which the writer grants first; 3 is never said."
+            }
+          ],
+          "tip": "The writer's view is in the だが sentence; the last sentence gives the point of the example."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "利用者の皆様へ\n来月一日から、本の返却ポストの利用時間を変更いたします。これまでは二十四時間ご利用いただけましたが、夜間に雨で本がぬれる事故が相次いだため、午後九時から翌朝七時までは、ポストを閉めることにしました。この間にお持ちいただいても、お預かりできません。なお、返却期限は、ポストが閉まっている日も、これまでと同じです。期限が過ぎそうな場合は、開館時間内に窓口までお持ちください。\n市立中央図書館"
+            }
+          ],
+          "notes": [
+            {
+              "word": "相次いだ",
+              "gloss": "同じようなことが続いて起こった"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "prompt": "このお知らせの内容に合うものはどれか。",
+              "choices": [
+                "夜間にポストへ入れられた本は、翌朝に受け付けて返却とする。",
+                "ポストは、雨が降っている夜にだけ閉めることになる。",
+                "夜はポストが使えなくなるが、返却の期限は変わらない。",
+                "ポストの代わりに、夜間にも使える専用の窓口をつくる。"
+              ],
+              "answerIndex": 2,
+              "kind": "詳細",
+              "traps": [
+                "opposite",
+                "changed-detail",
+                null,
+                "not-in-text"
+              ],
+              "evidence": "返却期限は、ポストが閉まっている日も、これまでと同じです。",
+              "explanation": "The post is closed at night but the due date stays the same: 3. 1 is the opposite (nothing is accepted while it is closed); 2 changes the condition (every night, not rainy nights); 4 is not said."
+            }
+          ],
+          "lead": "以下は、ある市立図書館が出したお知らせである。",
+          "tip": "The change is in the first sentences; the 「なお」 sentence answers the one point that stays the same."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "方言は、地域の個性を表すものとして大切にされる一方で、使うと恥ずかしいと感じる人も少なくない。私も、進学で東京に出てきたころは、地元の言葉が出ないように気をつけていた。ところが、あるとき、友人に地元の言葉をまねされ、「温かい感じがする」と言われた。それ以来、私は、<u>無理に隠さなくてもよい</u>と思うようになった。方言は、直すべき欠点ではなく、その人らしさの一部として受け止められるべきものなのだろう。"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q4",
+              "prompt": "筆者が<u>無理に隠さなくてもよい</u>と思うようになったのは、なぜか。",
+              "choices": [
+                "友人に、地元の言葉は直したほうがよいと勧められたから。",
+                "友人に、地元の言葉は温かい感じがすると言われたから。",
+                "東京でも、地元の言葉を話す人が多いと気づいたから。",
+                "地元の言葉をまねされて、友人と親しくなれたから。"
+              ],
+              "answerIndex": 1,
+              "kind": "理由",
+              "traps": [
+                "opposite",
+                null,
+                "not-in-text",
+                "changed-detail"
+              ],
+              "evidence": "友人に地元の言葉をまねされ、「温かい感じがする」と言われた。",
+              "explanation": "A friend imitated the dialect and said it sounded warm: 2. 1 is the opposite; 3 is not said; 4 changes the detail (the friend's comment, not a closer friendship)."
+            }
+          ],
+          "tip": "The reason is the ところが sentence, just before the underlined part."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "私は、朝の三十分を、何もしない時間にすることにしました。以前は、起きるとすぐにスマートフォンでニュースを見たり、メールを返したりしていました。ところが、それでは、一日が始まる前から頭が疲れてしまうことに気づいたのです。今は、窓を開けて、お茶を飲むだけです。何もしない時間のおかげで、その日にやるべきことの順番を落ち着いて考えられるようになりました。予定を詰め込むよりも、<u>余白</u>をつくるほうが、結果的に仕事がはかどるのかもしれません。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "余白",
+              "gloss": "何もない、あいている部分"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "prompt": "筆者の考えに合うものはどれか。",
+              "choices": [
+                "起きてすぐに情報を確認することが、予定を立てるのに役立つ。",
+                "朝にお茶を飲む習慣は、疲れをとるのにいちばん効果がある。",
+                "朝の三十分を使って、その日にやるべきことを全部終わらせる。",
+                "朝に何もしない時間をつくると、仕事を進めやすくなる。"
+              ],
+              "answerIndex": 3,
+              "kind": "主張",
+              "traps": [
+                "opposite",
+                "over-general",
+                "changed-detail",
+                null
+              ],
+              "evidence": "予定を詰め込むよりも、余白をつくるほうが、結果的に仕事がはかどるのかもしれません。",
+              "explanation": "Leaving a blank in the morning helps work go well: 4. 1 is the opposite (checking news early tired the writer); 2 is too strong; 3 changes the detail (the time is spent on doing nothing)."
+            }
+          ],
+          "tip": "The view is the last sentence; the earlier sentences are the writer's own change."
         }
       ]
     },
@@ -56,7 +195,7 @@
           "tip": "The reason for ① is the sentence before it; the claim is the last paragraph.",
           "questions": [
             {
-              "id": "q2",
+              "id": "q6",
               "prompt": "筆者が<u>①自分でやったほうが早い</u>と思ったのはなぜか。",
               "choices": [
                 "息子が、手伝いを嫌がったから",
@@ -76,7 +215,7 @@
               "explanation": "The son left dishes dirty, so the writer had more work: 2. 1, 3 and 4 aren't said."
             },
             {
-              "id": "q3",
+              "id": "q7",
               "prompt": "筆者が「ありがとう、助かったよ」と声をかけるようにすると、どうなったか。",
               "choices": [
                 "息子が自分で洗い方を工夫し、上手に洗えるようになった。",
@@ -96,7 +235,7 @@
               "explanation": "The son improved his own method and soon washed well: 1. 2 and 3 are the opposite, and 4 isn't said."
             },
             {
-              "id": "q4",
+              "id": "q8",
               "prompt": "筆者の考えに合うものはどれか。",
               "choices": [
                 "手伝いは、家事を減らすためにさせるべきだ。",
@@ -116,6 +255,172 @@
               "explanation": "Feeling useful builds a child's confidence: 4. 1 is denied (家事を減らすためではない), 2 is the opposite, and 3 turns an example into a rule."
             }
           ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "食べ物の味は、舌だけで決まると思われがちだが、実際には、見た目にも大きく左右される。ある実験では、同じ味のジュースに、赤、緑、無色の三種類の色をつけて、参加者に飲んでもらった。すると、多くの人が、赤いジュースは甘く、緑のジュースはすっぱいと答えた。<u>①この結果</u>は、味の感じ方に、目から入る情報が関わっていることを示している。実際、同じ実験を目隠しをして行うと、色による味の違いは、ほとんど見られなかったという。\nこうした現象は、私たちの経験から生まれると考えられている。たとえば、熟した果物は赤いことが多く、まだ熟していないものは緑色をしていることが多い。そのため、脳は、赤を見ると甘さを、緑を見るとすっぱさを、無意識のうちに予想する。<u>②その予想</u>が、実際の味の感じ方を変えてしまうのである。\n食品を作る会社は、このことをよく知っている。味を変えなくても、パッケージの色を変えるだけで、売れ行きが大きく変わることがあるという。味覚は、舌だけでなく、目や、これまでの経験とも結びついた、複雑な感覚だといえるだろう。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "熟した",
+              "gloss": "果物などが十分に実った"
+            },
+            {
+              "word": "無意識",
+              "gloss": "自分では気づいていないこと"
+            },
+            {
+              "word": "売れ行き",
+              "gloss": "商品がどれだけ売れるかということ"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q9",
+              "prompt": "<u>①この結果</u>とは、どのような結果か。",
+              "choices": [
+                "同じ味のジュースなのに、全員が同じ味だと答えたこと",
+                "同じ味のジュースなのに、色によって味の感じ方が違ったこと",
+                "色のついていない無色のジュースが、いちばんおいしいと答えられたこと",
+                "赤いジュースだけを、多くの人が選んで飲んだということ"
+              ],
+              "answerIndex": 1,
+              "kind": "指示語",
+              "traps": [
+                "opposite",
+                null,
+                "not-in-text",
+                "changed-detail"
+              ],
+              "evidence": "多くの人が、赤いジュースは甘く、緑のジュースはすっぱいと答えた。",
+              "explanation": "Most people called the red juice sweet and the green one sour: 2. 1 is the opposite; 3 is not said; 4 changes the detail (they answered about taste, not choice)."
+            },
+            {
+              "id": "q10",
+              "prompt": "<u>②その予想</u>とは、どのような予想か。",
+              "choices": [
+                "熟した果物は赤い色になるだろうという予想",
+                "味が変われば、色も同じように変わるだろうという予想",
+                "赤は甘く、緑はすっぱいだろうという予想",
+                "甘いものほど、値段もずっと高いだろうという予想"
+              ],
+              "answerIndex": 2,
+              "kind": "指示語",
+              "traps": [
+                "true-not-answer",
+                "opposite",
+                null,
+                "not-in-text"
+              ],
+              "evidence": "脳は、赤を見ると甘さを、緑を見るとすっぱさを、無意識のうちに予想する。",
+              "explanation": "The brain expects red to be sweet and green to be sour: 3. 1 is the experience behind it, not the expectation; 2 reverses the direction; 4 is not mentioned."
+            },
+            {
+              "id": "q11",
+              "prompt": "筆者の考えに合うものはどれか。",
+              "choices": [
+                "パッケージの色を変えれば、どんな食品でも売れるようになる。",
+                "味の感じ方は、舌よりも目のほうが大きく影響している。",
+                "経験が少ない人ほど、見た目の情報に左右されやすくなる。",
+                "味覚は、舌だけでなく、目や経験ともつながった感覚である。"
+              ],
+              "answerIndex": 3,
+              "kind": "主張",
+              "traps": [
+                "over-general",
+                "changed-detail",
+                "not-in-text",
+                null
+              ],
+              "evidence": "味覚は、舌だけでなく、目や、これまでの経験とも結びついた、複雑な感覚だといえるだろう。",
+              "explanation": "The last sentence: taste is tied to the eyes and to experience as well: 4. 1 is too strong; 2 changes the claim (not that the eyes matter more); 3 is not said."
+            }
+          ],
+          "tip": "① points back to what the participants answered; ② is explained in the sentence before it."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "荷物が届くのを待つ、電車を待つ、返事を待つ。私たちの生活には、待つ時間がたくさんある。子どものころは、誕生日までの日数を数えて待つことも、楽しみの一つだった。最近は、技術の進歩のおかげで、その多くが短くなった。インターネットで注文すれば翌日には商品が届き、メッセージを送れば数秒で返事が来る。\n確かに、待たずに済むのは、便利なことである。しかし、<u>①待つことが減った</u>ことで、失ったものもあるのではないだろうか。たとえば、手紙を出したあと、返事を待つ間には、相手が何を思うだろうかと想像する時間があった。待つ間の期待や不安は、その相手の存在を、いつもより強く意識させてくれたのである。\nすぐに答えが得られることに慣れると、<u>②人は待つことが苦手になる</u>。少し返事が遅れるだけで、不満や不安を感じる人も増えているという。待つ力は、相手の都合を考える力とつながっているのかもしれない。何でもすぐに手に入る時代だからこそ、あえて待つ時間を大切にしたい。急ぐことが当たり前になった今、待つことは一つの力なのだと思う。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "あえて",
+              "gloss": "難しいと分かっていて、わざわざ"
+            },
+            {
+              "word": "存在",
+              "gloss": "そこにいる、またはあるということ"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "prompt": "筆者は、<u>①待つことが減った</u>ことで、何を失ったと考えているか。",
+              "choices": [
+                "注文した商品が届くのを、楽しみに待つ気持ち",
+                "手紙を、一字ずつ丁寧に書いて出す習慣",
+                "返事を待つ間に、相手のことを想像し意識する時間",
+                "返事が来るまでに、自分の考えを変える余裕"
+              ],
+              "answerIndex": 2,
+              "kind": "詳細",
+              "traps": [
+                "true-not-answer",
+                "not-in-text",
+                null,
+                "changed-detail"
+              ],
+              "evidence": "待つ間の期待や不安は、その相手の存在を、いつもより強く意識させてくれたのである。",
+              "explanation": "While waiting for a reply, people thought of the other person and felt them more strongly: 3. 1 is one of the waits listed, not what was lost; 2 is not said; 4 changes the detail."
+            },
+            {
+              "id": "q13",
+              "prompt": "<u>②人は待つことが苦手になる</u>のはなぜか。",
+              "choices": [
+                "技術が進歩して、待つ時間がかえって増えたから",
+                "返事が遅れると、相手が腹を立てると思うから",
+                "相手の都合を考える機会が、もともと少ないから",
+                "すぐに答えが得られることに、慣れてしまうから"
+              ],
+              "answerIndex": 3,
+              "kind": "理由",
+              "traps": [
+                "opposite",
+                "changed-detail",
+                "not-in-text",
+                null
+              ],
+              "evidence": "すぐに答えが得られることに慣れると、②人は待つことが苦手になる。",
+              "explanation": "People get used to instant answers, so waiting becomes hard: 4. 1 is the opposite; 2 mixes up who is unhappy; 3 is not said."
+            },
+            {
+              "id": "q14",
+              "prompt": "筆者の考えに合うものはどれか。",
+              "choices": [
+                "待たずに済む便利な方法は、できるだけ使わないほうがよい。",
+                "待つ力は、相手の都合を考える力と関係があるかもしれない。",
+                "返事が遅れる人には、不満をはっきり伝えたほうがよい。",
+                "待つ時間は、技術の進歩で、これからすべてなくなるだろう。"
+              ],
+              "answerIndex": 1,
+              "kind": "主張",
+              "traps": [
+                "opposite",
+                null,
+                "not-in-text",
+                "over-general"
+              ],
+              "evidence": "待つ力は、相手の都合を考える力とつながっているのかもしれない。",
+              "explanation": "The hedged sentence near the end links patience with thinking of the other person's situation: 2. 1 is too strong (the writer grants the convenience); 3 is not said; 4 goes beyond the text."
+            }
+          ],
+          "tip": "The loss is described after たとえば; the last two sentences give the writer's view."
         }
       ]
     },
@@ -139,7 +444,7 @@
           "tip": "Both discuss the same change; their last sentences show their stances.",
           "questions": [
             {
-              "id": "q5",
+              "id": "q15",
               "prompt": "AとBのどちらの文章にも触れられている点は何か。",
               "choices": [
                 "これまで図書館を利用しなかった人が、来るようになること",
@@ -159,7 +464,7 @@
               "explanation": "Both are about allowing food and drink in libraries: 3. 1 is only in A, and 2 and 4 only in B."
             },
             {
-              "id": "q6",
+              "id": "q16",
               "prompt": "AとBの筆者は、図書館での飲食についてどのように考えているか。",
               "choices": [
                 "Aはよい取り組みだと考え、Bは本を守るための工夫が必要だと考えている。",
@@ -205,7 +510,7 @@
           "tip": "The reason follows the underline; the teacher's words are explained in paragraph 3.",
           "questions": [
             {
-              "id": "q7",
+              "id": "q17",
               "prompt": "筆者が<u>正直、物足りなかった</u>のはなぜか。",
               "choices": [
                 "みそ汁の作り方を、もう知っていたから",
@@ -225,7 +530,7 @@
               "explanation": "Making the same dish every day seemed pointless: 3. 4 contradicts 失敗を繰り返していた, and 1 and 2 aren't said."
             },
             {
-              "id": "q8",
+              "id": "q18",
               "prompt": "先生の言う「基本の中に、料理のすべてが入っている」とは、どういうことか。",
               "choices": [
                 "みそ汁さえ作れれば、ほかの料理は必要ないということ",
@@ -245,7 +550,7 @@
               "explanation": "Skills from miso soup carry over to every dish: 2. 1 goes too far, 4 is the opposite, and 3 isn't said."
             },
             {
-              "id": "q9",
+              "id": "q19",
               "prompt": "この文章で筆者が最も言いたいことは何か。",
               "choices": [
                 "地味な基本を積み重ねることが、結局は上達のいちばんの近道だ。",
@@ -313,7 +618,7 @@
           "tip": "When two discounts can't combine, compare them and take the cheaper.",
           "questions": [
             {
-              "id": "q10",
+              "id": "q20",
               "prompt": "初めてこの店に来る会社員が、カットとカラーをしてもらう場合、料金はいくらか。",
               "choices": [
                 "9,900円",
@@ -333,7 +638,7 @@
               "explanation": "The set price 9,900 minus 20% = 7,920 yen (2). 1 misses the discount, 3 discounts the two separate prices, and 4 adds them undiscounted."
             },
             {
-              "id": "q11",
+              "id": "q21",
               "prompt": "初めてこの店に来る大学生が、カットだけをしてもらう場合、最も安い料金はいくらか。",
               "choices": [
                 "3,520円",

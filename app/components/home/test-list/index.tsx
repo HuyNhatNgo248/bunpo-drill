@@ -1,60 +1,47 @@
 import { useLingui } from "@lingui/react/macro";
+import { useState } from "react";
 import { InfoLink } from "~/components/info/InfoLink";
-import { cn } from "~/lib/utils";
+import { Badge } from "~/components/ui/badge";
 import type { TestSummary } from "~/lib/views";
 import { Figures } from "./Figures";
 import { seriesList } from "./helpers/seriesList";
-import { NextTest } from "./NextTest";
+import type { StatusFilter } from "./helpers/testStatus";
 import { SeriesBoard } from "./SeriesBoard";
+import { TestFilter } from "./TestFilter";
 
 /**
- * A level's `tests` (at least one) under 総合: the test to take next (the one under way, else the first not taken) beside
- * how the tests went; then each series (tests named alike but for a number) as a board of tiles. The server sends the
- * tests in order.
+ * A level's `tests` (at least one) under 総合: a heading with how many tests there are, beside how they went; then pills
+ * to narrow them by status, over each series (tests named alike but for a number) as a board of cards. The server sends
+ * the tests in order.
  */
 export function TestList({ tests, isAdmin = false }: { tests: TestSummary[]; isAdmin?: boolean }) {
   const { t } = useLingui();
+  const [filter, setFilter] = useState<StatusFilter>("all");
   const { series } = seriesList(tests);
-  // In the order the page shows them, so "next" is the first tile or row left to take.
   const shown = series.flatMap((one) => one.tests.map(({ test }) => test));
-  const next = shown.find((test) => !test.result && test.answered !== null) ?? shown.find((test) => !test.result);
-  const legend = [
-    { label: t`Not taken`, swatch: "bg-card" },
-    { label: t`In progress`, swatch: "border-primary-border bg-primary-soft" },
-    { label: t`Passed`, swatch: "border-success-border bg-success-soft" },
-    { label: t`Below the pass line`, swatch: "border-warning/50 bg-card" },
-  ];
+  const count = tests[0].questionCount;
+  const sameCount = tests.every((test) => test.questionCount === count);
 
   return (
     <section aria-labelledby="tests-heading" className="flex min-w-0 flex-col gap-6">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id="tests-heading" className="text-xl font-bold md:text-2xl">
-          総合
-        </h2>
-        <div className="flex items-center gap-4">
-          {series.length > 0 && (
-            <>
-              {/* The tiles say it again when read out; the key is for the eye. */}
-              <ul aria-hidden="true" className="hidden items-center gap-3 text-caption text-muted-foreground md:flex">
-                {legend.map(({ label, swatch }) => (
-                  <li key={label} className="flex items-center gap-1.5">
-                    <span className={cn("size-3 rounded-sm border", swatch)} />
-                    {label}
-                  </li>
-                ))}
-              </ul>
-              <span aria-hidden="true" className="hidden h-4 w-px bg-input md:block" />
-            </>
-          )}
-          <InfoLink subject="grammar" />
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+        <div className="flex flex-col gap-1">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 id="tests-heading" className="text-2xl font-bold md:text-title">
+              総合
+            </h2>
+            <Badge variant="outline" className="bg-muted tabular-nums">
+              {sameCount ? t`${tests.length} tests · ${count} questions each` : t`${tests.length} tests`}
+            </Badge>
+            <InfoLink subject="grammar" />
+          </div>
+          <p className="text-caption text-subtle-foreground">{t`Mock tests across the weeks of your grammar notes`}</p>
         </div>
+        <Figures tests={tests} className="md:shrink-0" />
       </div>
-      <div className="flex flex-col gap-4 md:flex-row">
-        {next && <NextTest test={next} />}
-        <Figures tests={tests} className={next ? "md:w-96 md:shrink-0" : "flex-1"} />
-      </div>
+      <TestFilter tests={shown} value={filter} onChange={setFilter} />
       {series.map((one) => (
-        <SeriesBoard key={one.name} series={one} isAdmin={isAdmin} />
+        <SeriesBoard key={one.name} series={one} filter={filter} isAdmin={isAdmin} />
       ))}
     </section>
   );

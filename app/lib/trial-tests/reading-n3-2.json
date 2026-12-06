@@ -39,6 +39,106 @@
      ],
      "lead": "以下は、ある日本語学校から学生に届いたメールの内容である。",
      "tip": "The answer is in the その場合は sentence, with the warning after it."
+    },
+    {
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "お話会のお知らせ\n町の図書館では、毎月第二土曜日の午前十一時から、三歳から小学校一年生までの子どもを対象に、絵本を読むお話会を開いています。今月は、動物が主人公の絵本を三冊読みます。申し込みは必要ありません。時間になったら、二階の「こどもの部屋」にお集まりください。保護者の方も、一緒にお聞きいただけます。ただし、部屋の広さの都合で、二十五人を超えた場合は、お入りいただけないことがあります。"
+      }
+     ],
+     "notes": [
+      {
+       "word": "保護者",
+       "gloss": "子どもを守り育てる親など"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q2",
+       "prompt": "このお知らせの内容に合っているものはどれか。",
+       "choices": [
+        "小学生であれば、何年生の子どもでも、参加することができる。",
+        "保護者は、部屋の外で、子どもが終わるまで待たなければならない。",
+        "お話会は、毎週土曜日の午前十一時から、開かれることになっている。",
+        "お話会には、申し込みをしなくても、参加することができる。"
+       ],
+       "answerIndex": 3,
+       "kind": "詳細",
+       "traps": [
+        "changed-detail",
+        "opposite",
+        "changed-detail",
+        null
+       ],
+       "evidence": "申し込みは必要ありません。",
+       "explanation": "No application is needed: 4. 1 changes the age limit (up to first grade); 2 is the opposite (parents may listen too); 3 changes the schedule (second Saturday of each month)."
+      }
+     ],
+     "lead": "以下は、ある町の広報に出ていたお知らせである。"
+    },
+    {
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "課長\nお疲れ様です。小林です。明日の十時からの会議ですが、実は、今朝から熱があり、病院に行くことにしました。会議には出席できなくなりました。会議の資料は、すでにメールで関係者に送ってあります。内容について聞かれたときは、佐藤さんが説明してくれることになっています。午後には、病院から戻る予定ですので、会議のあとで、決まったことを教えていただけますか。\n小林"
+      }
+     ],
+     "notes": [],
+     "questions": [
+      {
+       "id": "q3",
+       "prompt": "小林さんが課長に一番伝えたいことは何か。",
+       "choices": [
+        "明日の会議を、小林さんが病院から戻ってくる午後に変えてほしいということ。",
+        "会議の資料を、まだ関係者に送っていないので、あとで送るということ。",
+        "会議に出られないが、資料は送ってあり、説明は佐藤さんがするそうだ。",
+        "病院に行ったあとで、佐藤さんと一緒に会議に出るということ。"
+       ],
+       "answerIndex": 2,
+       "kind": "詳細",
+       "traps": [
+        "changed-detail",
+        "opposite",
+        null,
+        "changed-detail"
+       ],
+       "evidence": "会議には出席できなくなりました。",
+       "explanation": "The writer can't attend, the materials are sent and Mr. Sato will explain: 3. 1 changes the request (the writer asks to be told the results afterward); 2 is the opposite; 4 is not what the writer plans."
+      }
+     ],
+     "lead": "以下は、小林さんが課長に送ったメールである。"
+    },
+    {
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "私は、スーパーで買い物をするとき、必ず野菜売り場から見ることにしている。理由は、安くておいしい旬の野菜を、先に決めておくためだ。先に野菜を決めると、そのあとに買う肉や魚を、それに合わせて選べるので、むだな買い物が減る。以前は、食べたいものを順番にかごに入れていたが、使い切れずにすてることも多かった。買い物の順番を変えるだけで、食費も減らせることが分かった。"
+      }
+     ],
+     "notes": [],
+     "questions": [
+      {
+       "id": "q4",
+       "prompt": "筆者が、野菜売り場から見るのは、なぜか。",
+       "choices": [
+        "野菜が、スーパーの中で一番値段が高い売り場だから。",
+        "食べたいものを、順番にかごへ入れていくため。",
+        "旬の野菜だけを買って、ほかのものは買わないようにするため。",
+        "野菜を先に決めて、ほかの物をむだなく選ぶため。"
+       ],
+       "answerIndex": 3,
+       "kind": "理由",
+       "traps": [
+        "not-in-text",
+        "opposite",
+        "changed-detail",
+        null
+       ],
+       "evidence": "先に野菜を決めると、そのあとに買う肉や魚を、それに合わせて選べるので、むだな買い物が減る。",
+       "explanation": "Deciding the vegetables first lets the writer choose meat and fish to match, with less waste: 4. 1 is not said; 2 is the old habit; 3 goes too far (meat and fish are still bought)."
+      }
+     ]
     }
    ]
   },
@@ -64,7 +164,7 @@
      ],
      "questions": [
       {
-       "id": "q2",
+       "id": "q5",
        "prompt": "<u>①思いがけないこと</u>とは何か。",
        "choices": [
         "夏の初めに、トマトの実がなり始めたこと",
@@ -84,7 +184,7 @@
        "explanation": "The surprise was the branches breaking after the storm: 3. 1 is when it happened, not what, 2 changes 少しずつ, and 4 is never said."
       },
       {
-       "id": "q3",
+       "id": "q6",
        "prompt": "<u>②それ</u>とは何か。",
        "choices": [
         "野菜が育って口に入るまでには、多くの日数と労力がいるということ",
@@ -104,7 +204,7 @@
        "explanation": "それ is how much time and work one tomato takes: 1. 2 is true but said earlier and is not what それ points to, and 3 and 4 aren't in the text."
       },
       {
-       "id": "q4",
+       "id": "q7",
        "prompt": "筆者の考えに合うものはどれか。",
        "choices": [
         "野菜は、高くても自分で育てたほうがいい。",
@@ -125,6 +225,82 @@
       }
      ],
      "tip": "① is explained in the next sentence, ② two sentences back, and the view is the last sentence."
+    },
+    {
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "毎月第一日曜日の朝、私の住む町では、住民が集まって、川の周りを掃除している。引っ越してきたばかりのころ、友人に誘われて、はじめて参加した。\n最初は、朝早く起きるのがいやで、<u>①あまり行きたくなかった</u>。しかし、ごみを拾いながら近所の人と話すうちに、町のことをいろいろ教えてもらえた。おいしいパン屋の場所や、夏祭りの日にち、子どもが遊べる公園のことなどである。\n今では、掃除が終わったあとに、みんなでお茶を飲む時間が、楽しみになっている。川がきれいになるのはもちろんうれしいが、それ以上に、<u>②顔を知っている人が町に増えた</u>ことが、うれしい。"
+      }
+     ],
+     "notes": [
+      {
+       "word": "住民",
+       "gloss": "その町や地域に住んでいる人"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q8",
+       "prompt": "筆者が<u>①あまり行きたくなかった</u>のは、なぜか。",
+       "choices": [
+        "知っている人が、ほとんど参加していなかったから。",
+        "川の掃除が、思っていたより大変だったから。",
+        "友人に誘われたのが、急なことだったから。",
+        "朝早く起きなければならないのが、いやだったから。"
+       ],
+       "answerIndex": 3,
+       "kind": "理由",
+       "traps": [
+        "not-in-text",
+        "not-in-text",
+        "changed-detail",
+        null
+       ],
+       "evidence": "最初は、朝早く起きるのがいやで、①あまり行きたくなかった。",
+       "explanation": "The writer disliked getting up early: 4. 1 and 2 are not said; 3 changes the detail (the friend invited the writer, but nothing says it was sudden)."
+      },
+      {
+       "id": "q9",
+       "prompt": "筆者が、掃除に参加して教えてもらったことは何か。",
+       "choices": [
+        "川をきれいにするための、掃除の方法",
+        "パン屋の場所や、夏祭りの日にち",
+        "掃除に使う道具を、安く買える店",
+        "住民が集まって、お茶を飲む店の名前"
+       ],
+       "answerIndex": 1,
+       "kind": "詳細",
+       "traps": [
+        "not-in-text",
+        null,
+        "not-in-text",
+        "changed-detail"
+       ],
+       "evidence": "おいしいパン屋の場所や、夏祭りの日にち、子どもが遊べる公園のことなどである。",
+       "explanation": "Neighbors told the writer about a bakery, the summer festival and a park: 2. 1 and 3 are not said; 4 changes the detail (tea is drunk after the cleaning, not at a shop)."
+      },
+      {
+       "id": "q10",
+       "prompt": "筆者は、<u>②顔を知っている人が町に増えた</u>ことを、どう思っているか。",
+       "choices": [
+        "川がきれいになることより、少しうれしくない。",
+        "掃除に参加する人が増えたことが、うれしい。",
+        "川がきれいになることより、うれしい。",
+        "友人に誘ってもらえたことが、一番うれしい。"
+       ],
+       "answerIndex": 2,
+       "kind": "主張",
+       "traps": [
+        "opposite",
+        "changed-detail",
+        null,
+        "changed-detail"
+       ],
+       "evidence": "川がきれいになるのはもちろんうれしいが、それ以上に、②顔を知っている人が町に増えたことが、うれしい。",
+       "explanation": "More than the clean river, the writer is happy about knowing more people: 3. 1 is the opposite; 2 changes the detail (it is not the number of participants); 4 is not what the writer says."
+      }
+     ]
     }
    ]
   },
@@ -150,7 +326,7 @@
      ],
      "questions": [
       {
-       "id": "q5",
+       "id": "q11",
        "prompt": "<u>①旅行がだいなしになった</u>ような気がしたのはなぜか。",
        "choices": [
         "家族と一緒に、旅行ができなくなったから",
@@ -170,7 +346,7 @@
        "explanation": "The writer felt the trip was ruined because no photos could be taken: 2. 1, 3 and 4 are never said."
       },
       {
-       "id": "q6",
+       "id": "q12",
        "prompt": "<u>②目の前のもの</u>をきちんと見ていなかったとあるが、筆者はなぜそう思ったのか。",
        "choices": [
         "スマートフォンが壊れた旅行のことを、あまり覚えていないから",
@@ -190,7 +366,7 @@
        "explanation": "The trips full of photos are the ones the writer can't recall: 4. 1 is the opposite (the phoneless trip is remembered clearly), and 2 and 3 aren't in the text."
       },
       {
-       "id": "q7",
+       "id": "q13",
        "prompt": "写真について、筆者はどのように考えているか。",
        "choices": [
         "写真は思い出を残すのに役に立たないので、撮らなくてよい。",
@@ -210,7 +386,7 @@
        "explanation": "Photos can get the family talking years later: 3. 1 is denied (写真を撮るのをやめようとは思わない), 2 is the habit the writer moved away from, and 4 is never said."
       },
       {
-       "id": "q8",
+       "id": "q14",
        "prompt": "この文章で筆者が一番言いたいことは何か。",
        "choices": [
         "実際に見たり聞いたりして感じたことのほうが、記憶に深く残る。",
@@ -276,7 +452,7 @@
      "notes": [],
      "questions": [
       {
-       "id": "q9",
+       "id": "q15",
        "prompt": "駅前ホテルに泊まっている大人2人が、ふつうの自転車を朝9時から夕方5時まで借りたい。2人分の料金はいくらか。",
        "choices": [
         "2,000円",
@@ -296,7 +472,7 @@
        "explanation": "Eight hours needs the 1-day rate, halved for hotel guests: 500 yen each, 1,000 for two (2). 1 misses the discount, 3 counts one person, and 4 adds hourly charges to the 2-hour rate."
       },
       {
-       "id": "q10",
+       "id": "q16",
        "prompt": "田中さん（大人）は、明日の昼から3時間、電動自転車を借りたい。田中さんがしなければならないことと、料金はどれか。",
        "choices": [
         "明日、受付で申し込んで、1,000円払う。",

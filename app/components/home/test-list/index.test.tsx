@@ -1,4 +1,5 @@
 import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { buildTestSummary } from "#mocks/factories/views";
 import { renderRoute } from "#tests/helpers/render";
@@ -27,6 +28,7 @@ describe("TestList", () => {
 
     expect(await screen.findByRole("heading", { level: 2, name: "総合" })).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Weeks" })).toBeNull();
+    expect(screen.getByText("2 tests · 90 questions each")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "第1〜8週 総合 1 85 / 90" })).toHaveAttribute("href", "/tests/20261124-000001/results");
   });
 
@@ -44,42 +46,18 @@ describe("TestList", () => {
     expect(screen.getAllByRole("definition").map((figure) => figure.textContent)).toEqual(["0 / 1", "—", "—"]);
   });
 
-  it("puts the test under way up, to continue", async () => {
-    const left = { ...ofSeries(2), answered: 1 };
-    renderList([ofSeries(1, 85), left, ofSeries(3)]);
-
-    const next = within(await screen.findByRole("region", { name: "In progress" }));
-    expect(next.getByRole("link", { name: "第1〜8週 総合 2" })).toHaveAttribute("href", `/tests/${left.id}`);
-    expect(next.getByText("Continue")).toBeInTheDocument();
-  });
-
-  it("else puts up the first test not taken, in the order the page shows them", async () => {
-    renderList([NOT_TAKEN, ofSeries(1, 85), ofSeries(2)]);
-
-    const next = within(await screen.findByRole("region", { name: "Next test" }));
-    expect(next.getByRole("link", { name: "第1〜8週 総合 2" })).toHaveAttribute("href", "/tests/20261124-000002");
-    expect(next.getByText("Start")).toBeInTheDocument();
-  });
-
-  it("has no test to take next once every test is taken", async () => {
-    renderList([TAKEN]);
-
-    await screen.findByRole("heading", { level: 2, name: "総合" });
-    expect(screen.queryByRole("region", { name: /^(Next test|In progress)$/ })).toBeNull();
-  });
-
-  it("shows a series as numbered tiles with their scores and how many are taken, ", async () => {
+  it("shows a series as cards with their scores and how many are taken", async () => {
     renderList([ofSeries(2), ofSeries(1, 85), ofSeries(3, 60)]);
 
     const board = within(await screen.findByRole("region", { name: "第1〜8週 総合 2 / 3" }));
-    const tiles = board.getAllByRole("link");
-    expect(tiles.map((tile) => tile.textContent)).toEqual(["185/90", "2", "360/90"]);
-    expect(tiles.map((tile) => tile.getAttribute("aria-label"))).toEqual([
+    const cards = board.getAllByRole("link");
+    expect(cards.map((card) => card.textContent)).toEqual(["Review", "Start", "Review"]);
+    expect(cards.map((card) => card.getAttribute("aria-label"))).toEqual([
       "第1〜8週 総合 1 85 / 90",
       "第1〜8週 総合 2 Not taken",
       "第1〜8週 総合 3 60 / 90",
     ]);
-    expect(tiles[0]).toHaveAttribute("href", "/tests/20261124-000001/results");
+    expect(cards[0]).toHaveAttribute("href", "/tests/20261124-000001/results");
   });
 
   it("says how far a test in progress got, to continue it", async () => {
@@ -87,5 +65,16 @@ describe("TestList", () => {
 
     const tile = await screen.findByRole("link", { name: "第1〜8週 総合 2 1 / 90 answered" });
     expect(tile).toHaveAttribute("href", "/tests/20261124-000002");
+  });
+
+  it("narrows the tiles to the pill picked, with counts", async () => {
+    renderList([ofSeries(1, 85), { ...ofSeries(2), answered: 1 }, ofSeries(3)]);
+
+    await userEvent.click(await screen.findByRole("button", { name: /In progress/ }));
+
+    expect(screen.getByRole("button", { name: /In progress/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: /Passed \(1\)/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^第1〜8週 総合 2 / })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^第1〜8週 総合 1 / })).toBeNull();
   });
 });

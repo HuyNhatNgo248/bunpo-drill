@@ -39,6 +39,145 @@
               "explanation": "From next month staff book rooms themselves in the system (2). 1 is the old way, 3 changes 2 weeks to a month, and 4 isn't said."
             }
           ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "聞き上手な人とは、どのような人だろうか。多くの人は、相づちがうまい人や、話を途切れさせない人を思い浮かべるかもしれない。だが、私は、相手が話し終えるまで、自分の意見を言わずに待てる人こそ、聞き上手だと考えている。話の途中で口をはさまれると、話し手は、最後まで聞いてもらえていないと感じてしまうからである。上手に聞くための技術よりも、相手の話を最後まで受け止める姿勢のほうが大切なのではないだろうか。"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q2",
+              "prompt": "筆者は、聞き上手な人とは、どのような人だと考えているか。",
+              "choices": [
+                "相づちを打ちながら、相手の話を途切れさせないようにする人。",
+                "相手の話に合わせて、自分の意見も適度に言うことができる人。",
+                "相手が話し終えるまで、自分の意見を言わずに待てる人。",
+                "話し手が言いたいことを察して、先に言ってあげられる人。"
+              ],
+              "answerIndex": 2,
+              "kind": "主張",
+              "traps": [
+                "true-not-answer",
+                "opposite",
+                null,
+                "not-in-text"
+              ],
+              "evidence": "相手が話し終えるまで、自分の意見を言わずに待てる人こそ、聞き上手だと考えている。",
+              "explanation": "The writer says a good listener waits without giving an opinion until the speaker finishes: 3. 1 is the common image the writer sets aside; 2 is the opposite; 4 is not said."
+            }
+          ],
+          "tip": "The view is the だが sentence; the usual image of a good listener comes first and is rejected."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "社員各位\n総務部です。今年の健康診断の日程について、次のとおりお知らせします。受診日は、部署ごとに決まっていますので、別紙の一覧でご確認ください。業務の都合で指定の日に受けられない場合は、今月中に総務部までご連絡いただければ、予備日に変更できます。ただし、予備日は二日間しかないため、お早めにお願いします。なお、検査の前日は、午後九時以降、食事をしないようにしてください。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "予備日",
+              "gloss": "予定が合わないときのために、あけてある日"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "prompt": "このメールの内容に合うものはどれか。",
+              "choices": [
+                "指定された日に受診できない場合は、今月中に総務部に連絡する。",
+                "受診日は部署ごとに違うので、総務部に問い合わせて日程を聞く。",
+                "予備日を使いたい人は、検査の前日の午後九時までに連絡をする。",
+                "業務が忙しい部署の社員は、予備日の二日間のうちに全員で受診する。"
+              ],
+              "answerIndex": 0,
+              "kind": "詳細",
+              "traps": [
+                null,
+                "changed-detail",
+                "changed-detail",
+                "not-in-text"
+              ],
+              "evidence": "業務の都合で指定の日に受けられない場合は、今月中に総務部までご連絡いただければ、予備日に変更できます。",
+              "explanation": "Those who can't go on their day tell the General Affairs Department within the month: 1. 2 changes the way to learn the date (check the attached list); 3 mixes up the 9 p.m. meal rule with the deadline; 4 is not said."
+            }
+          ],
+          "lead": "以下は、ある会社の社内に送られたメールの内容である。",
+          "tip": "The one thing employees must do is in the 場合 sentence; the rest is information."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "スマートフォンのおかげで、いつでも気軽に写真が撮れるようになった。便利な反面、撮った写真を見返すことが少なくなったと感じる人も多いのではないだろうか。私も、旅行先で数百枚の写真を撮りながら、帰ってから見たのはほんの数枚だけだった。撮ることに夢中になるうちに、目の前の景色をゆっくり味わう時間が減っていたのだと思う。最近は、<u>撮る枚数をあえて決めて</u>出かけるようにしている。"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q4",
+              "prompt": "筆者が<u>撮る枚数をあえて決めて</u>出かけるようにしているのは、なぜか。",
+              "choices": [
+                "撮った写真が多すぎて、帰ってから整理しきれなくなったから。",
+                "スマートフォンに、保存できる量の限りがあると知ったから。",
+                "撮ることに夢中になり、景色を味わう時間が減ったと感じたから。",
+                "数枚の写真を見返すだけで、旅行の思い出は十分だと気づいたから。"
+              ],
+              "answerIndex": 2,
+              "kind": "理由",
+              "traps": [
+                "not-in-text",
+                "not-in-text",
+                null,
+                "changed-detail"
+              ],
+              "evidence": "撮ることに夢中になるうちに、目の前の景色をゆっくり味わう時間が減っていたのだと思う。",
+              "explanation": "Being busy shooting left less time to enjoy the view: 3. 1 and 2 are not said; 4 twists the detail (only a few were viewed, but the writer didn't call it enough)."
+            }
+          ],
+          "tip": "The reason is in the sentence just before the underline."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "私の住む町では、毎朝、ごみ置き場の前で、近所の人たちが顔を合わせます。以前は、軽く会釈をするだけでしたが、あるとき思い切って、「おはようございます」と声に出してみました。すると、少しずつ、天気や町の行事の話をするようになりました。先日は、留守の間に届いた荷物を、隣の方が預かってくれました。ふだんの短いあいさつが、いざというときの助けにつながるのだと、実感しました。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "会釈",
+              "gloss": "軽く頭を下げてあいさつすること"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "prompt": "筆者の考えに合うものはどれか。",
+              "choices": [
+                "近所の人とは、毎日長く話すことで、親しくなることができる。",
+                "荷物を預かってもらうために、あいさつを欠かさないようにするべきだ。",
+                "町の行事に参加すれば、すぐに近所の人と仲よくなることができる。",
+                "ふだんのあいさつが、困ったときに助け合う関係につながる。"
+              ],
+              "answerIndex": 3,
+              "kind": "主張",
+              "traps": [
+                "changed-detail",
+                "changed-detail",
+                "not-in-text",
+                null
+              ],
+              "evidence": "ふだんの短いあいさつが、いざというときの助けにつながるのだと、実感しました。",
+              "explanation": "Everyday greetings lead to help when needed: 4. 1 changes the detail (short greetings, not long talks); 2 reverses cause and purpose; 3 is not said."
+            }
+          ],
+          "tip": "The view is the last sentence; the荷物 story is the evidence for it."
         }
       ]
     },
@@ -65,7 +204,7 @@
           "tip": "① is defined in the same sentence; ② points to the sentence before it.",
           "questions": [
             {
-              "id": "q2",
+              "id": "q6",
               "prompt": "<u>①小さな仕事</u>とは、どのような仕事か。",
               "choices": [
                 "担当が決まっていない、職場の細かな作業",
@@ -85,7 +224,7 @@
               "explanation": "Small tasks nobody is assigned to: 1. 2 and 3 contradict the text, and 4 isn't said."
             },
             {
-              "id": "q3",
+              "id": "q7",
               "prompt": "<u>②その情報</u>とは何か。",
               "choices": [
                 "冷蔵庫の中に何が入っているかということ",
@@ -105,7 +244,7 @@
               "explanation": "Which departments lack something and who is busy: 3. 1, 2 and 4 aren't what the senior tracks."
             },
             {
-              "id": "q4",
+              "id": "q8",
               "prompt": "筆者の考えに合うものはどれか。",
               "choices": [
                 "雑用は、担当を決めて交代でするべきだ。",
@@ -125,6 +264,168 @@
               "explanation": "Valuing small jobs earns trust: 4. 2 is the opposite, and 1 and 3 aren't said."
             }
           ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "高速道路では、事故や工事がないのに、車が進まなくなることがある。<u>①このような渋滞</u>は、自然渋滞と呼ばれ、上り坂やトンネルの入り口付近で起こりやすい。実は、その原因は、ほんの少しのブレーキにある。\n先頭の車が、前方の様子を見てわずかにブレーキを踏んだとする。すると、その後ろの車は、少し遅れて、それよりも強くブレーキを踏む。さらにその後ろの車は、もっと強く踏まなければならない。こうして、ブレーキの動きは、後ろへ後ろへと伝わるたびに大きくなり、やがて、<u>②何台か後ろの車が、完全に止まってしまう</u>。その止まった場所が後ろへ移っていくことで、渋滞が長く続くのである。\nでは、渋滞を防ぐには、どうすればよいのだろうか。専門家は、前の車との間隔を十分にあけ、速度をできるだけ一定に保つことを勧めている。そうすれば、前の車が少し速度を落としても、ブレーキを強く踏まずに済み、動きが後ろへ大きく伝わらないからである。急いでいるときほど、間隔をあけて走ることが、結果的に早く着くための方法になるのだ。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "先頭",
+              "gloss": "列のいちばん前"
+            },
+            {
+              "word": "一定",
+              "gloss": "変わらず、同じであること"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q9",
+              "prompt": "<u>①このような渋滞</u>とは、どのような渋滞か。",
+              "choices": [
+                "上り坂やトンネルの入り口で、事故が原因で起こる渋滞",
+                "先頭の車が、完全に止まってしまったために起こる渋滞",
+                "事故や工事がないのに、車が進まなくなる渋滞",
+                "休日に、道路を走る車の数が増えて起こる渋滞"
+              ],
+              "answerIndex": 2,
+              "kind": "指示語",
+              "traps": [
+                "changed-detail",
+                "changed-detail",
+                null,
+                "not-in-text"
+              ],
+              "evidence": "高速道路では、事故や工事がないのに、車が進まなくなることがある。",
+              "explanation": "Traffic that stops with no accident or roadwork: 3. 1 reverses it (no accident is involved); 2 mixes up the front and rear cars; 4 is not said."
+            },
+            {
+              "id": "q10",
+              "prompt": "<u>②何台か後ろの車が、完全に止まってしまう</u>のは、なぜか。",
+              "choices": [
+                "ブレーキの動きが、後ろへ伝わるたびに大きくなるから",
+                "先頭の車が、前の様子を見ずにブレーキを踏むから",
+                "後ろの車が、前の車との間隔を詰めすぎているから",
+                "上り坂では、どの車も速度を落とさずにいられないから"
+              ],
+              "answerIndex": 0,
+              "kind": "理由",
+              "traps": [
+                null,
+                "changed-detail",
+                "true-not-answer",
+                "not-in-text"
+              ],
+              "evidence": "ブレーキの動きは、後ろへ後ろへと伝わるたびに大きくなり、やがて、",
+              "explanation": "Each car brakes harder than the one in front, so the effect grows toward the rear: 1. 2 changes the detail (the first car brakes only slightly after looking ahead); 3 is a point from the advice, not the cause; 4 is not said."
+            },
+            {
+              "id": "q11",
+              "prompt": "筆者は、渋滞を防ぐために、どうすればよいと述べているか。",
+              "choices": [
+                "前の車が止まる様子が見えたら、強くブレーキを踏む。",
+                "急いでいるときは、前を走る車をできるだけ追い越していく。",
+                "トンネルの入り口では、速度を落として前の車に近づく。",
+                "前の車との間隔をあけ、速度を一定に保って走る。"
+              ],
+              "answerIndex": 3,
+              "kind": "詳細",
+              "traps": [
+                "opposite",
+                "not-in-text",
+                "changed-detail",
+                null
+              ],
+              "evidence": "前の車との間隔を十分にあけ、速度をできるだけ一定に保つことを勧めている。",
+              "explanation": "Keep a gap and a steady speed: 4. 1 is the opposite (hard braking spreads backward); 2 is not said; 3 changes the detail (the tunnel entrance is where jams start, not a place to close in)."
+            }
+          ],
+          "tip": "① points back to the sentence before it; the advice comes in the last paragraph."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "私は、三年前から、夜寝る前に日記を書いている。始めたきっかけは、友人に勧められたことだが、最初の一か月は、書くことが見つからず、「今日は雨だった」と一行書いて終わる日が多かった。夜は疲れていて、続けられるか不安だった。\n変わったのは、「<u>①その日、いちばん心に残ったこと</u>を一つだけ書く」と決めてからである。それまでは、何を書くか決まらないまま、机の前で長く悩んでしまっていた。一つだけ選ぶようになると、一日の終わりに、今日は何が自分の心を動かしたのかを考えるようになった。すると、ふだん見過ごしていた小さなことに気づけるようになったのだ。たとえば、同僚のさりげない一言や、帰り道に見た夕焼けである。\n日記を読み返すと、当時は悩んでいたことが、今では笑い話になっていることもある。<u>②こうしたこと</u>に気づけるのも、日記を続けてきたおかげだ。読み返すたびに、自分が少しずつ変わってきたことも分かる。日記の価値は、毎日の記録を残すことそのものよりも、書くために一日を振り返る習慣にあるのではないか。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "さりげない",
+              "gloss": "目立たず、ふつうに行われた様子"
+            },
+            {
+              "word": "見過ごして",
+              "gloss": "気づかないで、そのままにして"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "prompt": "筆者は、<u>①その日、いちばん心に残ったこと</u>を一つだけ書くようにして、どう変わったか。",
+              "choices": [
+                "毎日、書くことが見つからずに悩むことがなくなった。",
+                "友人に勧められなくても、日記を続けられるようになった。",
+                "起きたことをすべて、短い文章で書けるようになった。",
+                "一日を振り返り、小さなことにも気づけるようになった。"
+              ],
+              "answerIndex": 3,
+              "kind": "詳細",
+              "traps": [
+                "changed-detail",
+                "not-in-text",
+                "opposite",
+                null
+              ],
+              "evidence": "すると、ふだん見過ごしていた小さなことに気づけるようになったのだ。",
+              "explanation": "Choosing one thing made the writer notice small things: 4. 1 changes the detail (the trouble with choosing is mentioned, but the change the text describes is noticing small things); 2 is not said; 3 is the opposite."
+            },
+            {
+              "id": "q13",
+              "prompt": "<u>②こうしたこと</u>とは、どのようなことか。",
+              "choices": [
+                "同僚の一言や夕焼けなど、小さなことが心に残ること",
+                "悩んでいたことが、時間がたてば笑い話になること",
+                "毎日の記録が、書くたびに少しずつ増えていくこと",
+                "最初のころは、書くことが見つからなかったこと"
+              ],
+              "answerIndex": 1,
+              "kind": "指示語",
+              "traps": [
+                "true-not-answer",
+                null,
+                "not-in-text",
+                "true-not-answer"
+              ],
+              "evidence": "日記を読み返すと、当時は悩んでいたことが、今では笑い話になっていることもある。",
+              "explanation": "The sentence before ② says old worries have become funny stories: 2. 1 and 4 are true in the text but are other points; 3 is not said."
+            },
+            {
+              "id": "q14",
+              "prompt": "筆者は、日記の価値は何にあると考えているか。",
+              "choices": [
+                "毎日起きたことを、すべて書き残すこと",
+                "昔の悩みを、細かく記録して残しておくこと",
+                "友人と日記の内容を、見せ合って楽しむこと",
+                "書くために、一日を振り返る習慣が身につくこと"
+              ],
+              "answerIndex": 3,
+              "kind": "主張",
+              "traps": [
+                "opposite",
+                "changed-detail",
+                "not-in-text",
+                null
+              ],
+              "evidence": "日記の価値は、毎日の記録を残すことそのものよりも、書くために一日を振り返る習慣にあるのではないか。",
+              "explanation": "The value lies in the habit of looking back, not in the record itself: 4. 1 is the opposite (the record is ranked lower); 2 changes the detail; 3 is not said."
+            }
+          ],
+          "tip": "The change is after すると; ② points back to the sentence before it; the writer's view is the last, hedged sentence."
         }
       ]
     },
@@ -148,7 +449,7 @@
           "tip": "B's first sentence grants A's reason; its own point is in the last sentence.",
           "questions": [
             {
-              "id": "q5",
+              "id": "q15",
               "prompt": "AとBのどちらの文章にも触れられている点は何か。",
               "choices": [
                 "授業中は、電源を切るルール",
@@ -168,7 +469,7 @@
               "explanation": "Both mention safety as the reason: 3. 1 is only in A, and 2 and 4 only in B."
             },
             {
-              "id": "q6",
+              "id": "q16",
               "prompt": "AとBの筆者は、スマートフォンの持ち込みについてどのように考えているか。",
               "choices": [
                 "AもBも、持ち込みは認めるべきではないと考えている。",
@@ -214,7 +515,7 @@
           "tip": "The details are in paragraphs 2 and 3; the claim follows ただ in the last paragraph.",
           "questions": [
             {
-              "id": "q7",
+              "id": "q17",
               "prompt": "旬の野菜について、筆者はどう述べているか。",
               "choices": [
                 "一年中、同じ野菜が手に入る。",
@@ -234,7 +535,7 @@
               "explanation": "Seasonal vegetables make the same dish taste different each season: 4. 1 is about shops, 3 swaps the seasons, and 2 isn't said."
             },
             {
-              "id": "q8",
+              "id": "q18",
               "prompt": "研究によると、季節の変化を意識して暮らす人は、どうなるか。",
               "choices": [
                 "毎日を、変化に富んだものとして感じやすくなる。",
@@ -254,7 +555,7 @@
               "explanation": "They feel time as richer and more varied: 1. 2 is the opposite (一年が長く), and 3 and 4 aren't said."
             },
             {
-              "id": "q9",
+              "id": "q19",
               "prompt": "この文章で筆者が最も言いたいことは何か。",
               "choices": [
                 "便利な暮らしをやめて、田舎に住むべきだ。",
@@ -326,7 +627,7 @@
           "tip": "Price each seat type for the group size, then compare.",
           "questions": [
             {
-              "id": "q10",
+              "id": "q20",
               "prompt": "大人5人で、まとまって座れる席に、できるだけ安く座りたい。いくらかかるか。",
               "choices": [
                 "20,000円",
@@ -346,7 +647,7 @@
               "explanation": "A ござ area seats up to 6 for 12,000 yen (2). Five chairs cost 20,000, and five people need two tables (40,000)."
             },
             {
-              "id": "q11",
+              "id": "q21",
               "prompt": "大雨で、花火大会が当日も翌日も中止になった場合、どうなるか。",
               "choices": [
                 "料金の半分が、返金される。",

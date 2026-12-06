@@ -38,6 +38,101 @@
       }
      ],
      "tip": "The writer's view comes after しかし in the last two sentences."
+    },
+    {
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "お客様へ\n本日は、ランチの時間にお客様が多く、料理をお出しするまでに、三十分ほどお時間をいただくことがあります。お急ぎの方は、サンドイッチやカレーなど、早くお出しできるメニューをお選びください。また、午後二時を過ぎると、すいてくるため、すぐにご案内できます。ご理解のほどよろしくお願いいたします。"
+      }
+     ],
+     "notes": [],
+     "questions": [
+      {
+       "id": "q2",
+       "prompt": "この紙は、急いでいる客に何をしてほしいと言っているか。",
+       "choices": [
+        "午後二時より前に、お店に来てほしい。",
+        "料理を、入口で先に注文しておいてほしい。",
+        "三十分ほど待ってから、注文してほしい。",
+        "早く出せるメニューを、選んでほしい。"
+       ],
+       "answerIndex": 3,
+       "kind": "詳細",
+       "traps": [
+        "opposite",
+        "not-in-text",
+        "changed-detail",
+        null
+       ],
+       "evidence": "お急ぎの方は、サンドイッチやカレーなど、早くお出しできるメニューをお選びください。",
+       "explanation": "Hurried guests are asked to choose quick dishes: 4. 1 is the opposite (it gets less crowded after 2 p.m.); 2 is not said; 3 mixes up the waiting time with the ordering."
+      }
+     ],
+     "lead": "以下は、あるレストランの前に貼ってあった紙である。"
+    },
+    {
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "部員のみなさん\n来週の土曜日の練習は、体育館が使えなくなったため、中止になります。代わりに、日曜日の午後に、第二グラウンドで練習をします。集合時間は、午後一時です。雨が降ったときは、練習を休みにして、次の週に二回分の練習をする予定です。来られない人は、金曜日までに、副部長に連絡してください。\n部長"
+      }
+     ],
+     "notes": [],
+     "questions": [
+      {
+       "id": "q3",
+       "prompt": "このメールの内容に合っているものはどれか。",
+       "choices": [
+        "土曜日の練習は、体育館の代わりに、第二グラウンドで行う。",
+        "日曜日に雨が降ったときは、体育館で練習をすることになる。",
+        "練習に来られない人は、部長に直接連絡しなければならない。",
+        "土曜日の練習はなくなり、日曜日の午後に行う。"
+       ],
+       "answerIndex": 3,
+       "kind": "詳細",
+       "traps": [
+        "changed-detail",
+        "changed-detail",
+        "changed-detail",
+        null
+       ],
+       "evidence": "代わりに、日曜日の午後に、第二グラウンドで練習をします。",
+       "explanation": "Saturday is cancelled and practice moves to Sunday afternoon on Ground 2: 4. 1 mixes the day and the place; 2 is wrong (a rainy day means no practice); 3 changes who to contact (the vice captain)."
+      }
+     ],
+     "lead": "以下は、大学のサークルの部長が部員に送ったメールである。"
+    },
+    {
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "新しい言葉を覚えるとき、私は、紙に書くだけでなく、声に出して読むようにしている。目で見るだけだと、そのときは分かったつもりでも、次の日には忘れてしまうことが多いからだ。声に出すと、耳からも情報が入るので、頭に残りやすい。それに、声を出しているうちに、発音のまちがいにも気づける。勉強の方法は人によってちがうが、私には、この方法が合っているようだ。"
+      }
+     ],
+     "notes": [],
+     "questions": [
+      {
+       "id": "q4",
+       "prompt": "筆者が、新しい言葉を声に出して読むのは、なぜか。",
+       "choices": [
+        "紙に書くだけでは、字がきれいにならないから。",
+        "声に出したほうが、早く読めるようになるから。",
+        "耳からも情報が入って、頭に残りやすくなるから。",
+        "勉強の方法は、人によって同じだと思っているから。"
+       ],
+       "answerIndex": 2,
+       "kind": "理由",
+       "traps": [
+        "not-in-text",
+        "changed-detail",
+        null,
+        "opposite"
+       ],
+       "evidence": "声に出すと、耳からも情報が入るので、頭に残りやすい。",
+       "explanation": "The ears get the information too, so it stays: 3. 1 is not said; 2 changes the detail (speed is never the point); 4 is the opposite (methods differ by person)."
+      }
+     ]
     }
    ]
   },
@@ -63,7 +158,7 @@
      ],
      "questions": [
       {
-       "id": "q2",
+       "id": "q5",
        "prompt": "<u>①それ以来</u>とあるが、いつからか。",
        "choices": [
         "お年寄りが、電車に乗ってきたときから",
@@ -83,7 +178,7 @@
        "explanation": "それ is being turned down crossly when offering a seat: 2. 3 is in the text but happened later, and 1 and 4 change who and what."
       },
       {
-       "id": "q3",
+       "id": "q6",
        "prompt": "<u>②かえって負担に感じる</u>とあるが、筆者は、なぜそう感じる人がいると考えているか。",
        "choices": [
         "席に座ると、降りる駅を過ぎてしまうのが心配になるから",
@@ -103,7 +198,7 @@
        "explanation": "The writer could sit at ease only because nothing was said, so being spoken to can be a weight: 3. 1, 2 and 4 aren't in the text."
       },
       {
-       "id": "q4",
+       "id": "q7",
        "prompt": "筆者の考えに合うものはどれか。",
        "choices": [
         "席を譲るときは、相手がどう感じるかを想像することが大事だ。",
@@ -124,6 +219,82 @@
       }
      ],
      "tip": "① points back one sentence; the reason for ② is the boy episode in the middle paragraph."
+    },
+    {
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "大学一年生の春、私は、駅前のコンビニで、アルバイトを始めた。最初の日は、レジの使い方も分からず、お客様が来るたびに、心臓がどきどきした。\n三日目のことだ。年配のお客様が、「ここの店員さんは、いつも元気がいいね」と言ってくださった。<u>①私は、その言葉がとてもうれしかった</u>。仕事がうまくできない私にも、できることがあると知ったからだ。それからは、むずかしいレジの操作ができなくても、大きな声であいさつすることだけは、忘れないようにした。\n半年たった今では、レジの仕事にもすっかり慣れた。後から入ってきた新しい人が落ち込んでいるときは、「元気な声は、それだけで立派な仕事ですよ」と言うようにしている。"
+      }
+     ],
+     "notes": [
+      {
+       "word": "年配",
+       "gloss": "年をとっている人"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q8",
+       "prompt": "筆者が<u>①私は、その言葉がとてもうれしかった</u>のは、なぜか。",
+       "choices": [
+        "店の中で、はじめて客にほめられたから。",
+        "元気がいいと言われて、仕事に自信がついたから。",
+        "自分にもできることがあると分かったから。",
+        "年配のお客様が、また来ると言ってくれたから。"
+       ],
+       "answerIndex": 2,
+       "kind": "理由",
+       "traps": [
+        "changed-detail",
+        "changed-detail",
+        null,
+        "not-in-text"
+       ],
+       "evidence": "仕事がうまくできない私にも、できることがあると知ったからだ。",
+       "explanation": "It showed the writer that there was something they could do: 3. 1 and 2 stay close to the text but change the reason (the point is having something to do, not being praised or confident); 4 is not said."
+      },
+      {
+       "id": "q9",
+       "prompt": "筆者が、レジの操作ができなくても忘れないようにしたことは何か。",
+       "choices": [
+        "客の顔を、早く覚えること",
+        "新しい人に、仕事を教えること",
+        "客に、元気だとほめてもらうこと",
+        "大きな声で、あいさつをすること"
+       ],
+       "answerIndex": 3,
+       "kind": "詳細",
+       "traps": [
+        "not-in-text",
+        "true-not-answer",
+        "changed-detail",
+        null
+       ],
+       "evidence": "大きな声であいさつすることだけは、忘れないようにした。",
+       "explanation": "Greeting in a loud voice: 4. 1 is not said; 2 comes later, after the writer was used to the job; 3 is what the customer said, not what the writer decided to do."
+      },
+      {
+       "id": "q10",
+       "prompt": "筆者は、新しい人に何と言うようにしているか。",
+       "choices": [
+        "元気な声を出すより、仕事の手順を覚えることが大切だ。",
+        "元気な声を出すことも、立派な仕事の一つだ。",
+        "最初は、うまくできなくても心配しなくてよい。",
+        "声を出すのが苦手なら、ほかの仕事をしてもよい。"
+       ],
+       "answerIndex": 1,
+       "kind": "主張",
+       "traps": [
+        "opposite",
+        null,
+        "changed-detail",
+        "not-in-text"
+       ],
+       "evidence": "「元気な声は、それだけで立派な仕事ですよ」と言うようにしている。",
+       "explanation": "A cheerful voice is a real job in itself: 2. 1 is the opposite; 3 is a general comfort the writer doesn't say; 4 is not said."
+      }
+     ]
     }
    ]
   },
@@ -153,7 +324,7 @@
      ],
      "questions": [
       {
-       "id": "q5",
+       "id": "q11",
        "prompt": "<u>①その考えは甘かった</u>とあるが、どのような考えか。",
        "choices": [
         "友人と一緒なら、ボランティアも楽しいだろうという考え",
@@ -173,7 +344,7 @@
        "explanation": "The writer thought primary-school maths would be easy to teach: 2. 3 is from the last paragraph and isn't the idea that proved wrong, 4 narrows it to subtraction, and 1 is never said."
       },
       {
-       "id": "q6",
+       "id": "q12",
        "prompt": "女の子がわかるようになるために、筆者はどのようなことをしたか。",
        "choices": [
         "同じ説明を、何度もくり返した。",
@@ -193,7 +364,7 @@
        "explanation": "The writer stopped explaining, asked where she was stuck, then counted with marbles: 3. 1 happened but didn't work, 4 changes what was done, and 2 is never said."
       },
       {
-       "id": "q7",
+       "id": "q13",
        "prompt": "<u>②私のほうがうれしくなってしまった</u>とあるが、なぜか。",
        "choices": [
         "やり方を変えたことで、女の子が理解できるようになったから",
@@ -213,7 +384,7 @@
        "explanation": "Her face lit up once the writer tried a new way: 1. 3 is the opposite (何度説明しても), and 2 and 4 are never said."
       },
       {
-       "id": "q8",
+       "id": "q14",
        "prompt": "この文章で筆者が一番言いたいことは何か。",
        "choices": [
         "教えるときは、自分の知っていることをできるだけたくさん話すべきだ。",
@@ -289,7 +460,7 @@
      "notes": [],
      "questions": [
       {
-       "id": "q9",
+       "id": "q15",
        "prompt": "会社員の木村さんは、平日は午後6時45分に仕事が終わる。会社から教室までは10分かかる。週末は予定があって参加できない。木村さんはこの教室に初めて参加するつもりで、エプロンは持っていない。木村さんが参加できるコースの、1回目の料金はいくらか。",
        "choices": [
         "2,700円",
@@ -309,7 +480,7 @@
        "explanation": "Kimura arrives at 6:55, so only D (Friday 19:00) fits: 3,200 − 500 + 200 for an apron = 2,900 yen (4). 1 is course B (it starts too early) or forgets the apron, 2 misses both notes, and 3 misses the first-time discount."
       },
       {
-       "id": "q10",
+       "id": "q16",
        "prompt": "山田さんは、小学1年生と3年生の子ども2人を連れて、Cコースに参加したい。山田さんは、前にもこの教室に来たことがある。エプロンは3人分持っている。料金はいくらか。",
        "choices": [
         "3,500円",

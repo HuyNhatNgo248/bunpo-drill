@@ -44,6 +44,106 @@
      ],
      "lead": "以下は、あるマンションの掲示板に貼られたお知らせである。",
      "tip": "The request is the ください sentence near the end; the rest is background."
+    },
+    {
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "私は、あまり水を飲まない人でした。のどがかわいたときだけ、ジュースやお茶を飲んでいたのです。ところが、最近、医者に「水分が足りないと、疲れやすくなりますよ」と言われ、朝起きたときと、昼ごはんの前に、コップ一杯の水を飲むことにしました。続けてみると、午後に眠くなることが減った気がします。水を飲むことは、簡単ですが、体にとって大切なことなのだと思いました。"
+      }
+     ],
+     "notes": [],
+     "questions": [
+      {
+       "id": "q2",
+       "prompt": "筆者が、水を飲むようになったのは、なぜか。",
+       "choices": [
+        "午後に眠くならないようにしたいと思ったから。",
+        "医者に、お茶やジュースをすすめられたから。",
+        "医者に、水分が足りないと疲れやすいと言われたから。",
+        "のどがよくかわくようになってしまったから。"
+       ],
+       "answerIndex": 2,
+       "kind": "理由",
+       "traps": [
+        "changed-detail",
+        "opposite",
+        null,
+        "not-in-text"
+       ],
+       "evidence": "医者に「水分が足りないと、疲れやすくなりますよ」と言われ、",
+       "explanation": "The doctor said too little water makes you tired, and that is why the writer started: 3. 1 is a result of drinking water, not the reason; 2 is the opposite; 4 is not said."
+      }
+     ]
+    },
+    {
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "会員の皆様へ\n来週の月曜日は、プールの清掃のため、一日中お休みとなります。ジムとスタジオは、いつもどおり午前十時から午後九時まで、ご利用になれます。お休みの日にプールの予約をされている方には、別の日に変えるご案内を、メールでお送りします。ご不便をおかけしますが、よろしくお願いいたします。\nさくらスポーツクラブ"
+      }
+     ],
+     "notes": [
+      {
+       "word": "清掃",
+       "gloss": "きれいに掃除すること"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q3",
+       "prompt": "このお知らせの内容に合っているものはどれか。",
+       "choices": [
+        "月曜日は、クラブのすべての場所が、一日中お休みになる。",
+        "月曜日は、プールは使えないが、ジムは使うことができる。",
+        "プールの予約をしていた人は、自分で別の日に変えなければならない。",
+        "月曜日は、ジムとスタジオが午後九時より早く閉まる。"
+       ],
+       "answerIndex": 1,
+       "kind": "詳細",
+       "traps": [
+        "opposite",
+        null,
+        "changed-detail",
+        "changed-detail"
+       ],
+       "evidence": "ジムとスタジオは、いつもどおり午前十時から午後九時まで、ご利用になれます。",
+       "explanation": "Only the pool is closed; the gym and studio keep their usual hours: 2. 1 is the opposite; 3 changes who acts (the club sends a notice by mail); 4 changes the hours."
+      }
+     ],
+     "lead": "以下は、あるスポーツクラブのお知らせである。"
+    },
+    {
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "山本さん\nお疲れ様です。来週の金曜日の飲み会の場所ですが、予定していたお店が、その日は予約でいっぱいだと分かりました。駅の北口にある別のお店を探しましたが、そこは二十人までしか入れません。参加者は十八人なので大丈夫ですが、もし増えるときは、早めに教えてください。お店の地図は、あとで送ります。\n田中"
+      }
+     ],
+     "notes": [],
+     "questions": [
+      {
+       "id": "q4",
+       "prompt": "田中さんが山本さんに特に伝えたいことは何か。",
+       "choices": [
+        "予定していたお店に、二十人まで入れるので、心配はいらないということ。",
+        "参加者が十八人より増えたら、また別のお店を探してほしいということ。",
+        "駅の北口にあるお店の予約を、山本さんにお願いしたいということ。",
+        "お店を変えたので、参加者が増えるときは知らせてほしいということ。"
+       ],
+       "answerIndex": 3,
+       "kind": "詳細",
+       "traps": [
+        "opposite",
+        "changed-detail",
+        "not-in-text",
+        null
+       ],
+       "evidence": "もし増えるときは、早めに教えてください。",
+       "explanation": "The shop was changed, and the writer asks to be told early if the number grows: 4. 1 is the opposite (the first shop is full); 2 changes who looks for a shop; 3 is not said."
+      }
+     ],
+     "lead": "以下は、田中さんが山本さんに送ったメールである。"
     }
    ]
   },
@@ -65,7 +165,7 @@
      ],
      "questions": [
       {
-       "id": "q2",
+       "id": "q5",
        "prompt": "筆者が<u>①返事をほとんど書かなかった</u>のはなぜか。",
        "choices": [
         "祖母の手紙には、何でもない話しか書かれていなかったから",
@@ -85,7 +185,7 @@
        "explanation": "The writer thought a phone call was quicker: 3. 1 is true but comes later and isn't the reason, 2 is never said, and 4 is the opposite (字はていねい)."
       },
       {
-       "id": "q3",
+       "id": "q6",
        "prompt": "<u>②それ</u>とは何か。",
        "choices": [
         "祖母の手紙に、天気や花の話が多かったこと",
@@ -105,7 +205,7 @@
        "explanation": "それ is the sentence just before: writing was hard for her, yet she did it: 2. 1 is true but not what それ points to, 3 isn't in the text, and 4 goes too far (she still wrote)."
       },
       {
-       "id": "q4",
+       "id": "q7",
        "prompt": "筆者の考えに合うものはどれか。",
        "choices": [
         "手紙の文字からは、相手が自分のことを思って手間をかけてくれたことが感じられる。",
@@ -126,6 +226,82 @@
       }
      ],
      "tip": "① is explained in its own sentence, ② points back one sentence, and the view follows ただ at the end."
+    },
+    {
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "半年前から、会社まで自転車で通っている。以前は電車で四十分かかっていたが、自転車なら三十五分で着く。最初は、運動のためになると思って始めたのだが、続けるうちに、<u>①別の楽しみ</u>が見つかった。\n電車の中では、いつもスマートフォンを見ていたので、窓の外の景色は、ほとんど覚えていない。ところが、自転車だと、通る道の様子がよく分かる。春には、川沿いの桜が咲くのを見つけ、夏には、小さなパン屋ができたことに気がついた。毎日同じ道でも、昨日と違うところが必ず一つはある。\n雨の日は電車で行くことになるが、自転車で通う日が待ち遠しい。通勤は、ただ会社に行くための時間だと思っていたが、今は、一日の中で一番気持ちが落ち着く時間になった。"
+      }
+     ],
+     "notes": [
+      {
+       "word": "通勤",
+       "gloss": "会社などに通うこと"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q8",
+       "prompt": "<u>①別の楽しみ</u>とは、どのような楽しみか。",
+       "choices": [
+        "電車より、早く会社に着くことができる楽しみ",
+        "運動をして、少しずつ体力がついてくる楽しみ",
+        "通る道の様子が、よく分かるようになる楽しみ",
+        "景色をスマートフォンで撮って、友人に見せる楽しみ"
+       ],
+       "answerIndex": 2,
+       "kind": "指示語",
+       "traps": [
+        "true-not-answer",
+        "true-not-answer",
+        null,
+        "not-in-text"
+       ],
+       "evidence": "ところが、自転車だと、通る道の様子がよく分かる。",
+       "explanation": "By bike the writer sees the road clearly: 3. 1 is a fact about the ride and 2 is the first aim, not the new enjoyment; 4 is not said."
+      },
+      {
+       "id": "q9",
+       "prompt": "筆者が、自転車で通うようになって気がついたことは何か。",
+       "choices": [
+        "夏になっても、川沿いの桜が咲いていたこと",
+        "電車の窓から見える店が、新しくなっていたこと",
+        "通勤の道に、小さなパン屋ができていたこと",
+        "通勤の道を走る自転車が、増えていたこと"
+       ],
+       "answerIndex": 2,
+       "kind": "詳細",
+       "traps": [
+        "changed-detail",
+        "changed-detail",
+        null,
+        "not-in-text"
+       ],
+       "evidence": "夏には、小さなパン屋ができたことに気がついた。",
+       "explanation": "A small bakery had opened on the road: 3. 1 changes the season; 2 changes the place (it was on the bike route); 4 is not said."
+      },
+      {
+       "id": "q10",
+       "prompt": "筆者は、今の通勤をどう思っているか。",
+       "choices": [
+        "会社に着くまでの、ただの移動時間だと思っている。",
+        "雨の日も、自転車で行きたいと思っている。",
+        "運動のために、がまんして続けている時間だと思っている。",
+        "一日の中で、一番気持ちが落ち着く時間だと思っている。"
+       ],
+       "answerIndex": 3,
+       "kind": "主張",
+       "traps": [
+        "opposite",
+        "changed-detail",
+        "changed-detail",
+        null
+       ],
+       "evidence": "今は、一日の中で一番気持ちが落ち着く時間になった。",
+       "explanation": "Now it is the calmest time of the day: 4. 1 is how the writer saw it before; 2 changes the detail (the writer takes the train on rainy days); 3 is the original aim, not the present feeling."
+      }
+     ]
     }
    ]
   },
@@ -151,7 +327,7 @@
      ],
      "questions": [
       {
-       "id": "q5",
+       "id": "q11",
        "prompt": "<u>①それで十分だ</u>とあるが、何が十分だと思っていたのか。",
        "choices": [
         "人に頼らず、自分の力で答えを見つけること",
@@ -171,7 +347,7 @@
        "explanation": "それ is finding answers alone, as the writer did instead of asking: 1. 2 is the opposite, 3 isn't what was enough, and 4 is never said."
       },
       {
-       "id": "q6",
+       "id": "q12",
        "prompt": "筆者がした失敗とはどのようなものか。",
        "choices": [
         "取引先に、書類を送るのを忘れてしまった。",
@@ -191,7 +367,7 @@
        "explanation": "The writer used a general format from the web, not the company's current one: 3. 1 changes what went wrong, 2 is the opposite (the writer never asked), and 4 mixes up the details."
       },
       {
-       "id": "q7",
+       "id": "q13",
        "prompt": "<u>②その言葉</u>を聞いて、筆者はどのようなことに気づいたか。",
        "choices": [
         "先輩も、昔は質問するのが苦手だったこと",
@@ -211,7 +387,7 @@
        "explanation": "The writer saw they had been protecting their pride: 4. 2 reverses the senior's point (not asking wastes time), 3 is the opposite, and 1 is never said."
       },
       {
-       "id": "q8",
+       "id": "q14",
        "prompt": "筆者の考えに合うものはどれか。",
        "choices": [
         "わからないことは、自分で調べずにすぐ人に聞くほうがいい。",
@@ -293,7 +469,7 @@
      "notes": [],
      "questions": [
       {
-       "id": "q9",
+       "id": "q15",
        "prompt": "市外に住み、市内の会社に勤めている田中さん（30歳）は、平日の夜しか時間がない。田中さんが参加できる教室の料金は、1か月いくらか。",
        "choices": [
         "4,000円",
@@ -313,7 +489,7 @@
        "explanation": "Only yoga is on weekday evenings: 3,500 yen, minus 500 because Tanaka works in the city = 3,000 (4). 3 misses the discount, 2 uses the over-65 rate, and 1 is a morning class."
       },
       {
-       "id": "q10",
+       "id": "q16",
        "prompt": "市内に住む山本さん（70歳）は、テニスを習いたい。ラケットは持っていないので、毎回借りるつもりだ。日曜日が4回ある月に、山本さんが払うお金は全部でいくらか。",
        "choices": [
         "2,500円",

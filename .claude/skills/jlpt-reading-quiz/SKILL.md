@@ -39,15 +39,14 @@ the official samples on jlpt.jp (N1R.pdf … N5R.pdf) if anything looks off:
 
 Arguments: $ARGUMENTS
 
-The level is the one named (N5–N1). If none is named, use N2. A set holds **5 passages**:
+The level is the one named (N5–N1). If none is named, use N2. A set of one type holds **5 passages**; a 総合 set holds the whole exam section:
 
 | The user asks for | One set holds |
 |---|---|
 | a type (`短文`, `中文`, `長文`, `統合`, `主張`, `情報検索`) | 5 passages of that type, each with the level's question count from the table above |
-| nothing, or `総合` | one passage of each type the level has |
-| `フル` | the level's whole exam section, as in the table above |
+| nothing, `総合` or `フル` | the level's whole exam section, with the passages and questions of the table above (N2: 21 questions, N3: 16) |
 
-Fewer passages only when the user asks ("2 passages"). Targets per passage are set by the
+Fewer passages only when the user asks ("2 passages"); a 総合 set is never cut down to one passage per type. Targets per passage are set by the
 app: 短文 2 min, 中文 6, 長文 10, 統合理解 6, 主張理解 10, 情報検索 6.
 
 A count ("3 sets") makes that many sets, each with new topics. Without one, make 1. Write

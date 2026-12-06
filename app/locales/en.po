@@ -21,6 +21,16 @@ msgstr "(reviewed)"
 msgid "{0} p.{1}"
 msgstr "{0} p.{1}"
 
+#. placeholder {0}: tests.length
+#: app/components/home/test-list/index.tsx:34
+msgid "{0} tests"
+msgstr "{0} tests"
+
+#. placeholder {0}: tests.length
+#: app/components/home/test-list/index.tsx:34
+msgid "{0} tests · {count} questions each"
+msgstr "{0} tests · {count} questions each"
+
 #. placeholder {0}: session.toRepeat
 #: app/components/flashcards/index.tsx:38
 msgid "{0} to repeat"
@@ -34,8 +44,7 @@ msgstr "{again, plural, one {Study it again} other {Study the # again}}"
 msgid "{again} needed again"
 msgstr "{again} needed again"
 
-#: app/components/home/test-list/NextTest.tsx:32
-#: app/components/home/test-list/TestTile.tsx:19
+#: app/components/home/test-list/TestCard.tsx:16
 #: app/components/reading/SetRow.tsx:40
 msgid "{answered} / {total} answered"
 msgstr "{answered} / {total} answered"
@@ -129,13 +138,16 @@ msgstr "{time} on it · target {goal}"
 msgid "{total, plural, one {# card} other {# cards}}"
 msgstr "{total, plural, one {# card} other {# cards}}"
 
-#: app/components/home/test-list/NextTest.tsx:26
 #: app/components/quiz/index.tsx:99
 #: app/components/reading/SetRow.tsx:48
 #: app/components/reading/SetRow.tsx:76
 #: app/components/welcome/TrialTests.tsx:104
 msgid "{total, plural, one {# question} other {# questions}}"
 msgstr "{total, plural, one {# question} other {# questions}}"
+
+#: app/components/home/test-list/TestCard.tsx:62
+msgid "{total} questions"
+msgstr "{total} questions"
 
 #: app/components/quiz/CheckSection.tsx:45
 msgid "{unanswered, plural, one {# question in this part is unanswered. Check anyway?} other {# questions in this part are unanswered. Check anyway?}}"
@@ -268,6 +280,10 @@ msgstr "Account"
 msgid "Again"
 msgstr "Again"
 
+#: app/components/home/test-list/TestFilter.tsx:10
+msgid "All"
+msgstr "All"
+
 #: app/components/quiz/SubmitBar.tsx:30
 msgid "All answered"
 msgstr "All answered"
@@ -312,7 +328,7 @@ msgstr "Answered {done} / {total}"
 msgid "At least 8 characters"
 msgstr "At least 8 characters"
 
-#: app/components/home/test-list/Figures.tsx:14
+#: app/components/home/test-list/Figures.tsx:16
 msgid "Average"
 msgstr "Average"
 
@@ -358,11 +374,11 @@ msgstr "Back to the mock tests"
 msgid "Back to the tests"
 msgstr "Back to the tests"
 
-#: app/components/home/test-list/index.tsx:25
+#: app/components/home/test-list/TestCard.tsx:32
 msgid "Below the pass line"
 msgstr "Below the pass line"
 
-#: app/components/home/test-list/Figures.tsx:15
+#: app/components/home/test-list/Figures.tsx:20
 msgid "Best"
 msgstr "Best"
 
@@ -482,7 +498,7 @@ msgstr "Choose the most natural form for the （　） in a sentence, out of 4."
 msgid "Close"
 msgstr "Close"
 
-#: app/components/home/test-list/NextTest.tsx:39
+#: app/components/home/test-list/TestAction.tsx:12
 #: app/components/reading/SetRow.tsx:71
 msgid "Continue"
 msgstr "Continue"
@@ -605,6 +621,10 @@ msgstr "Every word of {chapter} becomes not learned again, in every lesson."
 msgid "Every word of {chapter} becomes not learned again."
 msgstr "Every word of {chapter} becomes not learned again."
 
+#: app/components/home/test-list/TestFilter.tsx:16
+msgid "Filter by status"
+msgstr "Filter by status"
+
 #: app/components/info/ReadingInfo.tsx:21
 msgid "Find the information you need in an ad, notice, brochure or business document."
 msgstr "Find the information you need in an ad, notice, brochure or business document."
@@ -695,8 +715,8 @@ msgstr "If there's an account for {sent}, we sent the link. It works for one hou
 msgid "If you didn't ask for this, ignore this email. Your password won't change."
 msgstr "If you didn't ask for this, ignore this email. Your password won't change."
 
-#: app/components/home/test-list/index.tsx:23
-#: app/components/home/test-list/NextTest.tsx:19
+#: app/components/home/test-list/TestCard.tsx:36
+#: app/components/home/test-list/TestFilter.tsx:11
 #: app/components/reading/GroupList.tsx:93
 msgid "In progress"
 msgstr "In progress"
@@ -850,6 +870,10 @@ msgstr "Missed last time"
 msgid "Mock tests"
 msgstr "Mock tests"
 
+#: app/components/home/test-list/index.tsx:38
+msgid "Mock tests across the weeks of your grammar notes"
+msgstr "Mock tests across the weeks of your grammar notes"
+
 #. placeholder {0}: card.headword
 #: app/components/flashcards/CardFace.tsx:156
 msgid "More words with <0>{0}</0>"
@@ -895,10 +919,6 @@ msgstr "Next question"
 msgid "Next set"
 msgstr "Next set"
 
-#: app/components/home/test-list/NextTest.tsx:19
-msgid "Next test"
-msgstr "Next test"
-
 #: app/components/welcome/SampleQuiz.tsx:71
 msgid "Nice work"
 msgstr "Nice work"
@@ -935,8 +955,9 @@ msgstr "Not an official JLPT service. For exam dates and registration, see <0>jl
 msgid "Not learned yet. Study them again now, or they come back after the new cards."
 msgstr "Not learned yet. Study them again now, or they come back after the new cards."
 
-#: app/components/home/test-list/index.tsx:22
-#: app/components/home/test-list/TestTile.tsx:19
+#: app/components/home/test-list/TestCard.tsx:16
+#: app/components/home/test-list/TestCard.tsx:40
+#: app/components/home/test-list/TestFilter.tsx:12
 msgid "Not taken"
 msgstr "Not taken"
 
@@ -988,7 +1009,8 @@ msgstr "Part {no} checked"
 msgid "Passage （{num}）"
 msgstr "Passage （{num}）"
 
-#: app/components/home/test-list/index.tsx:24
+#: app/components/home/test-list/TestCard.tsx:32
+#: app/components/home/test-list/TestFilter.tsx:13
 msgid "Passed"
 msgstr "Passed"
 
@@ -1218,6 +1240,10 @@ msgstr "Resume"
 msgid "Retake wrong ones"
 msgstr "Retake wrong ones"
 
+#: app/components/home/test-list/TestAction.tsx:12
+msgid "Review"
+msgstr "Review"
+
 #: app/components/flashcards/SessionDone.tsx:62
 msgid "Review again"
 msgstr "Review again"
@@ -1346,7 +1372,7 @@ msgstr "Something went wrong"
 msgid "Sounds sensible, but the passage never says it."
 msgstr "Sounds sensible, but the passage never says it."
 
-#: app/components/home/test-list/NextTest.tsx:39
+#: app/components/home/test-list/TestAction.tsx:12
 #: app/components/kanji/chapter-list/QuizRow.tsx:34
 #: app/components/quiz/index.tsx:121
 #: app/components/reading/SetRow.tsx:78
@@ -1389,7 +1415,7 @@ msgstr "Take it again"
 msgid "Take the quiz"
 msgstr "Take the quiz"
 
-#: app/components/home/test-list/Figures.tsx:13
+#: app/components/home/test-list/Figures.tsx:14
 msgid "Taken"
 msgstr "Taken"
 

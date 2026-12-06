@@ -38,6 +38,140 @@
               "explanation": "Being prepared can also help others: 3. 1 goes too far from one case, 2 is a detail, and 4 contradicts the writer's attitude."
             }
           ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "忙しい人ほど、短い時間でも本を読むとよいと言われる。しかし、私は、本を読む時間がないと感じるときこそ、読書から離れてはいけないと考えている。なぜなら、時間がないときには、目の前のことしか見えなくなりがちだからだ。そんなとき、全く別の世界の話に触れると、気持ちに余裕が生まれ、問題の捉え方も変わってくる。読書は暇つぶしではなく、忙しさとうまく付き合うための方法なのではないだろうか。"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q2",
+              "prompt": "筆者の考えに合うものはどれか。",
+              "choices": [
+                "読書は、時間に余裕のあるときにだけ、楽しみとして続けるのがよい。",
+                "忙しいときに本を読むと、気持ちに余裕が生まれ、問題を考えやすくなる。",
+                "本を読むと、目の前にある問題がすぐに解決できるようになるものだ。",
+                "短い時間で読める本を選べば、忙しい人でも読書を続けやすくなる。"
+              ],
+              "answerIndex": 1,
+              "kind": "主張",
+              "traps": [
+                "opposite",
+                null,
+                "changed-detail",
+                "not-in-text"
+              ],
+              "evidence": "読書は暇つぶしではなく、忙しさとうまく付き合うための方法なのではないだろうか。",
+              "explanation": "The last sentence says reading is a way to cope with being busy, and the sentences before it say it gives room to rethink a problem: 2. 1 is the opposite; 3 overstates (the problem is seen differently, not solved at once); 4 is never said."
+            }
+          ],
+          "tip": "The writer's view is the hedged last sentence; the 「なぜなら」 sentence only gives the reason."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "株式会社青山商事　ご担当者様\nいつもお世話になっております。ご注文いただきました事務用の椅子につきまして、ご連絡いたします。当初は今月二十日にお届けする予定でしたが、メーカーの製造に遅れが出ており、お届けは二十七日頃になる見込みです。ご迷惑をおかけし、誠に申し訳ございません。なお、お急ぎの場合は、在庫のある別の型番を先にお届けすることも可能です。ご希望の際は、今週中にご連絡いただけますと幸いです。\n北山家具販売"
+            }
+          ],
+          "notes": [
+            {
+              "word": "型番",
+              "gloss": "商品の種類を表す番号や記号"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "prompt": "このメールの内容に合うものはどれか。",
+              "choices": [
+                "届けるのが遅れるが、急ぐ場合は別の型番を先に届けることもできる。",
+                "製造が間に合わないため、注文を取り消してもらいたいと伝えているものだ。",
+                "二十日までに、別の型番に変えるかどうかを知らせてほしいと伝えている。",
+                "在庫のある型番を、二十七日以降に追加で注文してほしいと伝えている。"
+              ],
+              "answerIndex": 0,
+              "kind": "詳細",
+              "traps": [
+                null,
+                "not-in-text",
+                "changed-detail",
+                "changed-detail"
+              ],
+              "evidence": "お届けは二十七日頃になる見込みです。",
+              "explanation": "The delay to about the 27th and the offer of another model for urgent orders: 1. 2 is not said; 3 changes the date (reply is wanted within this week); 4 changes what is offered (a model sent first, not an extra order)."
+            }
+          ],
+          "lead": "以下は、ある会社が取引先に送ったメールの内容である。",
+          "tip": "The delay is stated first; the offer for urgent cases comes after なお."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "会議の最初に、仕事とは関係のない雑談をする職場がある。時間のむだだと感じる人もいるだろう。しかし、雑談は、参加者の緊張をほぐし、発言しやすい雰囲気をつくる役割を果たしている。実際、最初に全員が一言ずつ話した会議では、後から出る意見の数が増えたという調査もある。会議の効率だけを考えれば、雑談は削るべきものに見えるが、よい意見が出る場をつくるという点では、むしろ必要な時間なのである。"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q4",
+              "prompt": "筆者は、会議の最初の雑談をどう考えているか。",
+              "choices": [
+                "会議の効率を上げるために、できるだけ短くするべきものだ。",
+                "意見が出やすい雰囲気をつくるための、必要な時間だ。",
+                "参加者の緊張が強い会議でだけ、行えばよいと思われるものだ。",
+                "仕事の話に入る前に、全員が意見を出し合うための大切な時間だ。"
+              ],
+              "answerIndex": 1,
+              "kind": "主張",
+              "traps": [
+                "opposite",
+                null,
+                "missed-condition",
+                "changed-detail"
+              ],
+              "evidence": "よい意見が出る場をつくるという点では、むしろ必要な時間なのである。",
+              "explanation": "The last sentence calls it a necessary time for producing good opinions: 2. 1 is the view of those who call it a waste, which the writer argues against; 3 adds a condition the text doesn't; 4 changes what happens in the talk (a word each, not opinions)."
+            }
+          ],
+          "tip": "The view comes after しかし, and the last sentence repeats it with むしろ."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "最近、手書きの手紙をもらうことが少なくなった。メールなら、短い時間で用件を伝えられるし、間違えても書き直しが簡単だ。それに比べて、手紙は書くのに手間がかかる。ところが、先日、友人から届いた手紙を読んだとき、文字の形や書き直したあとから、その人が言葉を選んでいる様子が伝わってきて、<u>うれしくなった</u>。手間がかかるということは、相手のために時間を使ったという印象を与えるということなのかもしれない。"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q5",
+              "prompt": "筆者が<u>うれしくなった</u>のはなぜか。",
+              "choices": [
+                "メールよりも短い時間で、用件がよく分かったから。",
+                "自分のために、言葉を選んでくれたことが伝わってきたから。",
+                "間違いが一つもなく、整った文字で書かれていたから。",
+                "久しぶりに、友人の近況を詳しく知ることができたから。"
+              ],
+              "answerIndex": 1,
+              "kind": "理由",
+              "traps": [
+                "changed-detail",
+                null,
+                "opposite",
+                "not-in-text"
+              ],
+              "evidence": "文字の形や書き直したあとから、その人が言葉を選んでいる様子が伝わってきて、",
+              "explanation": "The writer sees the shape of the letters and the rewrites and feels the friend chose words with care: 2. 1 is a merit of email, not of the letter; 3 is the opposite (there are rewrites); 4 is not said."
+            }
+          ],
+          "tip": "The reason is in the ところが sentence, and the last sentence generalises it."
         }
       ]
     },
@@ -60,7 +194,7 @@
           "tip": "① is explained in its own sentence; ② refers back to the woman's situation.",
           "questions": [
             {
-              "id": "q2",
+              "id": "q6",
               "prompt": "筆者が<u>①面倒になってしまった</u>のはなぜか。",
               "choices": [
                 "声をかけても、相手が答えてくれないことがあったから",
@@ -80,7 +214,7 @@
               "explanation": "Greetings sometimes got no reply: 1. 2 is the result, not the cause, and 3 and 4 aren't said."
             },
             {
-              "id": "q3",
+              "id": "q7",
               "prompt": "<u>②わかっていた</u>とあるが、何がわかっていたのか。",
               "choices": [
                 "エレベーターが止まった理由",
@@ -100,7 +234,7 @@
               "explanation": "They knew who needed help: 3. 1, 2 and 4 aren't what was known."
             },
             {
-              "id": "q4",
+              "id": "q8",
               "prompt": "筆者の考えに合うものはどれか。",
               "choices": [
                 "近所付き合いは、わずらわしいのでしないほうがいい。",
@@ -120,6 +254,168 @@
               "explanation": "Everyday greetings build ties that help in a crisis: 4. 1 and 2 contradict the text, and 3 goes too far (特別なことをする必要はない)."
             }
           ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "眠っている間に、人の脳は昼間に覚えたことを整理しているといわれる。<u>①この働き</u>は、特に眠りの深い時間帯に活発になるらしい。ある実験では、単語を覚えた後で眠った人と、同じ時間だけ起きていた人とで、翌日の成績を比べた。その結果、眠った人のほうが、単語をよく覚えていた。夢を見ることも、この整理と関係しているという説がある。\nでは、夜遅くまで勉強したほうが、効果が高いのだろうか。実は、そうとは限らない。睡眠時間を削って勉強しても、脳が情報を整理する時間が足りなくなるため、せっかく覚えたことが定着しにくくなるからである。つまり、<u>②試験の前の夜に徹夜をする</u>のは、あまりよい方法とは言えない。\nもちろん、睡眠だけで記憶の良しあしが決まるわけではない。覚えたことを、時間をおいて何度か思い出してみることも大切である。また、眠る前に長い時間スマートフォンを見ていると、眠りが浅くなることもある。それでも、勉強と睡眠をひと続きのものとして考えることは、効率よく学ぶための第一歩になるだろう。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "定着",
+              "gloss": "覚えたことが、しっかり頭に残ること"
+            },
+            {
+              "word": "良しあし",
+              "gloss": "よいか悪いかということ"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q9",
+              "prompt": "<u>①この働き</u>とは、どのような働きか。",
+              "choices": [
+                "眠っている間に、覚えたことを整理する働き",
+                "眠りが深い時間帯に、脳が完全に休むという働き",
+                "単語を覚えたあとで、翌日の成績をよくする働き",
+                "起きている間に、新しい情報をたくさん集める働き"
+              ],
+              "answerIndex": 0,
+              "kind": "指示語",
+              "traps": [
+                null,
+                "changed-detail",
+                "true-not-answer",
+                "opposite"
+              ],
+              "evidence": "眠っている間に、人の脳は昼間に覚えたことを整理しているといわれる。",
+              "explanation": "The sentence before ① says the brain sorts what was learned in the day while asleep: 1. 2 changes it (the brain is working, not resting); 3 is a result of the experiment; 4 is the opposite (it happens during sleep)."
+            },
+            {
+              "id": "q10",
+              "prompt": "筆者が、<u>②試験の前の夜に徹夜をする</u>のをよい方法と言えないと考えるのはなぜか。",
+              "choices": [
+                "夜遅くまで起きていると、翌日の試験の時間に眠くなってしまうから。",
+                "眠らずに勉強しても、新しい単語が一つも覚えられなくなるから。",
+                "睡眠が減ると、覚えたことの整理が間に合わなくなるから。",
+                "時間をおいて何度か思い出すことが、できなくなってしまうから。"
+              ],
+              "answerIndex": 2,
+              "kind": "理由",
+              "traps": [
+                "not-in-text",
+                "over-general",
+                null,
+                "missed-condition"
+              ],
+              "evidence": "睡眠時間を削って勉強しても、脳が情報を整理する時間が足りなくなるため、せっかく覚えたことが定着しにくくなるからである。",
+              "explanation": "Less sleep leaves less time for sorting, so what was learned doesn't stay: 3. 1 is not said; 2 goes too far (it stays less well, not at all); 4 is a different point, made in the next paragraph."
+            },
+            {
+              "id": "q11",
+              "prompt": "この文章の内容に合うものはどれか。",
+              "choices": [
+                "睡眠さえ十分にとれば、勉強の仕方を工夫する必要はなくなる。",
+                "覚えたことは、眠る前に何度も思い出してみるのがよい。",
+                "学ぶ効率を上げるには、勉強と睡眠を合わせて考えるのがよい。",
+                "夜遅くまで勉強するほど、覚えたことはよく残るものだ。"
+              ],
+              "answerIndex": 2,
+              "kind": "主張",
+              "traps": [
+                "over-general",
+                "changed-detail",
+                null,
+                "opposite"
+              ],
+              "evidence": "勉強と睡眠をひと続きのものとして考えることは、効率よく学ぶための第一歩になるだろう。",
+              "explanation": "The last sentence: think of study and sleep as one chain: 3. 1 is too strong (sleep alone doesn't decide it); 2 changes the advice (recall after some time); 4 is the opposite."
+            }
+          ],
+          "tip": "① points back to the first sentence; the writer's view is in the last sentence."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "私の家の近くの商店街に、小さな八百屋がある。大きなスーパーができてからは客が減ったと聞いていたが、先日、そこで買い物をして、少し驚いた。店の奥には、近くの農家から届いたという野菜が、箱のまま積まれていた。\n野菜を選んでいると、店のおじさんが、「それは今日はやめて、明日食べるなら、こっちがいいよ」と声をかけてきた。<u>①私は、思わず手を止めた</u>。店の人が、売りたい野菜ではなく、私の予定に合う野菜を教えてくれたからである。安くはなかったが、その日の夕食のサラダは、いつもよりおいしく感じられた。おじさんは、「うちは、毎朝仕入れた分しか並べないからね」と笑っていた。\n考えてみれば、スーパーでは、品物の値段や産地は分かっても、いつ食べるのがいちばんおいしいかまでは分からない。スーパーで買った野菜は、どこか味気なく感じる日もある。店の人との短い会話が、<u>②その情報</u>を運んでくれるのだ。便利さを求めて大きな店に行く人が増えるのは当然だが、小さな店には、数字に表れない価値があるのではないか。私は、これからも時々あの八百屋に足を運ぶつもりだ。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "産地",
+              "gloss": "農作物や品物が作られた場所"
+            },
+            {
+              "word": "足を運ぶ",
+              "gloss": "わざわざ出かけていく"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "prompt": "<u>①私は、思わず手を止めた</u>のはなぜか。",
+              "choices": [
+                "野菜の値段が、スーパーよりもずっと安かったから。",
+                "おじさんが、いちばん売りたい野菜を親切に勧めてくれたから。",
+                "売るためでなく、自分の予定に合う野菜を教えてくれたから。",
+                "おじさんが、いつも買っている野菜を覚えていてくれたから。"
+              ],
+              "answerIndex": 2,
+              "kind": "理由",
+              "traps": [
+                "opposite",
+                "changed-detail",
+                null,
+                "not-in-text"
+              ],
+              "evidence": "店の人が、売りたい野菜ではなく、私の予定に合う野菜を教えてくれたからである。",
+              "explanation": "The shop owner told her the vegetable that fits her plan, not the one he wanted to sell: 3. 1 is the opposite (it wasn't cheap); 2 changes the detail; 4 is not said."
+            },
+            {
+              "id": "q13",
+              "prompt": "<u>②その情報</u>とは何か。",
+              "choices": [
+                "品物の値段と、その品物が作られた場所",
+                "野菜をいつ食べるのがいちばんおいしいか",
+                "商店街を訪れる客が、減っている理由",
+                "スーパーで安く買える野菜の種類"
+              ],
+              "answerIndex": 1,
+              "kind": "指示語",
+              "traps": [
+                "true-not-answer",
+                null,
+                "not-in-text",
+                "not-in-text"
+              ],
+              "evidence": "いつ食べるのがいちばんおいしいかまでは分からない。",
+              "explanation": "The sentence before ②: supermarkets tell price and origin but not when to eat a vegetable at its best: 2. 1 is what the supermarket does tell; 3 and 4 are not mentioned."
+            },
+            {
+              "id": "q14",
+              "prompt": "筆者は、小さな店についてどう考えているか。",
+              "choices": [
+                "値段が安いことが、大きな店にはない利点だ。",
+                "大きな店は、小さな店を守るために少なくしたほうがよい。",
+                "便利さや値段では測れない価値がある。",
+                "店の人との会話を楽しめる人だけが、行けばよい店だ。"
+              ],
+              "answerIndex": 2,
+              "kind": "主張",
+              "traps": [
+                "opposite",
+                "over-general",
+                null,
+                "missed-condition"
+              ],
+              "evidence": "小さな店には、数字に表れない価値があるのではないか。",
+              "explanation": "The hedged sentence near the end: small shops have a value that numbers don't show: 3. 1 is the opposite (it wasn't cheap); 2 is never argued (big shops growing is called natural); 4 adds a condition."
+            }
+          ],
+          "tip": "① is explained by the から sentence right after it; the writer's view is the hedged sentence near the end."
         }
       ]
     },
@@ -148,7 +444,7 @@
           "tip": "B grants A's main benefit (確かに…かもしれない) before objecting.",
           "questions": [
             {
-              "id": "q5",
+              "id": "q15",
               "prompt": "AとBのどちらの文章にも触れられている点は何か。",
               "choices": [
                 "思春期の子どもは、夜型になりやすいこと",
@@ -168,7 +464,7 @@
               "explanation": "Both agree a later start means more sleep: 2. 1 is only in A, and 3 and 4 only in B."
             },
             {
-              "id": "q6",
+              "id": "q16",
               "prompt": "AとBの筆者は、始業時間を遅くすることについてどのように考えているか。",
               "choices": [
                 "AもBも、遅くするべきだと考えている。",
@@ -214,7 +510,7 @@
           "tip": "The reason follows the underline (〜からだ); the claim is the last paragraph.",
           "questions": [
             {
-              "id": "q7",
+              "id": "q17",
               "prompt": "八割ほどの出来で資料を提出したとき、上司はどう言ったか。",
               "choices": [
                 "不完全な資料を出したことを、叱った。",
@@ -234,7 +530,7 @@
               "explanation": "The boss was glad it came early so the team could discuss it: 2. 1 and 3 contradict this, and 4 isn't said."
             },
             {
-              "id": "q8",
+              "id": "q18",
               "prompt": "一人で完璧を求めると<u>かえって質が下がる</u>のはなぜか。",
               "choices": [
                 "八割の出来では、上司に叱られるから",
@@ -254,7 +550,7 @@
               "explanation": "You miss others' input and overlook things when tired: 3. 4 is denied (悪いことではない), and 1 and 2 contradict the passage."
             },
             {
-              "id": "q9",
+              "id": "q19",
               "prompt": "この文章で筆者が最も言いたいことは何か。",
               "choices": [
                 "仕事は、八割の出来で終わらせてよい。",
@@ -325,7 +621,7 @@
           "tip": "Pick the room by size, the column by time, then apply each ※ in turn.",
           "questions": [
             {
-              "id": "q10",
+              "id": "q20",
               "prompt": "市内の合唱団（30人）が、午後に練習をしたい。全員が入れる部屋のうち、最も安い利用料はいくらか。",
               "choices": [
                 "1,250円",
@@ -345,7 +641,7 @@
               "explanation": "Thirty people don't fit the practice room, so the small hall: 14,000, halved = 7,000 yen (2). 1 and 4 use the practice room, and 3 misses the discount."
             },
             {
-              "id": "q11",
+              "id": "q21",
               "prompt": "市内の団体が、夜に大ホールで入場料を取るコンサートを開く場合、利用料はいくらか。",
               "choices": [
                 "22,500円",
