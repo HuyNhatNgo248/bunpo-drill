@@ -8,92 +8,102 @@
       "type": "reading-short",
       "passages": [
         {
-          "lead": "以下は、ある会社の社員に届いたメールの内容である。",
           "blocks": [
             {
               "kind": "text",
-              "text": "社員各位\n総務部です。来月から、会議室の予約方法を変更します。これまでは総務部に電話で申し込んでいただいていましたが、来月1日からは社内のシステムで各自予約してください。予約できるのは、使用日の2週間前からです。また、30分以上連絡なく使われなかった予約は、自動的に取り消されますのでご注意ください。\n不明な点は、総務部までお問い合わせください。"
+              "text": "社員各位\n総務部です。来月1日から、会議室の予約方法が変わります。これまでは総務部への電話で受け付けていましたが、今後は社内システムから各自で予約していただきます。予約は使用日の2週間前から可能で、当日でも空きがあれば申し込めます。なお、開始時刻を30分過ぎても使用されていない予約は自動的に取り消され、ほかの方が使えるようになります。会議が中止になった場合は、ご自身でシステムから取り消してください。\nご不明な点は、総務部までお問い合わせください。"
             }
           ],
-          "notes": [],
-          "tip": "The main change is in the これまでは…が sentence.",
+          "notes": [
+            {
+              "word": "各位",
+              "gloss": "皆さま"
+            }
+          ],
           "questions": [
             {
               "id": "q1",
               "prompt": "このメールの内容と合うものはどれか。",
               "choices": [
-                "来月からも、総務部に電話で申し込む。",
-                "来月からは、社員が自分でシステムを使って会議室を予約する。",
-                "予約は、使用日の1か月前からできる。",
-                "予約は、使用日の前日まで受け付けない。"
-              ],
-              "answerIndex": 1,
-              "kind": "詳細",
-              "traps": [
-                "opposite",
-                null,
-                "changed-detail",
-                "not-in-text"
-              ],
-              "evidence": "これまでは総務部に電話で申し込んでいただいていましたが、来月1日からは社内のシステムで各自予約してください。",
-              "explanation": "From next month staff book rooms themselves in the system (2). 1 is the old way, 3 changes 2 weeks to a month, and 4 isn't said."
-            }
-          ]
-        },
-        {
-          "blocks": [
-            {
-              "kind": "text",
-              "text": "聞き上手な人とは、どのような人だろうか。多くの人は、相づちがうまい人や、話を途切れさせない人を思い浮かべるかもしれない。だが、私は、相手が話し終えるまで、自分の意見を言わずに待てる人こそ、聞き上手だと考えている。話の途中で口をはさまれると、話し手は、最後まで聞いてもらえていないと感じてしまうからである。上手に聞くための技術よりも、相手の話を最後まで受け止める姿勢のほうが大切なのではないだろうか。"
-            }
-          ],
-          "notes": [],
-          "questions": [
-            {
-              "id": "q2",
-              "prompt": "筆者は、聞き上手な人とは、どのような人だと考えているか。",
-              "choices": [
-                "相づちを打ちながら、相手の話を途切れさせないようにする人。",
-                "相手の話に合わせて、自分の意見も適度に言うことができる人。",
-                "相手が話し終えるまで、自分の意見を言わずに待てる人。",
-                "話し手が言いたいことを察して、先に言ってあげられる人。"
+                "会議室を使う人は、使用日の2週間前までに予約を済ませておく。",
+                "会議が取りやめになったら、総務部に電話をして予約を消してもらう。",
+                "予約の時刻から30分たっても使われない部屋は、ほかの人が使える。",
+                "当日に会議室を使いたいときは、システムからは予約ができない。"
               ],
               "answerIndex": 2,
-              "kind": "主張",
+              "kind": "詳細",
               "traps": [
-                "true-not-answer",
-                "opposite",
+                "changed-detail",
+                "changed-detail",
                 null,
-                "not-in-text"
+                "opposite"
               ],
-              "evidence": "相手が話し終えるまで、自分の意見を言わずに待てる人こそ、聞き上手だと考えている。",
-              "explanation": "The writer says a good listener waits without giving an opinion until the speaker finishes: 3. 1 is the common image the writer sets aside; 2 is the opposite; 4 is not said."
+              "evidence": "なお、開始時刻を30分過ぎても使用されていない予約は自動的に取り消され、ほかの方が使えるようになります。",
+              "explanation": "An unused booking is cancelled after 30 minutes and others can use the room: 3. 1 turns \"from two weeks before\" into a deadline (same-day booking is also allowed); 2 sends the cancellation to the old phone route (you cancel it yourself in the system); 4 is the opposite: same-day booking is possible in the system if a room is free."
             }
           ],
-          "tip": "The view is the だが sentence; the usual image of a good listener comes first and is rejected."
+          "lead": "以下は、ある会社の社員に届いたメールの内容である。",
+          "tip": "Four details (start date, same-day, 30 minutes, cancelling) sit in the middle sentences; check each choice against its own sentence."
         },
         {
           "blocks": [
             {
               "kind": "text",
-              "text": "社員各位\n総務部です。今年の健康診断の日程について、次のとおりお知らせします。受診日は、部署ごとに決まっていますので、別紙の一覧でご確認ください。業務の都合で指定の日に受けられない場合は、今月中に総務部までご連絡いただければ、予備日に変更できます。ただし、予備日は二日間しかないため、お早めにお願いします。なお、検査の前日は、午後九時以降、食事をしないようにしてください。"
+              "text": "聞き上手というと、相づちがうまい人や、話を途切れさせない人を思い浮かべるかもしれない。だが、私は、相手が話し終えるまで口をはさまずに待てる人こそ聞き上手だと思う。口をはさむとは、反論することだけではない。相手の言いたいことを先回りして言ってしまうのも、たとえ善意からであっても、話し手の言葉を奪うことになる。もちろん、黙って待つことは、相手の意見に賛成することとは違う。自分の考えは、相手が話し終えてから伝えればよいのである。"
             }
           ],
           "notes": [
             {
-              "word": "予備日",
-              "gloss": "予定が合わないときのために、あけてある日"
+              "word": "先回り",
+              "gloss": "相手より先に何かをすること"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q2",
+              "prompt": "筆者の考える聞き上手とは、どのような人か。",
+              "choices": [
+                "自分の考えを言う前に、相手の話を短くまとめて確かめられる人",
+                "話し手の言いたいことを察して、代わりに言葉にしてあげられる人",
+                "反論があっても口に出さず、相手の意見に合わせられる人",
+                "途中で割り込まず、話し手に最後まで話をさせられる人"
+              ],
+              "answerIndex": 3,
+              "kind": "主張",
+              "traps": [
+                "not-in-text",
+                "opposite",
+                "changed-detail",
+                null
+              ],
+              "evidence": "だが、私は、相手が話し終えるまで口をはさまずに待てる人こそ聞き上手だと思う。",
+              "explanation": "The writer's listener lets the speaker finish without cutting in: 4. 1 is not in the text (the writer only says to give your own view once they finish); 2 is what the writer calls taking the speaker's words away; 3 turns waiting into agreeing, which the writer says is different."
+            }
+          ],
+          "tip": "The view comes early, in the だが sentence; the rest says what counts as interrupting and what waiting does not mean."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "市民健康診断のお知らせ\n今年度の市民健康診断を、6月1日から9月30日まで、市内の指定医療機関で実施します。対象は、40歳以上の市民の方です。受診の際は、同封の受診券と保険証を医療機関の窓口にお出しください。受診券をなくされた場合は、市の健康推進課で再発行いたします。例年、9月は大変混み合いますので、お早めにご予約ください。なお、検査の前日は、夜9時以降、水以外の飲食はお控えください。\n問い合わせ先：健康推進課"
+            }
+          ],
+          "notes": [
+            {
+              "word": "受診",
+              "gloss": "医者にみてもらうこと"
             }
           ],
           "questions": [
             {
               "id": "q3",
-              "prompt": "このメールの内容に合うものはどれか。",
+              "prompt": "このお知らせの内容と合うものはどれか。",
               "choices": [
-                "指定された日に受診できない場合は、今月中に総務部に連絡する。",
-                "受診日は部署ごとに違うので、総務部に問い合わせて日程を聞く。",
-                "予備日を使いたい人は、検査の前日の午後九時までに連絡をする。",
-                "業務が忙しい部署の社員は、予備日の二日間のうちに全員で受診する。"
+                "検査の前の晩は、9時を過ぎたら水しか口にしないようにする。",
+                "受診券をなくした人は、受診する医療機関で新しいものをもらう。",
+                "保険証を忘れた人は、市の健康推進課で受診券を出してもらう。",
+                "9月は混み合うため、受診できるのは8月の末までとなっている。"
               ],
               "answerIndex": 0,
               "kind": "詳細",
@@ -101,83 +111,92 @@
                 null,
                 "changed-detail",
                 "changed-detail",
-                "not-in-text"
-              ],
-              "evidence": "業務の都合で指定の日に受けられない場合は、今月中に総務部までご連絡いただければ、予備日に変更できます。",
-              "explanation": "Those who can't go on their day tell the General Affairs Department within the month: 1. 2 changes the way to learn the date (check the attached list); 3 mixes up the 9 p.m. meal rule with the deadline; 4 is not said."
-            }
-          ],
-          "lead": "以下は、ある会社の社内に送られたメールの内容である。",
-          "tip": "The one thing employees must do is in the 場合 sentence; the rest is information."
-        },
-        {
-          "blocks": [
-            {
-              "kind": "text",
-              "text": "スマートフォンのおかげで、いつでも気軽に写真が撮れるようになった。便利な反面、撮った写真を見返すことが少なくなったと感じる人も多いのではないだろうか。私も、旅行先で数百枚の写真を撮りながら、帰ってから見たのはほんの数枚だけだった。撮ることに夢中になるうちに、目の前の景色をゆっくり味わう時間が減っていたのだと思う。最近は、<u>撮る枚数をあえて決めて</u>出かけるようにしている。"
-            }
-          ],
-          "notes": [],
-          "questions": [
-            {
-              "id": "q4",
-              "prompt": "筆者が<u>撮る枚数をあえて決めて</u>出かけるようにしているのは、なぜか。",
-              "choices": [
-                "撮った写真が多すぎて、帰ってから整理しきれなくなったから。",
-                "スマートフォンに、保存できる量の限りがあると知ったから。",
-                "撮ることに夢中になり、景色を味わう時間が減ったと感じたから。",
-                "数枚の写真を見返すだけで、旅行の思い出は十分だと気づいたから。"
-              ],
-              "answerIndex": 2,
-              "kind": "理由",
-              "traps": [
-                "not-in-text",
-                "not-in-text",
-                null,
                 "changed-detail"
               ],
-              "evidence": "撮ることに夢中になるうちに、目の前の景色をゆっくり味わう時間が減っていたのだと思う。",
-              "explanation": "Being busy shooting left less time to enjoy the view: 3. 1 and 2 are not said; 4 twists the detail (only a few were viewed, but the writer didn't call it enough)."
+              "evidence": "なお、検査の前日は、夜9時以降、水以外の飲食はお控えください。",
+              "explanation": "After 9 p.m. the night before, only water: 1. 2 changes where a lost card is reissued (the city's health office); 3 attaches the reissue rule for a lost card to the insurance card; 4 cuts the period short (it runs to 30 September; September is only crowded)."
             }
           ],
-          "tip": "The reason is in the sentence just before the underline."
+          "lead": "以下は、ある市が市民に向けて出したお知らせである。",
+          "tip": "Each choice changes one detail of a different sentence; the last sentence is the one kept intact."
         },
         {
           "blocks": [
             {
               "kind": "text",
-              "text": "私の住む町では、毎朝、ごみ置き場の前で、近所の人たちが顔を合わせます。以前は、軽く会釈をするだけでしたが、あるとき思い切って、「おはようございます」と声に出してみました。すると、少しずつ、天気や町の行事の話をするようになりました。先日は、留守の間に届いた荷物を、隣の方が預かってくれました。ふだんの短いあいさつが、いざというときの助けにつながるのだと、実感しました。"
+              "text": "スマートフォンのおかげで、写真は気軽に撮れるものになった。その分、撮った写真をほとんど見返さないという人も多いだろう。私もそうだが、見返さないこと自体は、たいした問題ではないと思っている。気になったのは、先日の旅行で数百枚も撮ったのに、どの景色もはっきりとは思い出せなかったことだ。画面越しに確かめるばかりで、目の前の景色をきちんと見ていなかったのである。それ以来、<u>出かける前に撮る枚数を決めておくようにしている</u>。"
             }
           ],
           "notes": [
             {
-              "word": "会釈",
-              "gloss": "軽く頭を下げてあいさつすること"
+              "word": "画面越し",
+              "gloss": "画面を通して"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q4",
+              "prompt": "<u>出かける前に撮る枚数を決めておくようにしている</u>とあるが、なぜか。",
+              "choices": [
+                "撮った写真を、あとで見返すことがほとんどなかったから",
+                "撮ることに気を取られ、景色を自分の目で見ていなかったから",
+                "景色をゆっくり味わうには、写真を撮らないほうがよいと思ったから",
+                "数百枚の写真の中から、よいものを選ぶのが大変だったから"
+              ],
+              "answerIndex": 1,
+              "kind": "理由",
+              "traps": [
+                "true-not-answer",
+                null,
+                "over-general",
+                "not-in-text"
+              ],
+              "evidence": "画面越しに確かめるばかりで、目の前の景色をきちんと見ていなかったのである。",
+              "explanation": "The writer had been checking the screen instead of looking at the view: 2. 1 is true but the writer calls it no real problem; 3 goes too far (the writer limits photos, not stops them); 4 is not said."
+            }
+          ],
+          "tip": "The reason is two sentences before the underline; the sentence about not looking back at photos is set aside on purpose."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "高度経済成長期に造られた橋やトンネルの多くが、建設から50年を超え、一斉に老朽化の時期を迎えている。かつては技術者が目で見て、たたいた音で確かめていた点検も、今ではドローンなどを使って、短時間で細かく調べられるようになった。しかし、それで問題が解決したわけではない。点検の精度が上がった分、修理を要する箇所が次々に見つかり、限られた予算と人手でどこから手をつけるかの判断が追いつかないのである。いま求められているのは、傷みを見つける技術以上に、直す順番を決めるための基準なのだ。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "老朽化",
+              "gloss": "古くなって、傷んだり役に立たなくなったりすること"
+            },
+            {
+              "word": "精度",
+              "gloss": "正確さの度合い"
             }
           ],
           "questions": [
             {
               "id": "q5",
-              "prompt": "筆者の考えに合うものはどれか。",
+              "prompt": "筆者は、今、何が求められていると考えているか。",
               "choices": [
-                "近所の人とは、毎日長く話すことで、親しくなることができる。",
-                "荷物を預かってもらうために、あいさつを欠かさないようにするべきだ。",
-                "町の行事に参加すれば、すぐに近所の人と仲よくなることができる。",
-                "ふだんのあいさつが、困ったときに助け合う関係につながる。"
+                "傷みを、より早く正確に見つけるための新しい点検の技術",
+                "修理の要る所のうち、どれを先に直すかを決めるための目安",
+                "機械に頼らず、目と耳で傷みを確かめられる技術者の育成",
+                "古くなった橋やトンネルを、一斉に建て替えるための予算"
               ],
-              "answerIndex": 3,
+              "answerIndex": 1,
               "kind": "主張",
               "traps": [
                 "changed-detail",
-                "changed-detail",
+                null,
                 "not-in-text",
-                null
+                "changed-detail"
               ],
-              "evidence": "ふだんの短いあいさつが、いざというときの助けにつながるのだと、実感しました。",
-              "explanation": "Everyday greetings lead to help when needed: 4. 1 changes the detail (short greetings, not long talks); 2 reverses cause and purpose; 3 is not said."
+              "evidence": "いま求められているのは、傷みを見つける技術以上に、直す順番を決めるための基準なのだ。",
+              "explanation": "What is needed is a standard for deciding which repairs come first: 2. 1 is the detection technology the writer ranks below that (以上に); 3 is not in the text (inspection has moved to drones, and the writer does not call for training); 4 changes the limited budget into money for rebuilding everything at once, which the writer never proposes."
             }
           ],
-          "tip": "The view is the last sentence; the荷物 story is the evidence for it."
+          "tip": "The point is the last sentence (以上に…なのだ): what is needed more than better detection. The wrong choices are things the topic suggests (skills, budget, new tools) but the text does not ask for."
         }
       ]
     },
@@ -188,244 +207,268 @@
           "blocks": [
             {
               "kind": "text",
-              "text": "会議の準備、コピー用紙の補充、共有の冷蔵庫の掃除。職場には、誰の担当とも決まっていない<u>①小さな仕事</u>がたくさんある。こうした仕事は、評価されることもほとんどない。\n私の職場にも、そうした仕事を黙々と引き受けている先輩がいる。ある日、なぜそこまでするのかと尋ねると、先輩は「誰かがやらないと、みんなが困るから」と答えた。そして、「こういう仕事をしていると、職場のいろいろなことが見えてくるんだよ」と付け加えた。実際、先輩は、どの部署で何が足りないのか、誰が忙しそうにしているのかを、いつも誰よりも早く把握している。<u>②その情報</u>をもとに、困っている人にさりげなく声をかけ、職場全体がうまく回るように気を配っているのだ。\n目立たない仕事は、やっても認められにくい。しかし、それを引き受けることで、職場全体を見渡す目が養われることもあるのだろう。小さな仕事を軽く見ないことが、周りから信頼される人になるための第一歩なのかもしれない。"
+              "text": "会議室の片付け、コピー用紙の補充、共有の冷蔵庫の掃除。職場には、誰の担当とも決まっていない<u>①小さな仕事</u>がいくらでもある。正直に言えば、私は長い間、こうした仕事を時間の無駄だと考えていた。評価の対象にはならないし、放っておいても誰かが片付けるだろうと、見て見ぬふりをしていたのである。\n考えを改めたのは、隣の部署の先輩の働き方を知ってからだ。先輩は、そうした仕事を黙々と引き受けている。そのためか、どの部署で何が不足しているのか、誰が仕事を抱え込んでいるのかに、誰よりも早く気づく。そして、困っている人がいれば、頼まれる前にさりげなく手を貸す。周囲が先輩を頼りにするのも当然だろう。目立たない仕事は、職場全体を見渡すための窓のようなものなのだ。\nもっとも、<u>②そうした役回り</u>を損だと感じる人もいるに違いない。確かに、一部の人だけが引き受け続ければ、その人の負担は増す一方である。だからこそ、小さな仕事を誰か一人に任せきりにせず、皆で少しずつ分け合うべきではないか。そうすれば、職場全体を見渡せる人も、自然と増えていくはずだ。"
             }
           ],
           "notes": [
+            {
+              "word": "見て見ぬふり",
+              "gloss": "見ていても、知らないような顔をすること"
+            },
             {
               "word": "黙々と",
               "gloss": "だまって、一生懸命に"
             },
             {
-              "word": "把握",
-              "gloss": "しっかり理解すること"
+              "word": "役回り",
+              "gloss": "割り当てられた役目"
+            },
+            {
+              "word": "任せきり",
+              "gloss": "全部を人に任せて、自分は何もしないこと"
             }
           ],
-          "tip": "① is defined in the same sentence; ② points to the sentence before it.",
           "questions": [
             {
               "id": "q6",
-              "prompt": "<u>①小さな仕事</u>とは、どのような仕事か。",
+              "prompt": "<u>①小さな仕事</u>の例として最も近いものはどれか。",
               "choices": [
-                "担当が決まっていない、職場の細かな作業",
-                "部署ごとに決められた、重要な仕事",
-                "評価が高く、みんながやりたがる仕事",
-                "先輩から頼まれた、特別な仕事"
+                "共有の棚に置かれたままの書類を、元の場所に戻しておくこと",
+                "当番表で決められた順番に従って、給湯室の流しを掃除すること",
+                "仕事が重なって困っている同僚に代わって、見積書を作ること",
+                "上司に頼まれて、来週の会議で配る資料を人数分コピーすること"
               ],
               "answerIndex": 0,
-              "kind": "指示語",
+              "kind": "詳細",
               "traps": [
                 null,
-                "opposite",
-                "opposite",
-                "not-in-text"
+                "changed-detail",
+                "changed-detail",
+                "changed-detail"
               ],
-              "evidence": "職場には、誰の担当とも決まっていない①小さな仕事がたくさんある。",
-              "explanation": "Small tasks nobody is assigned to: 1. 2 and 3 contradict the text, and 4 isn't said."
+              "evidence": "職場には、誰の担当とも決まっていない①小さな仕事がいくらでもある。",
+              "explanation": "① are small jobs nobody is in charge of, like tidying documents left on a shared shelf: 1. 2 is a small chore, but a rota assigns it; 3 is a colleague's own work, and the senior only lends a hand; 4 is a small task, but the boss gave it to someone."
             },
             {
               "id": "q7",
-              "prompt": "<u>②その情報</u>とは何か。",
+              "prompt": "筆者によると、先輩が周囲から頼りにされるのはなぜか。",
               "choices": [
-                "冷蔵庫の中に何が入っているかということ",
-                "会議でどんな話が出たかということ",
-                "どこで何が不足し、誰が忙しいかということ",
-                "誰が雑用を引き受けていないかということ"
+                "困っている人に頼まれれば、いつでも手伝いに行くから",
+                "仕事を抱え込んでいる人の分まで、代わりに片付けてしまうから",
+                "各部署の不足を調べて、上司に伝えているから",
+                "職場の不足や忙しい人に早く気づき、頼まれる前に助けるから"
+              ],
+              "answerIndex": 3,
+              "kind": "理由",
+              "traps": [
+                "changed-detail",
+                "changed-detail",
+                "changed-detail",
+                null
+              ],
+              "evidence": "そして、困っている人がいれば、頼まれる前にさりげなく手を貸す。",
+              "explanation": "The senior notices shortages and overloaded people first and helps before being asked: 4. 1 says when asked, but the text says before being asked; 2 changes lending a hand into doing others' work; 3 changes noticing and helping into reporting to a boss."
+            },
+            {
+              "id": "q8",
+              "prompt": "<u>②そうした役回り</u>とは何か。",
+              "choices": [
+                "職場の様子を見ながら、仕事を皆に分けて回る役目",
+                "困っている同僚から、仕事の相談を受ける役目",
+                "皆が手をつけずにいる雑用を、自分から進んで受け持つ役目",
+                "評価の対象になる仕事を、一人で抱える役目"
               ],
               "answerIndex": 2,
               "kind": "指示語",
               "traps": [
-                "not-in-text",
-                "not-in-text",
+                "true-not-answer",
+                "changed-detail",
                 null,
-                "not-in-text"
+                "changed-detail"
               ],
-              "evidence": "実際、先輩は、どの部署で何が足りないのか、誰が忙しそうにしているのかを、いつも誰よりも早く把握している。",
-              "explanation": "Which departments lack something and who is busy: 3. 1, 2 and 4 aren't what the senior tracks."
-            },
-            {
-              "id": "q8",
-              "prompt": "筆者の考えに合うものはどれか。",
-              "choices": [
-                "雑用は、担当を決めて交代でするべきだ。",
-                "目立たない仕事は、評価されないのでしなくてよい。",
-                "雑用をする人は、もっと高く評価されるべきだ。",
-                "目立たない仕事を大切にすることで、周りから信頼されるようになる。"
-              ],
-              "answerIndex": 3,
-              "kind": "主張",
-              "traps": [
-                "not-in-text",
-                "opposite",
-                "not-in-text",
-                null
-              ],
-              "evidence": "小さな仕事を軽く見ないことが、周りから信頼される人になるための第一歩なのかもしれない。",
-              "explanation": "Valuing small jobs earns trust: 4. 2 is the opposite, and 1 and 3 aren't said."
+              "evidence": "先輩は、そうした仕事を黙々と引き受けている。",
+              "explanation": "② is the role of taking on the chores everyone leaves alone, as the senior does: 3. 1 is the writer's proposal that follows; 2 is a result (people rely on the senior), not the role; 4 changes the kind of work (these jobs are not evaluated)."
             }
-          ]
+          ],
+          "tip": "① is defined in its own sentence (誰の担当とも決まっていない): apply that to each example, not the surface task; the reason for the senior's standing is in paragraph 2; ② points back to the senior's way of working."
         },
         {
           "blocks": [
             {
               "kind": "text",
-              "text": "高速道路では、事故や工事がないのに、車が進まなくなることがある。<u>①このような渋滞</u>は、自然渋滞と呼ばれ、上り坂やトンネルの入り口付近で起こりやすい。実は、その原因は、ほんの少しのブレーキにある。\n先頭の車が、前方の様子を見てわずかにブレーキを踏んだとする。すると、その後ろの車は、少し遅れて、それよりも強くブレーキを踏む。さらにその後ろの車は、もっと強く踏まなければならない。こうして、ブレーキの動きは、後ろへ後ろへと伝わるたびに大きくなり、やがて、<u>②何台か後ろの車が、完全に止まってしまう</u>。その止まった場所が後ろへ移っていくことで、渋滞が長く続くのである。\nでは、渋滞を防ぐには、どうすればよいのだろうか。専門家は、前の車との間隔を十分にあけ、速度をできるだけ一定に保つことを勧めている。そうすれば、前の車が少し速度を落としても、ブレーキを強く踏まずに済み、動きが後ろへ大きく伝わらないからである。急いでいるときほど、間隔をあけて走ることが、結果的に早く着くための方法になるのだ。"
+              "text": "高速道路では、事故も工事もないのに、車の流れが止まってしまうことがある。こうした渋滞は「自然渋滞」と呼ばれ、下り坂から上り坂に変わる地点や、トンネルの入り口付近で起こりやすい。どちらも、ドライバーが知らずに速度を落としやすい場所である。坂が緩やかだと、運転する人は上り始めたことになかなか気づかない。アクセルの踏み方が同じままなので、車は少しずつ遅くなる。トンネルの手前では、入り口が実際より暗く狭く見えるため、無意識のうちにアクセルを緩めてしまうのだ。\n前の車との距離が縮まると、後続の車はブレーキを踏む。ところが、人は前の車の減速に少し遅れて反応する。遅れた分だけ距離が詰まるため、前の車よりも強くブレーキを踏まざるを得ない。この遅れが後ろの車へと連鎖し、減速の幅は後ろへ伝わるたびに増幅されていく。ついには、<u>数十台後ろの車が完全に止まってしまう</u>。先頭では車が流れているのに、後方では動かないという現象は、こうして生まれる。\n対策として専門家が勧めるのは、車間距離を十分にとることだ。距離に余裕があれば、前の車が多少速度を落としても、アクセルを緩めるだけで対応でき、ブレーキを踏まずに済む。ブレーキランプがつかなければ、後ろの車がつられて減速することもない。一台一台の小さな心がけが、後方への波及を食い止めるのである。急いでいるときほど車間を詰めたくなるが、それがかえって流れを悪くするのだ。"
             }
           ],
           "notes": [
             {
-              "word": "先頭",
-              "gloss": "列のいちばん前"
+              "word": "連鎖",
+              "gloss": "次々につながって起こること"
             },
             {
-              "word": "一定",
-              "gloss": "変わらず、同じであること"
+              "word": "増幅",
+              "gloss": "大きくなること"
+            },
+            {
+              "word": "波及",
+              "gloss": "影響がだんだん広がっていくこと"
+            },
+            {
+              "word": "食い止める",
+              "gloss": "広がらないように防ぐ"
             }
           ],
           "questions": [
             {
               "id": "q9",
-              "prompt": "<u>①このような渋滞</u>とは、どのような渋滞か。",
+              "prompt": "筆者によると、トンネルの入り口付近で自然渋滞が起こりやすいのはなぜか。",
               "choices": [
-                "上り坂やトンネルの入り口で、事故が原因で起こる渋滞",
-                "先頭の車が、完全に止まってしまったために起こる渋滞",
-                "事故や工事がないのに、車が進まなくなる渋滞",
-                "休日に、道路を走る車の数が増えて起こる渋滞"
+                "トンネルの中が上り坂になっていて、車の速度が自然に落ちるから",
+                "入り口が実際より狭そうに見え、運転する人が思わず速度を落とすから",
+                "トンネルの手前で道幅が狭くなるため、どの車も速度を落とすから",
+                "暗いトンネルに入る前に、多くの人がブレーキを踏んで速度を確かめるから"
               ],
-              "answerIndex": 2,
-              "kind": "指示語",
+              "answerIndex": 1,
+              "kind": "理由",
               "traps": [
                 "changed-detail",
-                "changed-detail",
                 null,
-                "not-in-text"
+                "changed-detail",
+                "changed-detail"
               ],
-              "evidence": "高速道路では、事故や工事がないのに、車が進まなくなることがある。",
-              "explanation": "Traffic that stops with no accident or roadwork: 3. 1 reverses it (no accident is involved); 2 mixes up the front and rear cars; 4 is not said."
+              "evidence": "トンネルの手前では、入り口が実際より暗く狭く見えるため、無意識のうちにアクセルを緩めてしまうのだ。",
+              "explanation": "The entrance looks darker and narrower than it is, so drivers ease off without meaning to: 2. 1 gives the tunnel the uphill cause, which belongs to the slopes; 3 makes the road really narrower, but it only looks so; 4 turns an unconscious easing-off into deliberate braking."
             },
             {
               "id": "q10",
-              "prompt": "<u>②何台か後ろの車が、完全に止まってしまう</u>のは、なぜか。",
+              "prompt": "<u>数十台後ろの車が完全に止まってしまう</u>とあるが、なぜか。",
               "choices": [
-                "ブレーキの動きが、後ろへ伝わるたびに大きくなるから",
-                "先頭の車が、前の様子を見ずにブレーキを踏むから",
-                "後ろの車が、前の車との間隔を詰めすぎているから",
-                "上り坂では、どの車も速度を落とさずにいられないから"
+                "前の車に少し間をおいて応じるため、前の車以上に減速することになるから",
+                "後ろの車ほど車間を詰めて走るため、前の車以上に減速することになるから",
+                "上り坂では後ろの車ほど遅くなりやすく、前の車以上に減速することになるから",
+                "先頭の車が坂で速度を落とし続け、後ろの車がそれに合わせて減速するから"
               ],
               "answerIndex": 0,
               "kind": "理由",
               "traps": [
                 null,
                 "changed-detail",
-                "true-not-answer",
-                "not-in-text"
+                "changed-detail",
+                "changed-detail"
               ],
-              "evidence": "ブレーキの動きは、後ろへ後ろへと伝わるたびに大きくなり、やがて、",
-              "explanation": "Each car brakes harder than the one in front, so the effect grows toward the rear: 1. 2 changes the detail (the first car brakes only slightly after looking ahead); 3 is a point from the advice, not the cause; 4 is not said."
+              "evidence": "遅れた分だけ距離が詰まるため、前の車よりも強くブレーキを踏まざるを得ない。",
+              "explanation": "Each driver responds a moment late, the gap closes meanwhile, so each brakes harder than the car ahead and the slowdown grows backward: 1. 2 blames tailgating, which the text mentions only as a temptation, not the cause; 3 says the slope slows rear cars more, but the slope only starts it; 4 makes the front car keep slowing, but the front keeps flowing (先頭では車が流れている)."
             },
             {
               "id": "q11",
-              "prompt": "筆者は、渋滞を防ぐために、どうすればよいと述べているか。",
+              "prompt": "筆者によると、専門家が車間距離を十分にとるよう勧めるのはなぜか。",
               "choices": [
-                "前の車が止まる様子が見えたら、強くブレーキを踏む。",
-                "急いでいるときは、前を走る車をできるだけ追い越していく。",
-                "トンネルの入り口では、速度を落として前の車に近づく。",
-                "前の車との間隔をあけ、速度を一定に保って走る。"
+                "前の車が急に止まっても、ぶつからずに止まれる余裕があるから",
+                "前の車が減速しても、自分は速度を変えずに走り続けられるから",
+                "アクセルを戻すだけで済み、後ろの車に減速が伝わらないから",
+                "前の車のブレーキランプがよく見え、早めにブレーキを踏めるから"
               ],
-              "answerIndex": 3,
-              "kind": "詳細",
+              "answerIndex": 2,
+              "kind": "理由",
               "traps": [
-                "opposite",
                 "not-in-text",
                 "changed-detail",
-                null
+                null,
+                "opposite"
               ],
-              "evidence": "前の車との間隔を十分にあけ、速度をできるだけ一定に保つことを勧めている。",
-              "explanation": "Keep a gap and a steady speed: 4. 1 is the opposite (hard braking spreads backward); 2 is not said; 3 changes the detail (the tunnel entrance is where jams start, not a place to close in)."
+              "evidence": "ブレーキランプがつかなければ、後ろの車がつられて減速することもない。",
+              "explanation": "With room, easing off the accelerator is enough, no brake light comes on, and the car behind does not slow too: 3. 1 is the usual safety reason, which the text does not give; 2 drops the easing off (you still slow a little, just without braking); 4 is the opposite: the point is not to brake at all."
             }
           ],
-          "tip": "① points back to the sentence before it; the advice comes in the last paragraph."
+          "tip": "Why tunnels is the last sentence of paragraph 1; the cause of the underline is the 遅れた分だけ sentence; the expert's reason is the brake-light sentence in paragraph 3, not the familiar safety reason."
         },
         {
           "blocks": [
             {
               "kind": "text",
-              "text": "私は、三年前から、夜寝る前に日記を書いている。始めたきっかけは、友人に勧められたことだが、最初の一か月は、書くことが見つからず、「今日は雨だった」と一行書いて終わる日が多かった。夜は疲れていて、続けられるか不安だった。\n変わったのは、「<u>①その日、いちばん心に残ったこと</u>を一つだけ書く」と決めてからである。それまでは、何を書くか決まらないまま、机の前で長く悩んでしまっていた。一つだけ選ぶようになると、一日の終わりに、今日は何が自分の心を動かしたのかを考えるようになった。すると、ふだん見過ごしていた小さなことに気づけるようになったのだ。たとえば、同僚のさりげない一言や、帰り道に見た夕焼けである。\n日記を読み返すと、当時は悩んでいたことが、今では笑い話になっていることもある。<u>②こうしたこと</u>に気づけるのも、日記を続けてきたおかげだ。読み返すたびに、自分が少しずつ変わってきたことも分かる。日記の価値は、毎日の記録を残すことそのものよりも、書くために一日を振り返る習慣にあるのではないか。"
+              "text": "3年前から、寝る前に日記をつけている。友人に勧められて始めたものの、最初の1か月は「今日は雨だった」と一行綴るだけで終わる日がほとんどだった。書くことがなかったわけではない。一日の出来事を順に思い出そうとすると、どれも同じように見えてしまい、<u>①何を書けばよいのか分からなくなる</u>のだ。\nそこで、「その日いちばん心が動いたことを一つだけ書く」と決めた。すると、ふだんなら見過ごすような些細なことに目が向くようになった。同僚のさりげない一言や、帰り道の夕焼けの色である。考えてみれば、日記の意味は、出来事を漏れなく記録することにあるのではない。書くために一日を振り返り、自分が何に心を動かされたのかを確かめる、その時間にこそあるのだろう。\n先日、2年前の日記を読み返して驚いた。あれほど深刻に書いていた悩みが、今ではすっかり笑い話になっていたのだ。<u>②こうした変化</u>は、そのときの心境を書き留めていなければ、気づくことさえなかっただろう。漠然と過ぎていく日々に、日記は小さな目印を立ててくれる。"
             }
           ],
           "notes": [
             {
-              "word": "さりげない",
-              "gloss": "目立たず、ふつうに行われた様子"
+              "word": "綴る",
+              "gloss": "文章を書く"
             },
             {
-              "word": "見過ごして",
-              "gloss": "気づかないで、そのままにして"
+              "word": "些細",
+              "gloss": "小さくて、大事ではない様子"
+            },
+            {
+              "word": "心境",
+              "gloss": "そのときの気持ち"
+            },
+            {
+              "word": "漠然と",
+              "gloss": "はっきりしないまま"
             }
           ],
           "questions": [
             {
               "id": "q12",
-              "prompt": "筆者は、<u>①その日、いちばん心に残ったこと</u>を一つだけ書くようにして、どう変わったか。",
+              "prompt": "<u>①何を書けばよいのか分からなくなる</u>とあるが、なぜか。",
               "choices": [
-                "毎日、書くことが見つからずに悩むことがなくなった。",
-                "友人に勧められなくても、日記を続けられるようになった。",
-                "起きたことをすべて、短い文章で書けるようになった。",
-                "一日を振り返り、小さなことにも気づけるようになった。"
+                "一日に起きたことが少なく、書く内容が見つからないから",
+                "出来事を順番に思い返すと、目立つものが見当たらないから",
+                "心が動いたことを、一つに選ぶことができずに迷うから",
+                "寝る前は疲れていて、一日を思い出す気持ちになれないから"
               ],
-              "answerIndex": 3,
-              "kind": "詳細",
+              "answerIndex": 1,
+              "kind": "理由",
               "traps": [
-                "changed-detail",
-                "not-in-text",
                 "opposite",
-                null
+                null,
+                "changed-detail",
+                "not-in-text"
               ],
-              "evidence": "すると、ふだん見過ごしていた小さなことに気づけるようになったのだ。",
-              "explanation": "Choosing one thing made the writer notice small things: 4. 1 changes the detail (the trouble with choosing is mentioned, but the change the text describes is noticing small things); 2 is not said; 3 is the opposite."
+              "evidence": "一日の出来事を順に思い出そうとすると、どれも同じように見えてしまい、①何を書けばよいのか分からなくなるのだ。",
+              "explanation": "Recalling the day in order made everything look alike, so nothing stood out: 2. 1 is what the writer denies (書くことがなかったわけではない); 3 confuses the cause with the later fix (choosing one thing); 4 is not said."
             },
             {
               "id": "q13",
-              "prompt": "<u>②こうしたこと</u>とは、どのようなことか。",
+              "prompt": "筆者は、日記を書くことの意味はどこにあると考えているか。",
               "choices": [
-                "同僚の一言や夕焼けなど、小さなことが心に残ること",
-                "悩んでいたことが、時間がたてば笑い話になること",
-                "毎日の記録が、書くたびに少しずつ増えていくこと",
-                "最初のころは、書くことが見つからなかったこと"
-              ],
-              "answerIndex": 1,
-              "kind": "指示語",
-              "traps": [
-                "true-not-answer",
-                null,
-                "not-in-text",
-                "true-not-answer"
-              ],
-              "evidence": "日記を読み返すと、当時は悩んでいたことが、今では笑い話になっていることもある。",
-              "explanation": "The sentence before ② says old worries have become funny stories: 2. 1 and 4 are true in the text but are other points; 3 is not said."
-            },
-            {
-              "id": "q14",
-              "prompt": "筆者は、日記の価値は何にあると考えているか。",
-              "choices": [
-                "毎日起きたことを、すべて書き残すこと",
-                "昔の悩みを、細かく記録して残しておくこと",
-                "友人と日記の内容を、見せ合って楽しむこと",
-                "書くために、一日を振り返る習慣が身につくこと"
+                "その日にあった出来事を、起きた順にきちんと書き残しておくこと",
+                "時間がたってから読み返して、当時の悩みを笑い話にできること",
+                "心が動いたことを一つだけ選び、短い文章にまとめる練習をすること",
+                "一日を振り返って、自分の心に響いたものは何かをつかむこと"
               ],
               "answerIndex": 3,
               "kind": "主張",
               "traps": [
                 "opposite",
+                "true-not-answer",
                 "changed-detail",
-                "not-in-text",
                 null
               ],
-              "evidence": "日記の価値は、毎日の記録を残すことそのものよりも、書くために一日を振り返る習慣にあるのではないか。",
-              "explanation": "The value lies in the habit of looking back, not in the record itself: 4. 1 is the opposite (the record is ranked lower); 2 changes the detail; 3 is not said."
+              "evidence": "書くために一日を振り返り、自分が何に心を動かされたのかを確かめる、その時間にこそあるのだろう。",
+              "explanation": "The point is the time spent looking back to see what moved you: 4. 1 is the full record the writer says the point is not (漏れなく記録することにあるのではない); 2 is a later discovery, and the worries turned funny by themselves; 3 turns the writer's rule into writing practice."
+            },
+            {
+              "id": "q14",
+              "prompt": "<u>②こうした変化</u>とは何か。",
+              "choices": [
+                "毎日書く文章が、一行から少しずつ長くなったこと",
+                "同僚の一言や夕焼けに、目が向くようになったこと",
+                "新しい悩みも、深刻に考えすぎないようになったこと",
+                "重かった悩みが、今では笑える話になったこと"
+              ],
+              "answerIndex": 3,
+              "kind": "指示語",
+              "traps": [
+                "not-in-text",
+                "true-not-answer",
+                "over-general",
+                null
+              ],
+              "evidence": "あれほど深刻に書いていた悩みが、今ではすっかり笑い話になっていたのだ。",
+              "explanation": "② is the old worry that has turned into a funny story: 4. 1 is not said; 2 is a change from paragraph 2, not ②; 3 stretches the old worry into a change in how the writer takes new ones, which the text never describes."
             }
           ],
-          "tip": "The change is after すると; ② points back to the sentence before it; the writer's view is the last, hedged sentence."
+          "tip": "The writer's view on what a diary is for comes mid-passage, at the end of paragraph 2; ① is explained in the same sentence; ② points back to the sentence before it."
         }
       ]
     },
@@ -437,58 +480,58 @@
             {
               "kind": "text",
               "label": "A",
-              "text": "学校へのスマートフォンの持ち込みを認める中学校が出てきた。登下校中に事件や災害にあったとき、すぐに家族と連絡が取れる。授業中は電源を切ってかばんにしまうなど、ルールを決めておけば、学習の妨げにもならないはずだ。生徒の安全を考えれば、持ち込みを認めるのは当然の流れだと思う。"
+              "text": "中学生のスマートフォンの持ち込みを認める学校が増えている。私はこれに賛成だ。共働きの家庭が増え、放課後の子どもの居場所が分からず不安を抱える親は少なくない。登下校中に大きな地震が起きた場合も、家族と直接連絡が取れる手段があることの意味は大きい。実際、昨年の地震の際には、子どもと半日近く連絡が取れなかったという声も聞かれた。ただし、校内で自由に使わせる必要はない。授業に集中させるためにも、登校したら学校が預かり、下校時に返すのが現実的だろう。持ち込みを認めるのは、あくまで登下校の安全を守るためであって、学校で使わせるためではないはずだ。"
             },
             {
               "kind": "text",
               "label": "B",
-              "text": "安全のために持ち込みを認めたいという気持ちはわかる。しかし、学校に持ってくれば、休み時間にゲームをしたり、写真を撮って勝手にインターネットに載せたりする生徒も出てくるだろう。そうしたトラブルへの対応は、教員の大きな負担になる。持ち込みを認めるなら、学校で預かる仕組みを作るなど、教員の負担を増やさない工夫が先に必要ではないか。"
+              "text": "スマートフォンの持ち込みについては、安全面を理由に賛成する声が多い。しかし、連絡が目的なら、機能を限った子ども向けの携帯電話でも十分なはずだ。私が持ち込みに賛成するのは、別の理由からである。生徒はいずれ、大人の目の届かないところでスマートフォンと付き合っていかなければならない。それならば、教員がそばにいる学校で、いつどこで使うかを生徒自身に考えさせ、決まりを作る経験をさせたほうがよい。決まりを破る生徒も出るだろうが、そうした失敗も含めて学びの一部である。登校後すぐに預かってしまっては、その機会が失われる。"
             }
           ],
           "notes": [],
-          "tip": "B's first sentence grants A's reason; its own point is in the last sentence.",
           "questions": [
             {
               "id": "q15",
               "prompt": "AとBのどちらの文章にも触れられている点は何か。",
               "choices": [
-                "授業中は、電源を切るルール",
-                "写真をインターネットに載せる生徒",
-                "生徒の安全のために、スマートフォンを持たせたいという考え",
-                "教員の負担が増えること"
+                "登校した生徒のスマートフォンを学校が預かること",
+                "放課後に、子どもがどこにいるか分からない親の不安",
+                "連絡のための機能に限った、子ども向けの携帯電話",
+                "授業の中でスマートフォンを使って、生徒が学ぶこと"
               ],
-              "answerIndex": 2,
+              "answerIndex": 0,
               "kind": "比較",
               "traps": [
-                "true-not-answer",
-                "true-not-answer",
                 null,
-                "true-not-answer"
+                "true-not-answer",
+                "true-not-answer",
+                "changed-detail"
               ],
-              "evidence": "安全のために持ち込みを認めたいという気持ちはわかる。",
-              "explanation": "Both mention safety as the reason: 3. 1 is only in A, and 2 and 4 only in B."
+              "evidence": "登校後すぐに預かってしまっては、その機会が失われる。",
+              "explanation": "A wants the school to keep the phones during the day; B says doing so loses a chance to learn: 1. 2 is only in A; 3 is only in B; 4 is in neither (A mentions lessons only to keep phones out of them)."
             },
             {
               "id": "q16",
               "prompt": "AとBの筆者は、スマートフォンの持ち込みについてどのように考えているか。",
               "choices": [
-                "AもBも、持ち込みは認めるべきではないと考えている。",
-                "Aは認めるのは当然だと考え、Bは教員の負担を増やさない工夫が先だと考えている。",
-                "Aは教員の負担を心配し、Bは認めるのは当然だと考えている。",
-                "AもBも、学校で預かるべきだと考えている。"
+                "AもBも、災害のときに家族と連絡が取れるので、持ち込みを認めてよいと考えている。",
+                "AもBも、校内では使わせずに、学校が預かっておくのがよいと考えている。",
+                "Aは登下校の安全のために認め、Bは使い方を自分で考える経験のために認めている。",
+                "Aは校内での使い方を学ばせるために認め、Bは登下校の安全のために認めている。"
               ],
-              "answerIndex": 1,
+              "answerIndex": 2,
               "kind": "比較",
               "traps": [
                 "changed-detail",
-                null,
                 "changed-detail",
+                null,
                 "changed-detail"
               ],
-              "evidence": "生徒の安全を考えれば、持ち込みを認めるのは当然の流れだと思う。",
-              "explanation": "A says allowing it is natural; B wants teacher-friendly safeguards first: 2. 3 swaps them, and 1 and 4 fit neither."
+              "evidence": "私が持ち込みに賛成するのは、別の理由からである。",
+              "explanation": "Both are for it, for different reasons: A for safety, B for learning to set rules: 3. 1 gives B the safety reason B sets aside; 2 gives A's plan to B, who argues against it; 4 swaps the two writers' reasons."
             }
-          ]
+          ],
+          "tip": "Both writers are for it: A for safety on the way to and from school, B for practice in making rules. Both mention the school keeping the phones, with opposite views."
         }
       ]
     },
@@ -499,82 +542,90 @@
           "blocks": [
             {
               "kind": "text",
-              "text": "一年中同じ野菜が店に並び、エアコンのおかげで部屋の温度もいつも一定に保たれている。便利な暮らしの中で、私たちは季節を感じる機会をずいぶん失ってしまったのではないか。\n数年前、田舎の古い家に引っ越した。冬は寒く、夏は暑い。最初は不便に感じたが、暮らしているうちに、季節の小さな変化に敏感になっていった。春になると庭の土のにおいが変わり、梅雨の前には虫の声が増える。近所の農家から分けてもらう野菜も、季節ごとに変わる。夏はきゅうりやトマト、冬は大根や白菜。旬の野菜は味が濃く、同じ料理でも季節によって違うおいしさがある。\nある研究によると、季節の変化を意識して暮らす人は、時間の流れを豊かに感じやすいという。毎日が同じように過ぎていくのではなく、季節ごとに区切りがあることで、一年が長く、色鮮やかに感じられるのだそうだ。\nもちろん、便利な暮らしを捨てる必要はない。ただ、旬の食べ物を選んでみる、窓を開けて外の空気を感じてみる。そんな小さなことからでも、季節を取り戻すことはできる。季節を感じることは、毎日の暮らしに<u>彩り</u>を加えることなのではないだろうか。"
+              "text": "一年中同じ野菜が店に並び、空調のおかげで室内はいつも快適な温度に保たれている。かつての人々は、食卓に上るものや窓から入る風で季節の移ろいを知ったが、今ではカレンダーを見なければ何月なのかさえ意識しないことがある。便利さと引き換えに、私たちの暮らしは季節の手ざわりを失いつつあるのではないか。\n数年前、郊外の古い一軒家に移り住んだ。冬は底冷えがし、夏は風通しだけが頼りという家である。最初の冬は、厚着をしても手足が冷え、引っ越しを後悔したほどだ。それでも、暮らすうちに、季節の小さな変化に敏感になっていった。朝、窓を開けたときの空気の冷たさで秋の訪れを知り、春には庭の土のにおいが変わったことに気づく。近所の農家から分けてもらう野菜も季節ごとに入れ替わり、夏はきゅうりやトマト、冬は大根や白菜が食卓に並ぶ。旬の野菜は味が濃く、同じ料理でも季節によって違うおいしさがある。\nでは、季節を感じることには、どのような意味があるのだろうか。季節の変化を意識して暮らす人は、時間の流れを豊かに感じやすいという研究もある。人は変化に出会うたびに時間の区切りを意識し、その分、出来事が記憶に残りやすくなるからだ。<u>季節ごとに区切りのある一年が、長く、色鮮やかに感じられる</u>のは、そのためだろう。旅先で過ごした数日が、ふだんの一週間よりずっと長く感じられるのも、同じ理由によるものだ。逆に、変化に乏しい生活では、一年があっという間に過ぎたように感じられる。大人になって一年が短く感じられるのも、年齢のせいばかりではないのかもしれない。\nとはいえ、便利な暮らしを手放せと言いたいのではない。旬の食材を選ぶ、窓を開けて外の空気を入れる、通勤の道で咲いている花に目をとめる。特別な場所に出かける必要はない。そうした小さな習慣でも、季節は暮らしの中に取り戻せる。季節を感じるとは、単に自然を楽しむことではなく、自分の時間を豊かにすることにほかならないのである。"
             }
           ],
           "notes": [
             {
-              "word": "旬",
-              "gloss": "野菜や魚などが、いちばんおいしく、たくさんとれる時期"
+              "word": "移ろい",
+              "gloss": "移り変わること"
             },
             {
-              "word": "彩り",
-              "gloss": "変化や楽しさ"
+              "word": "引き換え",
+              "gloss": "何かを得る代わりに、ほかのものを手放すこと"
+            },
+            {
+              "word": "手ざわり",
+              "gloss": "手でさわったときの感じ"
+            },
+            {
+              "word": "底冷え",
+              "gloss": "体のしんまで冷えること"
             }
           ],
-          "tip": "The details are in paragraphs 2 and 3; the claim follows ただ in the last paragraph.",
           "questions": [
             {
               "id": "q17",
-              "prompt": "旬の野菜について、筆者はどう述べているか。",
+              "prompt": "筆者は、郊外の家に移り住んでから、どのように変わったか。",
               "choices": [
-                "一年中、同じ野菜が手に入る。",
-                "近所の農家で、高く売られている。",
-                "冬は、きゅうりやトマトがおいしい。",
-                "季節ごとに、同じ料理でも違ったおいしさを楽しめる。"
+                "家の不便さに慣れることができず、寒さや暑さがつらくなった。",
+                "近所の農家を手伝って、季節の野菜を育てるようになった。",
+                "季節のわずかな移り変わりに、すぐ気がつくようになった。",
+                "季節ごとに料理の作り方を変えて、違う味を楽しむようになった。"
               ],
-              "answerIndex": 3,
+              "answerIndex": 2,
               "kind": "詳細",
               "traps": [
                 "opposite",
-                "not-in-text",
                 "changed-detail",
-                null
+                null,
+                "changed-detail"
               ],
-              "evidence": "旬の野菜は味が濃く、同じ料理でも季節によって違うおいしさがある。",
-              "explanation": "Seasonal vegetables make the same dish taste different each season: 4. 1 is about shops, 3 swaps the seasons, and 2 isn't said."
+              "evidence": "それでも、暮らすうちに、季節の小さな変化に敏感になっていった。",
+              "explanation": "The writer became quick to notice small seasonal changes: 3. 1 is the opposite (inconvenient only at first); 2 changes getting vegetables from farmers into growing them; 4 changes \"the same dish tastes different\" into changing recipes."
             },
             {
               "id": "q18",
-              "prompt": "研究によると、季節の変化を意識して暮らす人は、どうなるか。",
+              "prompt": "<u>季節ごとに区切りのある一年が、長く、色鮮やかに感じられる</u>とあるが、なぜか。",
               "choices": [
-                "毎日を、変化に富んだものとして感じやすくなる。",
-                "一年が、短く感じられるようになる。",
-                "便利な暮らしを、やめたくなる。",
-                "季節ごとに、引っ越したくなる。"
+                "不便な暮らしをしていると、時間がゆっくり流れるように思えるから",
+                "旅先にいるときと同じように、毎日を新鮮な気持ちで過ごせるから",
+                "季節ごとに旬の野菜が変わり、同じ料理でも違う味がするから",
+                "移り変わりのたびに節目を感じ、出来事を忘れにくくなるから"
               ],
-              "answerIndex": 0,
-              "kind": "詳細",
+              "answerIndex": 3,
+              "kind": "理由",
               "traps": [
-                null,
-                "opposite",
-                "not-in-text",
-                "not-in-text"
+                "changed-detail",
+                "changed-detail",
+                "true-not-answer",
+                null
               ],
-              "evidence": "ある研究によると、季節の変化を意識して暮らす人は、時間の流れを豊かに感じやすいという。",
-              "explanation": "They feel time as richer and more varied: 1. 2 is the opposite (一年が長く), and 3 and 4 aren't said."
+              "evidence": "人は変化に出会うたびに時間の区切りを意識し、その分、出来事が記憶に残りやすくなるからだ。",
+              "explanation": "Each change marks a break in time and makes events easier to remember: 4. 1 puts it down to inconvenience, not change; 2 stretches the travel comparison (travel is only another case of the same effect); 3 is a detail from paragraph 2, not the reason."
             },
             {
               "id": "q19",
               "prompt": "この文章で筆者が最も言いたいことは何か。",
               "choices": [
-                "便利な暮らしをやめて、田舎に住むべきだ。",
-                "エアコンは、使わないほうがいい。",
-                "小さな工夫で季節を感じることが、生活を豊かにする。",
-                "旬の野菜だけを、食べるべきだ。"
+                "季節を感じることは、自分の過ごす時間を充実させることでもある。",
+                "季節を感じる暮らしは、便利さを多少犠牲にしてこそ得られるものだ。",
+                "季節を感じることは、毎日の食事をより味わい深いものにしてくれる。",
+                "季節を感じることは、旅に出るのと同じように、新しい体験を与えてくれる。"
               ],
-              "answerIndex": 2,
+              "answerIndex": 0,
               "kind": "主張",
               "traps": [
-                "opposite",
-                "over-general",
                 null,
-                "over-general"
+                "opposite",
+                "true-not-answer",
+                "changed-detail"
               ],
-              "evidence": "そんな小さなことからでも、季節を取り戻すことはできる。",
-              "explanation": "Small habits can bring the seasons back into life: 3. 1 is denied (捨てる必要はない), and 2 and 4 go too far."
+              "evidence": "季節を感じるとは、単に自然を楽しむことではなく、自分の時間を豊かにすることにほかならないのである。",
+              "explanation": "Sensing the seasons is a way of making one's own time richer: 1. 2 is what the writer rules out (便利な暮らしを手放せと言いたいのではない); 3 is a paragraph-2 detail about food, not the main point; 4 twists the travel comparison, which only shows the same time effect."
             }
-          ]
+          ],
+          "tip": "The claim is stated plainly in the last sentence, after とはいえ; the reason for the underline is the からだ sentence just before it."
         }
       ]
     },
@@ -582,58 +633,117 @@
       "type": "reading-info",
       "passages": [
         {
-          "lead": "以下は、ある市の花火大会の有料観覧席の案内である。",
           "blocks": [
+            {
+              "kind": "text",
+              "text": "第30回 みなと花火大会　有料観覧席のご案内\n開催日：8月8日（土）19時30分〜20時30分"
+            },
+            {
+              "kind": "text",
+              "text": "【A会場】河川敷会場（打ち上げ場所の正面。迫力のある花火を間近で）"
+            },
             {
               "kind": "table",
               "head": [
                 "席の種類",
                 "料金",
                 "定員",
-                "特典"
+                "特徴"
               ],
               "rows": [
                 [
                   "いす席",
-                  "1人 4,000円",
-                  "1,000人",
-                  "うちわ"
+                  "1席 4,000円",
+                  "1人",
+                  "全席指定"
                 ],
                 [
-                  "テーブル席（4人用）",
-                  "1卓 20,000円",
-                  "100卓",
-                  "うちわ・飲み物4本"
+                  "ござ席",
+                  "1区画 13,000円",
+                  "6人まで",
+                  "靴を脱いで座る席。飲食物の持ち込み可"
                 ],
                 [
-                  "ござ席（6人まで）",
-                  "1区画 12,000円",
-                  "200区画",
-                  "―"
+                  "テーブル席",
+                  "1卓 18,000円",
+                  "4人まで",
+                  "飲み物4本付き。飲食物の持ち込み可"
                 ]
               ]
             },
             {
               "kind": "text",
-              "text": "※小学生以下の子どもは、大人のひざの上に座る場合に限り、いす席は無料です。\n※雨天の場合、翌日に順延します。翌日も中止の場合は、料金を全額返金します。\n※席の販売は、7月1日10時から、インターネットのみで行います。\n※会場への車での来場はできません。"
+              "text": "※いす席に限り、中学生以下は1席3,000円です。小学校入学前のお子様は、保護者のひざの上で見る場合、無料です。\n※河川敷会場は足元が砂利のため、車いすでご利用いただけるのはテーブル席のみです。\n【B会場】港公園会場（海に映る花火を、落ち着いた雰囲気で）"
+            },
+            {
+              "kind": "table",
+              "head": [
+                "席の種類",
+                "料金",
+                "定員",
+                "特徴"
+              ],
+              "rows": [
+                [
+                  "スタンド席",
+                  "1席 3,500円",
+                  "1人",
+                  "屋根付き・全席指定"
+                ],
+                [
+                  "ボックス席",
+                  "1区画 16,000円",
+                  "5人まで",
+                  "屋根付き・ソファ席"
+                ],
+                [
+                  "芝生席",
+                  "1区画 10,000円",
+                  "6人まで",
+                  "シートは各自でご用意ください"
+                ]
+              ]
+            },
+            {
+              "kind": "text",
+              "text": "※港公園会場では、芝生席を除き、飲食物の持ち込みはできません。会場内の売店をご利用ください。\n※港公園会場は、すべての席を車いすのままご利用いただけます。ご希望の方は、お申し込みの際にお知らせください。\n【両会場共通】\n※7月15日までにお申し込みの場合、料金が1割引きになります。\n※販売は7月1日10時から、インターネットのみで行います。\n※雨天の場合は翌日に延期し、チケットはそのままお使いいただけます。翌日も中止の場合は、全額を返金いたします。\n※会場周辺に駐車場はありません。公共の交通機関をご利用ください。\n※お申し込みのあとの、お席の種類の変更やキャンセルはできませんので、ご注意ください。\n※ござ席・芝生席は、ほかのお客様のご迷惑にならないよう、区画の線の内側でご覧ください。"
             }
           ],
           "notes": [
             {
-              "word": "順延",
-              "gloss": "予定の日を、次の日に延ばすこと"
+              "word": "砂利",
+              "gloss": "小さな石"
             }
           ],
-          "tip": "Price each seat type for the group size, then compare.",
           "questions": [
             {
               "id": "q20",
-              "prompt": "大人5人で、まとまって座れる席に、できるだけ安く座りたい。いくらかかるか。",
+              "prompt": "森さんは、車いすを使っている母と、夫、小学生の子ども2人の、家族5人で花火を見に行く。全員が一か所にまとまって座り、家から持っていく弁当を食べながら見たい。森さんが申し込める席はどれか。",
               "choices": [
-                "20,000円",
+                "A会場のござ席",
+                "A会場のテーブル席",
+                "B会場のボックス席",
+                "B会場の芝生席"
+              ],
+              "answerIndex": 3,
+              "kind": "条件",
+              "traps": [
+                "missed-condition",
+                "missed-condition",
+                "missed-condition",
+                null
+              ],
+              "evidence": "※港公園会場では、芝生席を除き、飲食物の持ち込みはできません。",
+              "explanation": "The B lawn area seats six, allows food and takes wheelchairs: 4. 1 fits five and food but A takes wheelchairs only at tables; 2 takes wheelchairs and food but seats four; 3 seats five with wheelchair access but B allows outside food only on the lawn."
+            },
+            {
+              "id": "q21",
+              "prompt": "林さんは、7月20日に、A会場のいす席を申し込む。行くのは林さん夫婦と中学1年生の長男、4歳の長女の4人で、長女は林さんのひざの上で見る予定である。料金は全部でいくらになるか。",
+              "choices": [
+                "9,900円",
+                "11,000円",
                 "12,000円",
-                "40,000円",
-                "24,000円"
+                "14,000円"
               ],
               "answerIndex": 1,
               "kind": "条件",
@@ -641,32 +751,14 @@
                 "missed-condition",
                 null,
                 "missed-condition",
-                "changed-detail"
+                "missed-condition"
               ],
-              "evidence": "1区画 12,000円",
-              "explanation": "A ござ area seats up to 6 for 12,000 yen (2). Five chairs cost 20,000, and five people need two tables (40,000)."
-            },
-            {
-              "id": "q21",
-              "prompt": "大雨で、花火大会が当日も翌日も中止になった場合、どうなるか。",
-              "choices": [
-                "料金の半分が、返金される。",
-                "次の年の席に、変更される。",
-                "返金は、されない。",
-                "料金の全額が、返金される。"
-              ],
-              "answerIndex": 3,
-              "kind": "条件",
-              "traps": [
-                "changed-detail",
-                "not-in-text",
-                "opposite",
-                null
-              ],
-              "evidence": "※雨天の場合、翌日に順延します。翌日も中止の場合は、料金を全額返金します。",
-              "explanation": "If both days are cancelled, the full price is refunded (4). 1 changes the amount, 3 is the opposite, and 2 isn't said."
+              "evidence": "※いす席に限り、中学生以下は1席3,000円です。小学校入学前のお子様は、保護者のひざの上で見る場合、無料です。",
+              "explanation": "Two adults 8,000 + the junior high son 3,000 + the girl on a lap free = 11,000 yen; booked on 20 July, so no early discount: 2. 1 applies the discount that ended on 15 July; 3 charges the son the adult price; 4 charges the girl the child price as well."
             }
-          ]
+          ],
+          "lead": "以下は、ある市の花火大会の有料観覧席の案内である。",
+          "tip": "Q1: test each seat against all three needs (five together, a wheelchair, own food) using the ※ notes under each venue. Q2: apply the child price, the lap rule and the date of the early-booking discount."
         }
       ]
     }

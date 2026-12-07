@@ -2,12 +2,12 @@ import { useLingui } from "@lingui/react/macro";
 import { Badge } from "~/components/ui/badge";
 import { PASS_PERCENT } from "~/lib/sections";
 import { cn } from "~/lib/utils";
-import type { TestSummary } from "~/lib/views";
+import type { Attempt } from "./helpers/testStatus";
 import { TestAction } from "./TestAction";
 import { TestMenu } from "./TestMenu";
 
 /** One test as a card: its title and a status pill over its score (or how far it got), and a full-width button to review, continue or start it. */
-export function TestCard({ test, isAdmin = false }: { test: TestSummary; isAdmin?: boolean }) {
+export function TestCard({ test, isAdmin = false }: { test: Attempt; isAdmin?: boolean }) {
   const { t } = useLingui();
   const { answered, result } = test;
   const total = test.questionCount;

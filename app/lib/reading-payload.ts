@@ -74,7 +74,7 @@ const marked = z
   .string()
   .min(1)
   .max(2000)
-  .describe("Plain text; mark an underlined part <u>…</u>, as the exam underlines it (①② go inside: <u>①そうなると</u>). Paragraphs are separated by \\n.");
+  .describe("Plain text; mark an underlined part <u>…</u>, as the exam underlines it: no number when the passage has one underline, ①② inside each when it has several (<u>①そうなると</u>). Paragraphs are separated by \\n.");
 
 const textBlock = z.strictObject({
   kind: z.literal("text"),

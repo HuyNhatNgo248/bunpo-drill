@@ -1,10 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { cn } from "~/lib/utils";
-import type { TestSummary } from "~/lib/views";
-import { matchesStatus, type StatusFilter } from "./helpers/testStatus";
+import { type Attempt, matchesStatus, type StatusFilter } from "./helpers/testStatus";
 
 /** Pills that narrow the boards to the tests under way, not taken or passed, each with how many there are. */
-export function TestFilter({ tests, value, onChange }: { tests: TestSummary[]; value: StatusFilter; onChange: (filter: StatusFilter) => void }) {
+export function TestFilter({ tests, value, onChange }: { tests: Attempt[]; value: StatusFilter; onChange: (filter: StatusFilter) => void }) {
   const { t } = useLingui();
   const pills: { filter: StatusFilter; label: string; dot?: string }[] = [
     { filter: "all", label: t`All` },

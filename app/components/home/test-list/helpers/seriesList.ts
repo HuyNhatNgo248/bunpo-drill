@@ -1,7 +1,7 @@
-import type { TestSummary } from "~/lib/views";
+import type { Attempt } from "./testStatus";
 
 /** Tests named alike but for a number at the end ("第1〜8週 総合 1" … "第1〜8週 総合 20"), by that number. */
-export type Series = { name: string; tests: { test: TestSummary; number: number }[] };
+export type Series = { name: string; tests: { test: Attempt; number: number }[] };
 
 // "第1〜8週 総合 12" -> 第1〜8週 総合, 12; "第1〜8週 まとめ 3/10" -> 第1〜8週 まとめ, 3.
 const NUMBERED = /^(.+?)\s+(\d+)(?:\/\d+)?$/;
@@ -13,7 +13,7 @@ const NUMBERED = /^(.+?)\s+(\d+)(?:\/\d+)?$/;
  * @example
  * seriesList([総合 2, 第1〜4週, 総合 1]); // -> { series: [{ name: "第1〜8週 総合", tests: [1, 2] }], rest: [第1〜4週] }
  */
-export function seriesList(tests: TestSummary[]): { series: Series[]; rest: TestSummary[] } {
+export function seriesList<T extends Attempt>(tests: T[]): { series: Series[]; rest: T[] } {
   const byName = new Map<string, Series>();
   for (const test of tests) {
     const match = NUMBERED.exec(test.title);

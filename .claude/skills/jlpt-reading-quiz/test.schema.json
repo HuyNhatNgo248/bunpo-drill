@@ -80,7 +80,7 @@
                             "type": "string",
                             "minLength": 1,
                             "maxLength": 2000,
-                            "description": "Plain text; mark an underlined part <u>…</u>, as the exam underlines it (①② go inside: <u>①そうなると</u>). Paragraphs are separated by \\n."
+                            "description": "Plain text; mark an underlined part <u>…</u>, as the exam underlines it: no number when the passage has one underline, ①② inside each when it has several (<u>①そうなると</u>). Paragraphs are separated by \\n."
                           }
                         },
                         "required": [

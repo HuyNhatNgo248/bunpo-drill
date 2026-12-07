@@ -1,518 +1,554 @@
 {
- "version": 1,
- "kind": "reading",
- "title": "総合 1",
- "level": "N3",
- "sections": [
-  {
-   "type": "reading-short",
-   "passages": [
+  "version": 1,
+  "kind": "reading",
+  "title": "総合 1",
+  "level": "N3",
+  "sections": [
     {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "住民の皆様へ\nいつもごみの分別にご協力いただき、ありがとうございます。最近、決められた日以外にごみ置き場へ出された段ボールが、雨にぬれて散らかっていることがあります。段ボールなど紙類の回収は、毎週水曜日の朝です。前の日の夜に出すと、カラスや雨の被害にあうことがありますので、当日の朝8時までにお出しください。皆様のご協力をお願いいたします。\n管理組合"
-      }
-     ],
-     "notes": [
-      {
-       "word": "分別",
-       "gloss": "ごみを種類ごとに分けること"
-      }
-     ],
-     "questions": [
-      {
-       "id": "q1",
-       "prompt": "このお知らせで、住民に一番伝えたいことは何か。",
-       "choices": [
-        "紙類は、回収日の前の晩に出しておいてほしい。",
-        "紙類は、決められた日の朝、時間までに出してほしい。",
-        "段ボールは、ぬれないようにビニールに入れて出してほしい。",
-        "ごみ置き場を、住民で順番に掃除してほしい。"
-       ],
-       "answerIndex": 1,
-       "kind": "詳細",
-       "traps": [
-        "opposite",
-        null,
-        "not-in-text",
-        "not-in-text"
-       ],
-       "evidence": "当日の朝8時までにお出しください。",
-       "explanation": "The notice asks for paper on the collection morning by 8: 2. 1 is the opposite (the night before causes the mess), and 3 and 4 are never asked."
-      }
-     ],
-     "lead": "以下は、あるマンションの掲示板に貼られたお知らせである。",
-     "tip": "The request is the ください sentence near the end; the rest is background."
+      "type": "reading-short",
+      "passages": [
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "住民の皆様へ\nいつもごみの分別にご協力いただき、ありがとうございます。最近、ごみ置き場に出された段ボールが、散らかっていることがあります。段ボールなど紙類の回収は、毎週水曜日の朝です。前の日の夜に出すと、風で飛んだり雨にぬれたりしますので、当日の朝8時までにお出しください。また、段ボールは平らにたたんで、ひもでしばってから出してください。箱の形のままですと、回収されないことがあります。皆様のご協力をお願いいたします。\n管理組合"
+            }
+          ],
+          "notes": [
+            {
+              "word": "分別",
+              "gloss": "ごみを種類ごとに分けること"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": "このお知らせで、住民にお願いしていることは何か。",
+              "choices": [
+                "段ボールは平らにしてしばり、火曜日の夜のうちに出しておくこと",
+                "段ボールは箱の形のままでしばり、水曜日の朝8時までに出すこと",
+                "段ボールは平らにしてしばり、水曜日の朝8時までに出すこと",
+                "段ボールは箱の形のままでしばり、火曜日の夜のうちに出しておくこと"
+              ],
+              "answerIndex": 2,
+              "kind": "詳細",
+              "traps": [
+                "changed-detail",
+                "changed-detail",
+                null,
+                "changed-detail"
+              ],
+              "evidence": "前の日の夜に出すと、風で飛んだり雨にぬれたりしますので、当日の朝8時までにお出しください。",
+              "explanation": "Paper goes out flat and tied, on Wednesday morning by 8: 3. 1 and 4 put it out the night before (Tuesday), which the notice asks people not to do; 2 and 4 leave the boxes unfolded, which may not be collected."
+            }
+          ],
+          "lead": "以下は、あるマンションの掲示板に貼られたお知らせである。",
+          "tip": "Two requests, when and how: check the day and the folding in every choice."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "私は、もともと水をあまり飲まないほうでした。味のない水を、わざわざ飲もうとは思わなかったのです。ところが、先月の健康診断で、医者に「水分が足りないと、疲れやすくなりますよ」と言われました。そこで、朝起きたときと昼ごはんの前に、コップ1杯の水を飲むことにしました。1か月続けてみると、<u>うれしい変化</u>がありました。以前は、午後になると会議中でも眠くなってしまうことがよくあったのですが、それがほとんどなくなったのです。今でも水をおいしいとは思いませんが、もう少し続けるつもりです。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "健康診断",
+              "gloss": "病気がないか、体を調べてもらうこと"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q2",
+              "prompt": "<u>うれしい変化</u>とあるが、どのようなことか。",
+              "choices": [
+                "午後になっても、あまり眠くならなくなったこと",
+                "朝起きたときに、前ほど疲れを感じなくなったこと",
+                "水の味に慣れて、おいしく飲めるようになったこと",
+                "医者に、もう水分は足りていると言われたこと"
+              ],
+              "answerIndex": 0,
+              "kind": "詳細",
+              "traps": [
+                null,
+                "changed-detail",
+                "opposite",
+                "not-in-text"
+              ],
+              "evidence": "以前は、午後になると会議中でも眠くなってしまうことがよくあったのですが、それがほとんどなくなったのです。",
+              "explanation": "The sentence after the underline says afternoon sleepiness almost stopped: 1. 2 moves the change to the morning and to tiredness, 3 is the opposite (今でも水をおいしいとは思いません), and 4 is never said."
+            }
+          ],
+          "tip": "The underline is explained in the very next sentence."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "会員の皆様へ\n最近、ロッカーにタオルや水着などを入れたまま、お帰りになる方が増えています。ロッカーは毎晩、閉館後に係の者が確認し、中に残っている物は受付に移します。受付では2週間お預かりし、その後は処分いたします。ただし、財布やかぎなどの貴重品は、次の日に近くの警察に届けます。受付でお受け取りになる際は、会員カードをお見せください。ロッカーは、その日のうちに空にしてからお帰りください。\nさくらスポーツクラブ"
+            }
+          ],
+          "notes": [
+            {
+              "word": "処分",
+              "gloss": "いらない物として捨てること"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "prompt": "ロッカーにタオルを入れたまま帰ると、そのタオルはどうなるか。",
+              "choices": [
+                "その日の夜に受付に移され、いつ取りに行っても受け取れる。",
+                "次の日に警察に届けられ、2週間たつと処分される。",
+                "次の日に警察に届けられ、いつ取りに行っても受け取れる。",
+                "その日の夜に受付に移され、2週間たつと処分される。"
+              ],
+              "answerIndex": 3,
+              "kind": "詳細",
+              "traps": [
+                "missed-condition",
+                "changed-detail",
+                "changed-detail",
+                null
+              ],
+              "evidence": "受付では2週間お預かりし、その後は処分いたします。",
+              "explanation": "A towel is not a valuable, so it goes to the front desk after closing and is thrown away after 2 weeks: 4. 1 drops the 2-week limit; 2 and 3 send it to the police, which happens only to valuables such as wallets and keys, and 3 also drops the limit."
+            }
+          ],
+          "lead": "以下は、あるスポーツクラブの更衣室に貼られたお知らせである。",
+          "tip": "Each choice mixes where the towel goes and how long it is kept: check both halves, and which things the ただし sentence is about."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "あて先：yamamoto@example.jp\n件名：食事会のお店の変更\n送信日時：3月2日　17:45\n山本さん\nお疲れ様です。来週金曜日の食事会ですが、予定していたお店が、その日は予約でいっぱいでした。そこで、駅の北口に別のお店を見つけて、予約しておきました。ただ、このお店は20人までしか入れません。今の参加者は18人です。参加の受け付けは引き続き山本さんにお願いしますが、新しく参加したいという人がいたら、受け付ける前に私に知らせてください。お店の地図は、あとで送ります。\n田中"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q4",
+              "prompt": "このメールを読んで、山本さんがしなければならないことは何か。",
+              "choices": [
+                "参加者が20人より多くなったら、田中さんにまとめて知らせる。",
+                "参加を希望する人が出たら、受け付ける前に田中さんに連絡する。",
+                "参加したい人がいたら、北口のお店に直接人数を知らせる。",
+                "新しいお店までの地図を作って、参加者みんなに送っておく。"
+              ],
+              "answerIndex": 1,
+              "kind": "詳細",
+              "traps": [
+                "changed-detail",
+                null,
+                "changed-detail",
+                "changed-detail"
+              ],
+              "evidence": "参加の受け付けは引き続き山本さんにお願いしますが、新しく参加したいという人がいたら、受け付ける前に私に知らせてください。",
+              "explanation": "Yamamoto must tell Tanaka before accepting anyone new: 2. 1 waits until there are already too many, 3 changes who is told (the shop), and 4 is Tanaka's job (地図は、あとで送ります)."
+            }
+          ],
+          "lead": "以下は、田中さんが山本さんに送ったメールである。",
+          "tip": "The request is in the sentence about 受け付け; who does what, and when, decides it."
+        }
+      ]
     },
     {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "私は、あまり水を飲まない人でした。のどがかわいたときだけ、ジュースやお茶を飲んでいたのです。ところが、最近、医者に「水分が足りないと、疲れやすくなりますよ」と言われ、朝起きたときと、昼ごはんの前に、コップ一杯の水を飲むことにしました。続けてみると、午後に眠くなることが減った気がします。水を飲むことは、簡単ですが、体にとって大切なことなのだと思いました。"
-      }
-     ],
-     "notes": [],
-     "questions": [
-      {
-       "id": "q2",
-       "prompt": "筆者が、水を飲むようになったのは、なぜか。",
-       "choices": [
-        "午後に眠くならないようにしたいと思ったから。",
-        "医者に、お茶やジュースをすすめられたから。",
-        "医者に、水分が足りないと疲れやすいと言われたから。",
-        "のどがよくかわくようになってしまったから。"
-       ],
-       "answerIndex": 2,
-       "kind": "理由",
-       "traps": [
-        "changed-detail",
-        "opposite",
-        null,
-        "not-in-text"
-       ],
-       "evidence": "医者に「水分が足りないと、疲れやすくなりますよ」と言われ、",
-       "explanation": "The doctor said too little water makes you tired, and that is why the writer started: 3. 1 is a result of drinking water, not the reason; 2 is the opposite; 4 is not said."
-      }
-     ]
+      "type": "reading-mid",
+      "passages": [
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "先日、引っ越しの片付けをしていたら、古い箱の中から祖母の手紙が何通も出てきた。私が大学に入って一人暮らしを始めたころ、毎月のように届いていたものだ。当時の私は、電話をすればすぐ済むのにと思い、<u>①返事をほとんど書かなかった</u>。\n読み返してみると、どの手紙にも天気のことや庭の花のことなど、何でもない話ばかりが書かれていた。しかし、字はていねいで、ところどころに書き直したあとがある。目が悪くなっていた祖母にとって、便せん1枚を書くのは簡単なことではなかったはずだ。<u>②それ</u>に気づいて、私はしばらく手紙を置くことができなかった。\n手で書かれた文字には、書いた人が相手のことを思いながら過ごした時間まで残っている。祖母の手紙を読み返して、私はそう感じた。もちろん、メールなら1分もかからずに気持ちを伝えられるし、便利なのは確かだ。私も、友人にはメールばかり送っている。それでも、来月の祖母の誕生日には、今度は私が手紙を書こうと思う。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "便せん",
+              "gloss": "手紙を書くための紙"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "prompt": "<u>①返事をほとんど書かなかった</u>とあるが、なぜか。",
+              "choices": [
+                "手紙の話は何でもないことばかりで、書くことがなかったから",
+                "祖母の目が悪く、手紙を読むのは大変だろうと思ったから",
+                "手紙を書くより、メールのほうが便利だと思っていたから",
+                "話をするなら、電話のほうが早くて簡単だと思っていたから"
+              ],
+              "answerIndex": 3,
+              "kind": "理由",
+              "traps": [
+                "true-not-answer",
+                "changed-detail",
+                "changed-detail",
+                null
+              ],
+              "evidence": "当時の私は、電話をすればすぐ済むのにと思い、①返事をほとんど書かなかった。",
+              "explanation": "The writer thought a phone call would be quicker: 4. 1 is what the writer noticed later, not the reason; 2 turns the grandmother's eyes into the reason; 3 swaps the phone for email, which the writer mentions only about friends now."
+            },
+            {
+              "id": "q6",
+              "prompt": "<u>②それ</u>とあるが、何のことか。",
+              "choices": [
+                "目が悪い祖母にとって、手紙を書くのは楽ではなかったこと",
+                "目が悪い祖母にとって、手紙を読むのは大変だったこと",
+                "祖母の手紙には、何でもない話ばかりが書かれていたこと",
+                "目が悪くなって、祖母が手紙を読めなくなっていたこと"
+              ],
+              "answerIndex": 0,
+              "kind": "指示語",
+              "traps": [
+                null,
+                "changed-detail",
+                "true-not-answer",
+                "changed-detail"
+              ],
+              "evidence": "目が悪くなっていた祖母にとって、便せん1枚を書くのは簡単なことではなかったはずだ。",
+              "explanation": "それ is the sentence just before: writing was hard for her: 1. 2 changes writing to reading, 3 is true but is not what それ points to, and 4 also changes writing to reading and goes further (nothing says she could no longer read)."
+            },
+            {
+              "id": "q7",
+              "prompt": "この文章で一番言いたいことは何か。",
+              "choices": [
+                "手紙は、何でもない話ではなく、大切な話を伝えるときに書くものだ。",
+                "手紙は、もらったときより、何年もたって読み返したときのほうが心に残るものだ。",
+                "手書きの手紙からは、書いた人が読む人を思ってかけた時間が伝わってくるものだ。",
+                "手書きの手紙には、メールと違って、書いた人の毎日の様子がよく表れるものだ。"
+              ],
+              "answerIndex": 2,
+              "kind": "主張",
+              "traps": [
+                "opposite",
+                "true-not-answer",
+                null,
+                "true-not-answer"
+              ],
+              "evidence": "手で書かれた文字には、書いた人が相手のことを思いながら過ごした時間まで残っている。",
+              "explanation": "The first sentence of the last paragraph is the point: handwriting keeps the time the writer spent thinking of the reader: 3. 1 is the opposite (her letters held only everyday news, and they moved the writer); 2 builds on the story (reading them years later), but the writer never compares then and now as a rule; 4 builds on the weather and garden news, which is what she wrote about, not what the writer says handwriting carries."
+            }
+          ],
+          "tip": "① is explained in its own sentence, ② points back one sentence, and the writer's view opens the last paragraph, not its end."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "1年ほど前から、会社まで自転車で通っている。以前は、通勤はただ会社に行くための時間だと思っていた。しかし今は、一日の中で一番気持ちが落ち着く時間になっている。電車では40分かかっていたが、川沿いの道を自転車で走れば35分で着く。最初は運動のためになると思って始めたのだが、続けるうちに、別の楽しみが見つかった。\n以前は地下鉄に乗っていたので、外の景色を見ることはなかった。ところが、自転車だと、道の様子がよく分かる。春には川沿いの桜が咲き始めたことに気づき、夏には小さなパン屋ができたのを見つけた。秋には、公園の木が少しずつ色を変えていくのを毎日見ることができた。同じ道を毎日通っていても、<u>昨日と違うところ</u>が必ず一つはある。\nもちろん、冬の朝は寒くてつらい。雨の日は電車で行くしかないが、そういう日が何日も続くと、自転車に乗れる日が待ち遠しくなる。最近は会社の同僚にも自転車通勤をすすめているが、まだ一緒に走ってくれる人はいない。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "待ち遠しくなる",
+              "gloss": "早くその時が来てほしいと思うようになる"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "prompt": "この文章を書いた人は、今の通勤をどう思っているか。",
+              "choices": [
+                "運動になるので、一日の中で一番大切な時間だと思っている。",
+                "会社に行くための、ただの移動の時間だと思っている。",
+                "同僚と一緒に走れるので、楽しみな時間だと思っている。",
+                "仕事の前の、いちばん心が休まる時間だと思っている。"
+              ],
+              "answerIndex": 3,
+              "kind": "主張",
+              "traps": [
+                "changed-detail",
+                "opposite",
+                "opposite",
+                null
+              ],
+              "evidence": "しかし今は、一日の中で一番気持ちが落ち着く時間になっている。",
+              "explanation": "Paragraph 1 says the commute is now the calmest part of the day: 4. 1 is why the writer started (運動), and the writer never calls it the most important time; 2 is how the writer used to see it; 3 is the opposite of the last sentence (no colleague rides along yet)."
+            },
+            {
+              "id": "q9",
+              "prompt": "<u>昨日と違うところ</u>とあるが、例えばどんなことか。",
+              "choices": [
+                "春になって、川沿いに小さなパン屋ができていたこと",
+                "秋になって、公園の木の色が少しずつ変わっていったこと",
+                "夏になって、川沿いの桜が咲き始めていたこと",
+                "電車の窓から、公園の木の色が変わるのが見えたこと"
+              ],
+              "answerIndex": 1,
+              "kind": "詳細",
+              "traps": [
+                "changed-detail",
+                null,
+                "changed-detail",
+                "changed-detail"
+              ],
+              "evidence": "秋には、公園の木が少しずつ色を変えていくのを毎日見ることができた。",
+              "explanation": "In autumn the park trees changed colour day by day: 2. 1 and 3 swap the seasons of the bakery and the cherry trees, and 4 puts it on the train, which ran underground with no view."
+            },
+            {
+              "id": "q10",
+              "prompt": "雨の日について、この文章を書いた人はどのように言っているか。",
+              "choices": [
+                "雨の日は電車を使うが、それが続くと、また自転車で走りたくなる。",
+                "雨の日も自転車で行くので、冬の朝と同じように寒くてつらい。",
+                "雨の日は電車を使うが、窓から外の景色をゆっくり楽しめる。",
+                "雨の日は電車を使うが、そのほうが自転車より早く会社に着ける。"
+              ],
+              "answerIndex": 0,
+              "kind": "詳細",
+              "traps": [
+                null,
+                "changed-detail",
+                "opposite",
+                "opposite"
+              ],
+              "evidence": "雨の日は電車で行くしかないが、そういう日が何日も続くと、自転車に乗れる日が待ち遠しくなる。",
+              "explanation": "When rainy train days go on, the writer longs to ride again: 1. 2 changes the train to the bike, 3 is the opposite (the train runs underground, with no view), and 4 is the opposite of paragraph 1 (the bike takes 35 minutes, the train 40)."
+            }
+          ],
+          "tip": "The writer's view is stated early, in paragraph 1; the examples are in paragraph 2 and the rain in paragraph 3."
+        }
+      ]
     },
     {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "会員の皆様へ\n来週の月曜日は、プールの清掃のため、一日中お休みとなります。ジムとスタジオは、いつもどおり午前十時から午後九時まで、ご利用になれます。お休みの日にプールの予約をされている方には、別の日に変えるご案内を、メールでお送りします。ご不便をおかけしますが、よろしくお願いいたします。\nさくらスポーツクラブ"
-      }
-     ],
-     "notes": [
-      {
-       "word": "清掃",
-       "gloss": "きれいに掃除すること"
-      }
-     ],
-     "questions": [
-      {
-       "id": "q3",
-       "prompt": "このお知らせの内容に合っているものはどれか。",
-       "choices": [
-        "月曜日は、クラブのすべての場所が、一日中お休みになる。",
-        "月曜日は、プールは使えないが、ジムは使うことができる。",
-        "プールの予約をしていた人は、自分で別の日に変えなければならない。",
-        "月曜日は、ジムとスタジオが午後九時より早く閉まる。"
-       ],
-       "answerIndex": 1,
-       "kind": "詳細",
-       "traps": [
-        "opposite",
-        null,
-        "changed-detail",
-        "changed-detail"
-       ],
-       "evidence": "ジムとスタジオは、いつもどおり午前十時から午後九時まで、ご利用になれます。",
-       "explanation": "Only the pool is closed; the gym and studio keep their usual hours: 2. 1 is the opposite; 3 changes who acts (the club sends a notice by mail); 4 changes the hours."
-      }
-     ],
-     "lead": "以下は、あるスポーツクラブのお知らせである。"
+      "type": "reading-long",
+      "passages": [
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "ペットとして猫を飼う人が増えた、とよく言われる。たしかに、ある調査によると、数年前から、家で飼われている猫の数が犬の数を上回るようになった。しかし、数字をよく見ると、<u>①この変化</u>の理由は、多くの人が考えているものとは少し違う。10年前は、犬が約1,000万匹、猫が約900万匹だった。それが今では、猫は約900万匹とほとんど変わらないのに、犬は約700万匹まで減っている。つまり、猫が増えたのではなく、犬が減ったのである。\nでは、犬が嫌われるようになったのだろうか。そうではない。同じ調査で、これから飼いたいペットを聞くと、犬と答えた人は猫と答えた人より多かった。また、犬を飼いたいのに飼っていない人にその理由を聞くと、「毎日散歩に連れて行く時間がない」が約4割で最も多く、次が「住んでいるマンションで飼えない」で約3割だった。\n最近は、共働きの家庭や一人暮らしの人が増え、昼間は家にだれもいないという家も少なくない。そのような家では、毎日散歩が必要な犬より、<u>②猫のほうが飼いやすい</u>のだろう。猫は散歩をさせる必要がなく、少しの時間なら留守番もできるからだ。犬の数が減ったのは、人々の好みではなく、暮らし方が変わったからだと言える。\nただし、猫なら簡単に飼えるというわけではない。猫も病気になれば病院に連れて行く必要があり、15年以上生きることも珍しくない。最近は、飼い始める前に世話のしかたを教える教室を開くペットショップも出てきている。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "上回る",
+              "gloss": "ある数より多くなる"
+            },
+            {
+              "word": "共働き",
+              "gloss": "夫と妻の両方が働くこと"
+            },
+            {
+              "word": "留守番",
+              "gloss": "家の人が出かけている間、家にいること"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q11",
+              "prompt": "<u>①この変化</u>とあるが、どのような変化か。",
+              "choices": [
+                "猫の数が大きく増えて、犬の数より多くなったこと",
+                "犬も猫も大きく減って、猫の数のほうが多くなったこと",
+                "猫を飼いたい人の数が、犬を飼いたい人より多くなったこと",
+                "猫の数はほぼ同じまま、犬の数より多くなったこと"
+              ],
+              "answerIndex": 3,
+              "kind": "指示語",
+              "traps": [
+                "changed-detail",
+                "changed-detail",
+                "opposite",
+                null
+              ],
+              "evidence": "それが今では、猫は約900万匹とほとんど変わらないのに、犬は約700万匹まで減っている。",
+              "explanation": "Cats now outnumber dogs although the number of cats hardly changed: 4. 1 is what people assume and the text denies (猫が増えたのではなく), 2 says cats fell too, and 3 is the opposite of the survey in paragraph 2."
+            },
+            {
+              "id": "q12",
+              "prompt": "この調査について、文章の内容に合うものはどれか。",
+              "choices": [
+                "飼えない理由は、マンションで飼えないことが最も多かった。",
+                "散歩に連れて行く時間がないという人は、約3割だった。",
+                "これから飼うなら、猫より犬がいいという人が多かった。",
+                "10年前と比べて、飼われている猫の数は大きく増えていた。"
+              ],
+              "answerIndex": 2,
+              "kind": "詳細",
+              "traps": [
+                "changed-detail",
+                "changed-detail",
+                null,
+                "opposite"
+              ],
+              "evidence": "同じ調査で、これから飼いたいペットを聞くと、犬と答えた人は猫と答えた人より多かった。",
+              "explanation": "More people wanted a dog than a cat: 3. 1 swaps the first and second reasons, 2 gives the walking answer the flats' 30%, and 4 is the opposite of paragraph 1 (cats stayed about the same)."
+            },
+            {
+              "id": "q13",
+              "prompt": "<u>②猫のほうが飼いやすい</u>とあるが、なぜか。",
+              "choices": [
+                "猫は散歩させなくてよく、少しの間なら一匹で家にいられるから",
+                "猫は散歩が短くてもよく、何日でも一匹で家にいられるから",
+                "猫は散歩させなくてよく、何日でも一匹で家にいられるから",
+                "猫は散歩が短くてもよく、少しの間なら一匹で家にいられるから"
+              ],
+              "answerIndex": 0,
+              "kind": "理由",
+              "traps": [
+                null,
+                "changed-detail",
+                "changed-detail",
+                "changed-detail"
+              ],
+              "evidence": "猫は散歩をさせる必要がなく、少しの時間なら留守番もできるからだ。",
+              "explanation": "Cats need no walks and can be left alone for a short while: 1. 2 gets both halves wrong (short walks, days alone), 3 stretches 少しの時間 to days, and 4 says cats still need short walks."
+            },
+            {
+              "id": "q14",
+              "prompt": "この文章を書いた人は、犬の数が減ったのはなぜだと考えているか。",
+              "choices": [
+                "犬よりも猫を好きだという人が、前よりも多くなったから",
+                "生活が変わって、犬の世話をする時間がない人が増えたから",
+                "犬の散歩ができる公園や道が、前よりも少なくなったから",
+                "犬は猫よりも長く生きるので、世話が大変だと思われたから"
+              ],
+              "answerIndex": 1,
+              "kind": "主張",
+              "traps": [
+                "opposite",
+                null,
+                "not-in-text",
+                "changed-detail"
+              ],
+              "evidence": "犬の数が減ったのは、人々の好みではなく、暮らし方が変わったからだと言える。",
+              "explanation": "The writer says it is a change in how people live, not in what they like: 2. 1 is the opposite (more people want dogs), 3 is never said, and 4 twists paragraph 4, which says cats too live 15 years or more and compares nothing."
+            }
+          ],
+          "tip": "① needs the figures in paragraph 1; the writer's answer to \"why fewer dogs\" closes paragraph 3, not the article."
+        }
+      ]
     },
     {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "山本さん\nお疲れ様です。来週の金曜日の飲み会の場所ですが、予定していたお店が、その日は予約でいっぱいだと分かりました。駅の北口にある別のお店を探しましたが、そこは二十人までしか入れません。参加者は十八人なので大丈夫ですが、もし増えるときは、早めに教えてください。お店の地図は、あとで送ります。\n田中"
-      }
-     ],
-     "notes": [],
-     "questions": [
-      {
-       "id": "q4",
-       "prompt": "田中さんが山本さんに特に伝えたいことは何か。",
-       "choices": [
-        "予定していたお店に、二十人まで入れるので、心配はいらないということ。",
-        "参加者が十八人より増えたら、また別のお店を探してほしいということ。",
-        "駅の北口にあるお店の予約を、山本さんにお願いしたいということ。",
-        "お店を変えたので、参加者が増えるときは知らせてほしいということ。"
-       ],
-       "answerIndex": 3,
-       "kind": "詳細",
-       "traps": [
-        "opposite",
-        "changed-detail",
-        "not-in-text",
-        null
-       ],
-       "evidence": "もし増えるときは、早めに教えてください。",
-       "explanation": "The shop was changed, and the writer asks to be told early if the number grows: 4. 1 is the opposite (the first shop is full); 2 changes who looks for a shop; 3 is not said."
-      }
-     ],
-     "lead": "以下は、田中さんが山本さんに送ったメールである。"
+      "type": "reading-info",
+      "passages": [
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "春の教室　受講生募集\n4月から6月まで、次の教室を開きます。どの教室も、初めての方を歓迎します。"
+            },
+            {
+              "kind": "table",
+              "head": [
+                "教室",
+                "曜日・時間",
+                "対象",
+                "料金（1か月）"
+              ],
+              "rows": [
+                [
+                  "①水泳（初級）",
+                  "火・木　10:00〜11:00",
+                  "18歳以上",
+                  "4,000円"
+                ],
+                [
+                  "②水泳（子ども）",
+                  "土　9:00〜10:00",
+                  "小学生",
+                  "3,000円"
+                ],
+                [
+                  "③ヨガ（朝）",
+                  "月・水　10:00〜11:00",
+                  "18歳以上",
+                  "3,500円"
+                ],
+                [
+                  "④ヨガ（夜）",
+                  "月・水　19:00〜20:00",
+                  "18歳以上",
+                  "3,500円"
+                ],
+                [
+                  "⑤健康体操",
+                  "金　10:00〜11:00",
+                  "60歳以上",
+                  "1,500円"
+                ],
+                [
+                  "⑥卓球",
+                  "土　14:00〜16:00",
+                  "中学生以上",
+                  "2,000円"
+                ],
+                [
+                  "⑦バドミントン",
+                  "木　19:00〜21:00",
+                  "中学生以上",
+                  "3,000円"
+                ],
+                [
+                  "⑧テニス",
+                  "日　9:00〜11:00",
+                  "中学生以上",
+                  "5,000円"
+                ]
+              ]
+            },
+            {
+              "kind": "text",
+              "text": "※市内に住んでいる方、または市内の会社や学校に通っている方は、料金が500円安くなります。\n※65歳以上の方は、表の料金の半額になります。ただし、市内の方の割引と一緒には使えません。\n※⑤健康体操は、どの割引も使えません。\n※⑦バドミントンと⑧テニスは、ラケットを各自でご用意ください。1回300円で借りることもできます。⑥卓球のラケットは、無料でお貸しします。\n※水着、タオル、ヨガマットなど、ラケット以外の道具は各自でご用意ください。\n※申し込みは、前の月の20日までに、センターの受付でお願いします。電話やメールでの申し込みはできません。\n※各教室とも、定員は20名です。定員になりしだい締め切ります。\n※どの教室も、見学は無料です。見学したい方は、当日、受付でお申し出ください。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "定員",
+              "gloss": "決められた人数"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q15",
+              "prompt": "市外に住み、市内の会社に勤めている田中さん（30歳）は、平日は18時まで仕事があり、週末は家族と過ごすため、平日の夜に通える教室を探している。ラケットは持っておらず、借りるためにお金を払いたくない。また、料金は1か月3,000円以下にしたい。田中さんの希望に合うのはどれか。",
+              "choices": [
+                "③ヨガ（朝）",
+                "④ヨガ（夜）",
+                "⑥卓球",
+                "⑦バドミントン"
+              ],
+              "answerIndex": 1,
+              "kind": "条件",
+              "traps": [
+                "missed-condition",
+                null,
+                "missed-condition",
+                "missed-condition"
+              ],
+              "evidence": "※市内に住んでいる方、または市内の会社や学校に通っている方は、料金が500円安くなります。",
+              "explanation": "Only ④ and ⑦ are on weekday evenings. Tanaka works in the city, so ④ costs 3,500 − 500 = 3,000, within budget: 2. 1 is in the morning, when Tanaka works; 3 has a free racket but is on Saturday; 4 fits the time and price but needs a racket at 300 yen a time."
+            },
+            {
+              "id": "q16",
+              "prompt": "市内に住む山本さん（70歳）は、⑧テニスを習いたい。ラケットは持っていないので、毎回借りるつもりだ。日曜日が4回ある月に、山本さんが払うお金は全部でいくらか。",
+              "choices": [
+                "2,500円",
+                "3,200円",
+                "3,700円",
+                "5,700円"
+              ],
+              "answerIndex": 2,
+              "kind": "条件",
+              "traps": [
+                "missed-condition",
+                "missed-condition",
+                null,
+                "missed-condition"
+              ],
+              "evidence": "※65歳以上の方は、表の料金の半額になります。ただし、市内の方の割引と一緒には使えません。",
+              "explanation": "Half of 5,000 is 2,500, plus 4 rackets at 300 = 3,700 yen: 3. 1 forgets the rackets, 2 also takes the city discount, which can't be combined, and 4 uses the smaller city discount instead of the half price."
+            }
+          ],
+          "lead": "以下は、ある市のスポーツセンターの教室の案内である。",
+          "tip": "Narrow the rows by day and time first, then apply the discount and racket notes to what is left."
+        }
+      ]
     }
-   ]
-  },
-  {
-   "type": "reading-mid",
-   "passages": [
-    {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "先日、引っ越しの片付けをしていたら、古い箱の中から祖母の手紙が何通も出てきた。私が大学に入って一人暮らしを始めたころ、毎月のように届いていたものだ。当時の私は、電話をすればすぐ済むのにと思い、<u>①返事をほとんど書かなかった</u>。\n読み返してみると、どの手紙にも天気のことや庭の花のことなど、何でもない話ばかりが書かれていた。しかし、字はていねいで、ところどころに書き直したあとがある。目が悪くなっていた祖母にとって、便せん一枚を書くのは簡単なことではなかったはずだ。<u>②それ</u>に気づいて、私はしばらく手紙を置くことができなかった。\nメールなら、一分もかからずに気持ちを伝えられる。便利なのは確かだ。ただ、手で書かれた文字には、書いた人がその時間を自分のために使ってくれたということまで残るのではないだろうか。今度は私が、誰かに手紙を書いてみようと思う。"
-      }
-     ],
-     "notes": [
-      {
-       "word": "便せん",
-       "gloss": "手紙を書くための紙"
-      }
-     ],
-     "questions": [
-      {
-       "id": "q5",
-       "prompt": "筆者が<u>①返事をほとんど書かなかった</u>のはなぜか。",
-       "choices": [
-        "祖母の手紙には、何でもない話しか書かれていなかったから",
-        "大学の勉強が忙しくて、時間がなかったから",
-        "話を伝えるなら、電話のほうが早くて楽だと思っていたから",
-        "祖母の字が、読みにくかったから"
-       ],
-       "answerIndex": 2,
-       "kind": "理由",
-       "traps": [
-        "true-not-answer",
-        "not-in-text",
-        null,
-        "opposite"
-       ],
-       "evidence": "当時の私は、電話をすればすぐ済むのにと思い、①返事をほとんど書かなかった。",
-       "explanation": "The writer thought a phone call was quicker: 3. 1 is true but comes later and isn't the reason, 2 is never said, and 4 is the opposite (字はていねい)."
-      },
-      {
-       "id": "q6",
-       "prompt": "<u>②それ</u>とは何か。",
-       "choices": [
-        "祖母の手紙に、天気や花の話が多かったこと",
-        "祖母が苦労しながら、一枚一枚手紙を書いていたこと",
-        "祖母が、筆者からの返事をずっと待っていたこと",
-        "祖母の目が悪くて、手紙が書けなくなっていたこと"
-       ],
-       "answerIndex": 1,
-       "kind": "指示語",
-       "traps": [
-        "true-not-answer",
-        null,
-        "not-in-text",
-        "over-general"
-       ],
-       "evidence": "目が悪くなっていた祖母にとって、便せん一枚を書くのは簡単なことではなかったはずだ。",
-       "explanation": "それ is the sentence just before: writing was hard for her, yet she did it: 2. 1 is true but not what それ points to, 3 isn't in the text, and 4 goes too far (she still wrote)."
-      },
-      {
-       "id": "q7",
-       "prompt": "筆者の考えに合うものはどれか。",
-       "choices": [
-        "手紙の文字からは、相手が自分のことを思って手間をかけてくれたことが感じられる。",
-        "メールは不便なので、気持ちを伝えるのには使わないほうがいい。",
-        "手紙には、何でもない話ではなく、大切なことを書くべきだ。",
-        "目が悪い人には、手紙ではなくメールを送るほうがいい。"
-       ],
-       "answerIndex": 0,
-       "kind": "主張",
-       "traps": [
-        null,
-        "opposite",
-        "not-in-text",
-        "not-in-text"
-       ],
-       "evidence": "ただ、手で書かれた文字には、書いた人がその時間を自分のために使ってくれたということまで残るのではないだろうか。",
-       "explanation": "After ただ, the writer says handwriting carries the time the sender spent on you: 1. 2 is the opposite (便利なのは確かだ), and 3 and 4 are never said."
-      }
-     ],
-     "tip": "① is explained in its own sentence, ② points back one sentence, and the view follows ただ at the end."
-    },
-    {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "半年前から、会社まで自転車で通っている。以前は電車で四十分かかっていたが、自転車なら三十五分で着く。最初は、運動のためになると思って始めたのだが、続けるうちに、<u>①別の楽しみ</u>が見つかった。\n電車の中では、いつもスマートフォンを見ていたので、窓の外の景色は、ほとんど覚えていない。ところが、自転車だと、通る道の様子がよく分かる。春には、川沿いの桜が咲くのを見つけ、夏には、小さなパン屋ができたことに気がついた。毎日同じ道でも、昨日と違うところが必ず一つはある。\n雨の日は電車で行くことになるが、自転車で通う日が待ち遠しい。通勤は、ただ会社に行くための時間だと思っていたが、今は、一日の中で一番気持ちが落ち着く時間になった。"
-      }
-     ],
-     "notes": [
-      {
-       "word": "通勤",
-       "gloss": "会社などに通うこと"
-      }
-     ],
-     "questions": [
-      {
-       "id": "q8",
-       "prompt": "<u>①別の楽しみ</u>とは、どのような楽しみか。",
-       "choices": [
-        "電車より、早く会社に着くことができる楽しみ",
-        "運動をして、少しずつ体力がついてくる楽しみ",
-        "通る道の様子が、よく分かるようになる楽しみ",
-        "景色をスマートフォンで撮って、友人に見せる楽しみ"
-       ],
-       "answerIndex": 2,
-       "kind": "指示語",
-       "traps": [
-        "true-not-answer",
-        "true-not-answer",
-        null,
-        "not-in-text"
-       ],
-       "evidence": "ところが、自転車だと、通る道の様子がよく分かる。",
-       "explanation": "By bike the writer sees the road clearly: 3. 1 is a fact about the ride and 2 is the first aim, not the new enjoyment; 4 is not said."
-      },
-      {
-       "id": "q9",
-       "prompt": "筆者が、自転車で通うようになって気がついたことは何か。",
-       "choices": [
-        "夏になっても、川沿いの桜が咲いていたこと",
-        "電車の窓から見える店が、新しくなっていたこと",
-        "通勤の道に、小さなパン屋ができていたこと",
-        "通勤の道を走る自転車が、増えていたこと"
-       ],
-       "answerIndex": 2,
-       "kind": "詳細",
-       "traps": [
-        "changed-detail",
-        "changed-detail",
-        null,
-        "not-in-text"
-       ],
-       "evidence": "夏には、小さなパン屋ができたことに気がついた。",
-       "explanation": "A small bakery had opened on the road: 3. 1 changes the season; 2 changes the place (it was on the bike route); 4 is not said."
-      },
-      {
-       "id": "q10",
-       "prompt": "筆者は、今の通勤をどう思っているか。",
-       "choices": [
-        "会社に着くまでの、ただの移動時間だと思っている。",
-        "雨の日も、自転車で行きたいと思っている。",
-        "運動のために、がまんして続けている時間だと思っている。",
-        "一日の中で、一番気持ちが落ち着く時間だと思っている。"
-       ],
-       "answerIndex": 3,
-       "kind": "主張",
-       "traps": [
-        "opposite",
-        "changed-detail",
-        "changed-detail",
-        null
-       ],
-       "evidence": "今は、一日の中で一番気持ちが落ち着く時間になった。",
-       "explanation": "Now it is the calmest time of the day: 4. 1 is how the writer saw it before; 2 changes the detail (the writer takes the train on rainy days); 3 is the original aim, not the present feeling."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "reading-long",
-   "passages": [
-    {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "社会人になって最初の一年、私は人に質問するのがとても苦手だった。わからないことがあっても、「こんなことも知らないのか」と思われるのがこわくて、自分で調べて何とかしようとしていた。インターネットで調べれば、たいていのことは答えが見つかる。だから、<u>①それで十分だ</u>と思っていたのだ。\nところが、ある日、大きな失敗をした。取引先に送る書類を、ネットで見つけた一般的な書き方で作ってしまったのである。しかし、私の会社には決まった書き方があり、それは数か月前に変わったばかりだった。先輩に一言聞けば、すぐにわかったことだった。\n落ち込んでいる私に、先輩はこう言った。「わからないことを聞くのは、恥ずかしいことじゃないよ。聞かないで間違えるほうが、みんなの時間を使うことになるんだから」。<u>②その言葉</u>を聞いて、私は自分が守っていたのは、仕事ではなく自分のプライドだったのだと気づいた。\nそれからは、迷ったらすぐに聞くようにしている。もちろん、何でも人に頼ればいいというわけではない。自分で調べられることは調べ、そのうえで「ここまではわかったのですが」と聞くと、相手も答えやすいようだ。質問は、相手の時間をもらうことでもある。だからこそ、上手に聞く力は、調べる力と同じくらい大切なのではないかと思う。"
-      }
-     ],
-     "notes": [
-      {
-       "word": "取引先",
-       "gloss": "仕事でお金や品物のやりとりをする相手の会社"
-      },
-      {
-       "word": "プライド",
-       "gloss": "人に下に見られたくないという気持ち"
-      }
-     ],
-     "questions": [
-      {
-       "id": "q11",
-       "prompt": "<u>①それで十分だ</u>とあるが、何が十分だと思っていたのか。",
-       "choices": [
-        "人に頼らず、自分の力で答えを見つけること",
-        "先輩に、一言だけ質問すること",
-        "会社で決まっている書き方を、覚えること",
-        "知らないことがあっても、気にしないこと"
-       ],
-       "answerIndex": 0,
-       "kind": "指示語",
-       "traps": [
-        null,
-        "opposite",
-        "not-in-text",
-        "not-in-text"
-       ],
-       "evidence": "わからないことがあっても、「こんなことも知らないのか」と思われるのがこわくて、自分で調べて何とかしようとしていた。",
-       "explanation": "それ is finding answers alone, as the writer did instead of asking: 1. 2 is the opposite, 3 isn't what was enough, and 4 is never said."
-      },
-      {
-       "id": "q12",
-       "prompt": "筆者がした失敗とはどのようなものか。",
-       "choices": [
-        "取引先に、書類を送るのを忘れてしまった。",
-        "先輩に教わった方法が、間違っていた。",
-        "社内で今使われているものとは違う形で、書類を作った。",
-        "会社の古い書き方を、ネットで調べてしまった。"
-       ],
-       "answerIndex": 2,
-       "kind": "詳細",
-       "traps": [
-        "changed-detail",
-        "opposite",
-        null,
-        "changed-detail"
-       ],
-       "evidence": "取引先に送る書類を、ネットで見つけた一般的な書き方で作ってしまったのである。",
-       "explanation": "The writer used a general format from the web, not the company's current one: 3. 1 changes what went wrong, 2 is the opposite (the writer never asked), and 4 mixes up the details."
-      },
-      {
-       "id": "q13",
-       "prompt": "<u>②その言葉</u>を聞いて、筆者はどのようなことに気づいたか。",
-       "choices": [
-        "先輩も、昔は質問するのが苦手だったこと",
-        "人に質問すると、みんなの時間を使ってしまうこと",
-        "仕事を守るためには、自分で調べるべきだということ",
-        "聞かなかったのは、恥をかきたくないという自分の気持ちのためだったこと"
-       ],
-       "answerIndex": 3,
-       "kind": "詳細",
-       "traps": [
-        "not-in-text",
-        "opposite",
-        "opposite",
-        null
-       ],
-       "evidence": "②その言葉を聞いて、私は自分が守っていたのは、仕事ではなく自分のプライドだったのだと気づいた。",
-       "explanation": "The writer saw they had been protecting their pride: 4. 2 reverses the senior's point (not asking wastes time), 3 is the opposite, and 1 is never said."
-      },
-      {
-       "id": "q14",
-       "prompt": "筆者の考えに合うものはどれか。",
-       "choices": [
-        "わからないことは、自分で調べずにすぐ人に聞くほうがいい。",
-        "自分で調べたうえで人にうまくたずねることも、調べることと同じように大事だ。",
-        "調べる力は、人に聞く力よりも大切だ。",
-        "質問は相手の時間を使うので、なるべくしないほうがいい。"
-       ],
-       "answerIndex": 1,
-       "kind": "主張",
-       "traps": [
-        "opposite",
-        null,
-        "changed-detail",
-        "opposite"
-       ],
-       "evidence": "だからこそ、上手に聞く力は、調べる力と同じくらい大切なのではないかと思う。",
-       "explanation": "Asking well matters as much as looking things up: 2. 1 drops \"look it up first\", 3 changes 同じくらい to \"more\", and 4 is the opposite."
-      }
-     ],
-     "tip": "① points back two sentences; the claim is the last sentence, after もちろん…わけではない."
-    }
-   ]
-  },
-  {
-   "type": "reading-info",
-   "passages": [
-    {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "春の教室　受講生募集\n4月から6月まで、次の教室を開きます。どの教室も、初めての方を歓迎します。"
-      },
-      {
-       "kind": "table",
-       "head": [
-        "教室",
-        "曜日・時間",
-        "対象",
-        "料金（1か月）"
-       ],
-       "rows": [
-        [
-         "水泳（初級）",
-         "火・木　10:00〜11:00",
-         "18歳以上",
-         "4,000円"
-        ],
-        [
-         "水泳（子ども）",
-         "土　9:00〜10:00",
-         "小学生",
-         "3,000円"
-        ],
-        [
-         "ヨガ",
-         "月・水　19:00〜20:00",
-         "18歳以上",
-         "3,500円"
-        ],
-        [
-         "卓球",
-         "土　14:00〜16:00",
-         "中学生以上",
-         "2,000円"
-        ],
-        [
-         "テニス",
-         "日　9:00〜11:00",
-         "中学生以上",
-         "5,000円"
-        ]
-       ]
-      },
-      {
-       "kind": "text",
-       "text": "※市内に住んでいる方、または市内の会社や学校に通っている方は、料金が500円安くなります。\n※65歳以上の方は、表の料金の半額になります（市内の方の割引と一緒には使えません）。\n※テニスは、ラケットを自分で用意してください（1回300円で借りることもできます）。\n※申し込みは、前の月の20日までに、センターの受付でお願いします。\n※水着やタオルなど、ラケット以外の道具は各自でご用意ください。\n※どの教室も、見学は無料です。見学したい方は、当日、受付でお申し出ください。"
-      }
-     ],
-     "notes": [],
-     "questions": [
-      {
-       "id": "q15",
-       "prompt": "市外に住み、市内の会社に勤めている田中さん（30歳）は、平日の夜しか時間がない。田中さんが参加できる教室の料金は、1か月いくらか。",
-       "choices": [
-        "4,000円",
-        "1,750円",
-        "3,500円",
-        "3,000円"
-       ],
-       "answerIndex": 3,
-       "kind": "条件",
-       "traps": [
-        "missed-condition",
-        "missed-condition",
-        "missed-condition",
-        null
-       ],
-       "evidence": "※市内に住んでいる方、または市内の会社や学校に通っている方は、料金が500円安くなります。",
-       "explanation": "Only yoga is on weekday evenings: 3,500 yen, minus 500 because Tanaka works in the city = 3,000 (4). 3 misses the discount, 2 uses the over-65 rate, and 1 is a morning class."
-      },
-      {
-       "id": "q16",
-       "prompt": "市内に住む山本さん（70歳）は、テニスを習いたい。ラケットは持っていないので、毎回借りるつもりだ。日曜日が4回ある月に、山本さんが払うお金は全部でいくらか。",
-       "choices": [
-        "2,500円",
-        "3,200円",
-        "3,700円",
-        "5,700円"
-       ],
-       "answerIndex": 2,
-       "kind": "条件",
-       "traps": [
-        "missed-condition",
-        "missed-condition",
-        null,
-        "missed-condition"
-       ],
-       "evidence": "※65歳以上の方は、表の料金の半額になります（市内の方の割引と一緒には使えません）。",
-       "explanation": "Half of 5,000 is 2,500, plus 4 rackets at 300 = 3,700 yen (3). 1 forgets the rackets, 2 also takes the city discount, which can't be combined, and 4 uses the smaller city discount instead of the half price."
-      }
-     ],
-     "lead": "以下は、ある市のスポーツセンターの教室の案内である。",
-     "tip": "Pick the class by day and time first, then go down the ※ notes one by one."
-    }
-   ]
-  }
- ]
+  ]
 }

@@ -1,19 +1,49 @@
 import { cn } from "~/lib/utils";
 import type { ReadingPassageView, ReadingRun } from "~/lib/views";
 
-/** Runs of a reading text: underlined as the exam underlines them, and the evidence of an answer tinted green. */
-export function ReadingRuns({ runs }: { runs: ReadingRun[] }) {
-  return runs.map((run, i) => (
-    <span
-      key={i}
-      className={cn(
-        run.underline && "underline decoration-[1.5px] underline-offset-[0.35em]",
-        run.evidence && "rounded-sm bg-success-soft shadow-[inset_0_-2px_0_var(--success)]",
-      )}
-    >
-      {run.text}
-    </span>
-  ));
+/** The number of an underline when a passage has several: <u>①そこ</u>. */
+const UNDERLINE_NUMBER = /^[①-⑳]/u;
+
+/**
+ * Runs of a reading text: underlined as the exam underlines them, and the evidence of an answer tinted green. An
+ * underline's number goes under the line in a passage (`numberBelow`) and before it, not underlined, in a question,
+ * as the exam prints it.
+ */
+export function ReadingRuns({ runs, numberBelow = false }: { runs: ReadingRun[]; numberBelow?: boolean }) {
+  return runs.map((run, i) => {
+    const number = run.underline ? UNDERLINE_NUMBER.exec(run.text)?.[0] : undefined;
+    const text = number ? run.text.slice(number.length) : run.text;
+    const evidence = run.evidence && "rounded-sm bg-success-soft shadow-[inset_0_-2px_0_var(--success)]";
+    const line = cn(run.underline && "underline decoration-[1.5px] underline-offset-[0.35em]", evidence);
+    if (!number) {
+      return (
+        <span key={i} className={line}>
+          {text}
+        </span>
+      );
+    }
+    if (!numberBelow) {
+      return (
+        <span key={i}>
+          <span className={cn(evidence)}>{number}</span>
+          <span className={line}>{text}</span>
+        </span>
+      );
+    }
+    // Under the line's first character, so a line that wraps keeps its number at its start.
+    return (
+      <span key={i} className={line}>
+        <span className="sr-only">{number}</span>
+        <span className="relative">
+          {text.slice(0, 1)}
+          <span aria-hidden className="absolute inset-x-0 top-full pt-1 text-center text-caption leading-none no-underline">
+            {number}
+          </span>
+        </span>
+        {text.slice(1)}
+      </span>
+    );
+  });
 }
 
 /** The words of a run list, as one sentence, for a note taken on it. */
@@ -33,7 +63,7 @@ export function ReadingBody({ passage }: { passage: ReadingPassageView }) {
             {block.label && <span className="font-sans text-caption font-bold text-secondary-foreground">{block.label}</span>}
             {block.paragraphs.map((paragraph, p) => (
               <p key={p} data-note-sentence={sentenceOf(paragraph)} className="text-base leading-passage md:text-prompt">
-                <ReadingRuns runs={paragraph} />
+                <ReadingRuns runs={paragraph} numberBelow />
               </p>
             ))}
           </div>

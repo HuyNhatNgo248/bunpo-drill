@@ -24,8 +24,8 @@ the official samples on jlpt.jp (N1R.pdf … N5R.pdf) if anything looks off:
 |---|---|---|
 | N5 | 短文 3 × 1 (~80字) · 中文 1 × 2 (~250字) · 情報検索 1 × 1 (~250字) | です・ます, everyday topics, simple kanji |
 | N4 | 短文 4 × 1 (100–200字) · 中文 1 × 3–4 (~450字) · 情報検索 1 × 2 (~400字) | everyday topics, plain or polite |
-| N3 | 短文 4 × 1 (150–200字) · 中文 2 × 3 (~350字) · 長文 1 × 4 (~550字) · 情報検索 1 × 2 (~600字) | short essays, letters, notices |
-| N2 | 短文 5 × 1 (180–240字) · 中文 3 × 3 (430–600字) · 統合理解 1 pair × 2 (250–290字 per text) · 主張理解 1 × 3 (780–900字) · 情報検索 1 × 2 | 評論 essays in natural column style; see reading-format.md |
+| N3 | 短文 4 × 1 (180–240字) · 中文 2 × 3 (370–450字) · 長文 1 × 4 (540–650字) · 情報検索 1 × 2 (500–800字) | short essays, letters, notices |
+| N2 | 短文 5 × 1 (180–240字) · 中文 3 × 3 (430–600字) · 統合理解 1 pair × 2 (250–290字 per text) · 主張理解 1 × 3 (780–900字) · 情報検索 1 × 2 (650–1000字) | 評論 essays in natural column style; see reading-format.md |
 | N1 | 短文 4 × 1 (~200字) · 中文 3 × 3 (~500字) · 長文 1 × 4 (~1000字) · 統合理解 1 pair × 2–3 · 主張理解 1 × 4 (~1000字) · 情報検索 1 × 2 | abstract essays, reviews, more N1 words |
 
 - **N5 and N4:** gloss fewer words, and put the writer's view near the end without heavy
@@ -92,7 +92,34 @@ found sets answerable without reading. These rules fix that:
   at least one is `cd`, `tn` or `mc`. An op or ni choice still uses the text's words or topic. No すべて, 一切, 決して or 必ず in a wrong choice unless the
   text invites it. No moral extremes or sweeping claims that no writer would make
   (`人に物を貸すべきではない`, `完璧を目指すのは、悪いことだ`).
-- **Lengths.** Meet the table's lengths. `build.py` fails an N2 passage outside the range,
+- **One tone for all four.** A second audit (2026-12) solved every trial test blind, 100%,
+  because the right answer was the only mild choice: 43 wrong N2 choices carried べき, だけ,
+  いちばん or すぐに against 5 right ones. In the real exam all four choices are the same kind of
+  claim (sample N3 q33: every choice ends in いけない or ほうがいい) and differ in content.
+  `build.py` fails a question whose answer is the only mild one, and a set where strong words
+  sit in wrong choices more than 10 points more often than in right ones.
+- **Built from the text.** Use `ni` sparingly: `build.py` fails a set where more than 25% of
+  wrong choices are `ni`. Never a choice common sense throws out (bad advice, a silly motive,
+  "the manager told me to"). Where the text gives two details, cross them in the choices
+  (A×B, A×not-B, not-A×B), as N3 q25, q30 and q34 do.
+- **Reworded answers.** `build.py` fails a right answer that shares 10 or more characters in a
+  row with the passage. Reword it (明子ちゃん → 友達, 正当化する → 間違っていなかったと思う).
+- **Answers spread over 1–4.** `build.py` fails a set where a position holds more than 2
+  answers above or below an even share.
+- **Varied passages.** Not every 中文 runs ①, ②, then 筆者の考え, and not every writer's view
+  sits in a last のではないか sentence. N3 has an explanatory article with figures (the sample's
+  second 中文 and 長文), not only "I used to…, then I realised…" essays. An N3 email starts with
+  its header lines (あて先, 件名, 送信日時) as `P:` lines. N3 指示語 stems read
+  `<u>②それ</u>とあるが、何のことか。`.
+- **N3 wording.** N3 stems say 「この文章を書いた人は…」 and 「この文章で一番言いたいことは何か」,
+  never 筆者 (the sample has none). Times, money and counts are Arabic numerals (10時, 3,000円,
+  60%), as in the sample; kanji only in fixed words (一人, 三日目).
+- **No hints between choices.** The answer is not the overlap of the other three (two share
+  one half, two share the other), and one question's choices don't give away another's answer.
+- **Order.** Number choices go from smallest to largest, ①–⑦ choices in order. The key has no
+  repeating run (4-1-3-2, 4-1-3-2). `build.py` checks both and fails 筆者 in an N3 stem.
+- **Lengths.** Meet the table's lengths. `build.py` fails an N2 or N3 passage outside the range
+  (情報検索 counts its table cells and `F:` lines),
   an N2 中文/統合/主張 outside 22–40% kanji, and a question with more than two `op`/`ni` or
   more than one `og`.
 - **Glosses.** N2 短文 carry 1–3 （注）, 中文 and 主張理解 4–5 (the sample has 5 in each), each an N1-level word. Never gloss
@@ -157,9 +184,19 @@ Shape, cut down to one passage:
     for the notes and ※ footnotes.
 - **Lead.** `lead` is the exam's line above a practical text:
   "以下は、ある会社が取引先に送ったメールの内容である。". An essay has none.
-- **Underlines.** Mark them `<u>…</u>`, with ①② inside: `<u>①そうなると</u>`. The prompt
-  repeats the underlined part inside `<u>…</u>`. An evidence sentence that crosses an
-  underline keeps the ① or ② that's inside it.
+- **Underlines.** As the official samples print them (N2R p.17–27, N3R p.22–28):
+  - A passage with **one** underline has no number: `<u>うれしいこと</u>`.
+  - A passage with **several** numbers them in order, ① first, inside the tag:
+    `<u>①それ</u>` … `<u>②なつかしい思い出</u>`. The app shows the number under the line, as
+    the exam does.
+  - Every underline is asked about, and the prompt copies it whole, number included, then
+    asks in the exam's words: `<u>①それ</u>とあるが、何のことか。`,
+    `<u>②そこ</u>とは何か。`, `<u>②なつかしい思い出</u>とあるが、例えばどんな思い出か。`.
+    Not `筆者が<u>…</u>のはなぜか`: the exam puts the underline first and then `とあるが`.
+  - Underline the whole phrase the question is about (`<u>好き嫌いがあってはいけない</u>`),
+    not one word of it.
+  - An evidence sentence that crosses an underline keeps the ① or ② that's inside it.
+  - `build.py` fails a set that breaks any of these.
 - **Notes.** `notes` are the （注）, words above the level in the order they appear. Each word must be
   in the passage.
 - **Kinds.** `kind` is one of 理由, 指示語, 主張, 詳細, 比較, 条件.

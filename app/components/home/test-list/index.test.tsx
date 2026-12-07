@@ -28,7 +28,6 @@ describe("TestList", () => {
 
     expect(await screen.findByRole("heading", { level: 2, name: "総合" })).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Weeks" })).toBeNull();
-    expect(screen.getByText("2 tests · 90 questions each")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "第1〜8週 総合 1 85 / 90" })).toHaveAttribute("href", "/tests/20261124-000001/results");
   });
 
@@ -36,7 +35,7 @@ describe("TestList", () => {
     renderList([NOT_TAKEN, TAKEN, { ...TAKEN, id: "20261027-dddddd", result: { score: 3, total: 3, percent: 100 } }]);
 
     await screen.findByRole("heading", { level: 2, name: "総合" });
-    expect(screen.getAllByRole("definition").map((figure) => figure.textContent)).toEqual(["2 / 3", "67%", "3 / 3"]);
+    expect(screen.getAllByRole("definition").map((figure) => figure.textContent)).toEqual(["2 / 3", "67%Under the pass line", "3 / 3Perfect"]);
   });
 
   it("shows dashes for the average and best before any test is taken", async () => {

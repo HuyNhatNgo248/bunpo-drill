@@ -21,16 +21,6 @@ msgstr "（復習済み）"
 msgid "{0} p.{1}"
 msgstr "{0} p.{1}"
 
-#. placeholder {0}: tests.length
-#: app/components/home/test-list/index.tsx:34
-msgid "{0} tests"
-msgstr "全{0}回"
-
-#. placeholder {0}: tests.length
-#: app/components/home/test-list/index.tsx:34
-msgid "{0} tests · {count} questions each"
-msgstr "全{0}回 · 各{count}問"
-
 #. placeholder {0}: session.toRepeat
 #: app/components/flashcards/index.tsx:38
 msgid "{0} to repeat"
@@ -45,7 +35,6 @@ msgid "{again} needed again"
 msgstr "もう一度 {again}枚"
 
 #: app/components/home/test-list/TestCard.tsx:16
-#: app/components/reading/SetRow.tsx:40
 msgid "{answered} / {total} answered"
 msgstr "{answered} / {total} 問"
 
@@ -53,7 +42,6 @@ msgstr "{answered} / {total} 問"
 msgid "{count, plural, one {Study this word as a flashcard} other {Study these # as flashcards}}"
 msgstr "{count, plural, other {この#語を単語カードで覚える}}"
 
-#: app/components/reading/GroupList.tsx:80
 #: app/components/results/ReviewCard.tsx:85
 msgid "{count} missed"
 msgstr "{count}問ミス"
@@ -90,10 +78,6 @@ msgstr "このレッスンであと {left} 語（全 {words} 語）· {togo}"
 msgid "{left} unanswered"
 msgstr "未回答 {left}問"
 
-#: app/components/reading/SetRow.tsx:76
-msgid "{minutes} min"
-msgstr "{minutes}分"
-
 #: app/components/results/TimeCard.tsx:37
 msgid "{over} over"
 msgstr "{over} オーバー"
@@ -118,17 +102,9 @@ msgstr "{slotName}：{text}（タップで外す）"
 msgid "{strokes, plural, one {# stroke} other {# strokes}}"
 msgstr "{strokes, plural, other {#画}}"
 
-#: app/components/reading/GroupList.tsx:58
-msgid "{taken} / {total} done"
-msgstr "{taken} / {total} 完了"
-
 #: app/components/quiz/sentence-order/BankPiece.tsx:37
 msgid "{text} (placed)"
 msgstr "{text}（配置済み）"
-
-#: app/components/reading/GroupList.tsx:109
-msgid "{time} a passage"
-msgstr "1文章あたり {time}"
 
 #: app/components/quiz/ReadingPassageCard.tsx:26
 msgid "{time} on it · target {goal}"
@@ -139,8 +115,6 @@ msgid "{total, plural, one {# card} other {# cards}}"
 msgstr "{total, plural, other {#枚}}"
 
 #: app/components/quiz/index.tsx:99
-#: app/components/reading/SetRow.tsx:48
-#: app/components/reading/SetRow.tsx:76
 #: app/components/welcome/TrialTests.tsx:104
 msgid "{total, plural, one {# question} other {# questions}}"
 msgstr "{total, plural, other {#問}}"
@@ -254,17 +228,17 @@ msgstr "5文章 × 1問"
 msgid "A chapter shows up here once Claude sends its words, with /jlpt-kanji-quiz {level} 1章."
 msgstr "Claude が /jlpt-kanji-quiz {level} 1章 で単語を送ると、ここに章が表示されます。"
 
-#: app/components/reading/index.tsx:29
-msgid "A set shows up here once Claude sends one, with /jlpt-reading-quiz {level} 短文."
-msgstr "Claude が /jlpt-reading-quiz {level} 短文 でセットを送ると、ここに表示されます。"
-
-#: app/components/reading/GroupList.tsx:90
-msgid "A set shows up here once Claude sends one, with /jlpt-reading-quiz {title}."
-msgstr "Claude が /jlpt-reading-quiz {title} でセットを送ると、ここに表示されます。"
+#: app/components/reading/index.tsx:32
+msgid "A set shows up here once Claude sends one, with /jlpt-reading-quiz {level} 総合."
+msgstr "Claude が /jlpt-reading-quiz {level} 総合 で送ると、ここにセットが表示されます。"
 
 #: app/lib/users.ts:20
 msgid "A username can't contain “@”."
 msgstr "ユーザー名に「@」は使えません。"
+
+#: app/components/home/test-list/Figures.tsx:45
+msgid "Above the pass line"
+msgstr "合格ライン以上"
 
 #: app/components/account/index.tsx:19
 #: app/components/account/index.tsx:22
@@ -280,7 +254,7 @@ msgstr "アカウント"
 msgid "Again"
 msgstr "もう一度"
 
-#: app/components/home/test-list/TestFilter.tsx:10
+#: app/components/home/test-list/TestFilter.tsx:9
 msgid "All"
 msgstr "すべて"
 
@@ -328,7 +302,7 @@ msgstr "回答済み {done} / {total}"
 msgid "At least 8 characters"
 msgstr "8文字以上"
 
-#: app/components/home/test-list/Figures.tsx:16
+#: app/components/home/test-list/Figures.tsx:37
 msgid "Average"
 msgstr "平均"
 
@@ -378,7 +352,7 @@ msgstr "テストに戻る"
 msgid "Below the pass line"
 msgstr "不合格"
 
-#: app/components/home/test-list/Figures.tsx:20
+#: app/components/home/test-list/Figures.tsx:51
 msgid "Best"
 msgstr "最高"
 
@@ -499,7 +473,6 @@ msgid "Close"
 msgstr "閉じる"
 
 #: app/components/home/test-list/TestAction.tsx:12
-#: app/components/reading/SetRow.tsx:71
 msgid "Continue"
 msgstr "続きから"
 
@@ -573,10 +546,6 @@ msgstr "削除中…"
 msgid "Did you review your weak grammar?"
 msgstr "苦手な文法を復習しましたか？"
 
-#: app/components/reading/GroupList.tsx:95
-msgid "Done"
-msgstr "完了"
-
 #: app/components/quiz/sentence-order/BankPiece.tsx:27
 #: app/components/quiz/sentence-order/SlotButton.tsx:31
 msgid "draggable"
@@ -621,7 +590,7 @@ msgstr "{chapter} のすべてのレッスンの単語が未習得に戻りま�
 msgid "Every word of {chapter} becomes not learned again."
 msgstr "{chapter} のすべての単語が未習得に戻ります。"
 
-#: app/components/home/test-list/TestFilter.tsx:16
+#: app/components/home/test-list/TestFilter.tsx:15
 msgid "Filter by status"
 msgstr "状態で絞り込む"
 
@@ -716,8 +685,7 @@ msgid "If you didn't ask for this, ignore this email. Your password won't change
 msgstr "心当たりがない場合は、このメールを無視してください。パスワードは変わりません。"
 
 #: app/components/home/test-list/TestCard.tsx:36
-#: app/components/home/test-list/TestFilter.tsx:11
-#: app/components/reading/GroupList.tsx:93
+#: app/components/home/test-list/TestFilter.tsx:10
 msgid "In progress"
 msgstr "解答中"
 
@@ -870,10 +838,6 @@ msgstr "前回まちがえた"
 msgid "Mock tests"
 msgstr "模擬試験"
 
-#: app/components/home/test-list/index.tsx:38
-msgid "Mock tests across the weeks of your grammar notes"
-msgstr "文法ノート各週の総合演習"
-
 #. placeholder {0}: card.headword
 #: app/components/flashcards/CardFace.tsx:156
 msgid "More words with <0>{0}</0>"
@@ -927,13 +891,9 @@ msgstr "おつかれさまでした"
 msgid "No {level} chapters yet"
 msgstr "{level}の章はまだありません"
 
-#: app/components/reading/index.tsx:28
+#: app/components/reading/index.tsx:31
 msgid "No {level} reading sets yet"
 msgstr "{level}の読解セットはまだありません"
-
-#: app/components/reading/GroupList.tsx:89
-msgid "No {title} sets yet"
-msgstr "{title}のセットはまだありません"
 
 #: app/components/home/index.tsx:34
 msgid "No mock tests yet"
@@ -957,7 +917,7 @@ msgstr "まだ覚えていません。今すぐもう一度学ぶか、新しい
 
 #: app/components/home/test-list/TestCard.tsx:16
 #: app/components/home/test-list/TestCard.tsx:40
-#: app/components/home/test-list/TestFilter.tsx:12
+#: app/components/home/test-list/TestFilter.tsx:11
 msgid "Not taken"
 msgstr "未受験"
 
@@ -1010,7 +970,7 @@ msgid "Passage （{num}）"
 msgstr "文章（{num}）"
 
 #: app/components/home/test-list/TestCard.tsx:32
-#: app/components/home/test-list/TestFilter.tsx:13
+#: app/components/home/test-list/TestFilter.tsx:12
 msgid "Passed"
 msgstr "合格"
 
@@ -1027,6 +987,10 @@ msgstr "パスワードを変更しました。"
 #: app/components/quiz/index.tsx:121
 msgid "Pause"
 msgstr "一時停止"
+
+#: app/components/home/test-list/Figures.tsx:58
+msgid "Perfect"
+msgstr "パーフェクト"
 
 #: app/components/info/SampleQuestion.tsx:56
 msgid "Pick an answer to see why."
@@ -1084,7 +1048,6 @@ msgstr "問題{num}（未回答）"
 msgid "Question {num} (wrong)"
 msgstr "問題{num}（不正解）"
 
-#: app/components/reading/GroupList.tsx:71
 #: app/components/results/ReviewCard.tsx:23
 msgid "Question kinds to work on"
 msgstr "苦手な問題の種類"
@@ -1175,11 +1138,11 @@ msgstr "つぎの文章を読んで、文章全体の内容を考えて、（{fi
 msgid "Read two texts on one topic, and compare what each one says."
 msgstr "同じテーマの2つの文章を読み、それぞれの意見を比べます。"
 
-#: app/components/reading/index.tsx:21
+#: app/components/reading/index.tsx:24
 #: app/components/results/Actions.tsx:51
 #: app/components/SubjectTabs.tsx:27
 #: app/components/welcome/SubjectList.tsx:14
-#: app/routes/reading.tsx:12
+#: app/routes/reading.tsx:11
 msgid "Reading"
 msgstr "読解"
 
@@ -1190,10 +1153,6 @@ msgstr "読み → 単語"
 #: app/components/info/index.tsx:23
 msgid "Reading is a set of passages. Each kind has its own length and its own job, and which kinds you get depends on the level."
 msgstr "読解は文章のまとまりです。種類ごとに長さとねらいがあり、出る種類はレベルによって変わります。"
-
-#: app/components/reading/GroupList.tsx:36
-msgid "Reading types"
-msgstr "問題の種類"
 
 #: app/components/error-pages/ErrorPage.tsx:40
 msgid "Reload"
@@ -1225,7 +1184,6 @@ msgid "Reset your password"
 msgstr "パスワードの再設定"
 
 #: app/components/kanji/chapter-list/QuizRow.tsx:30
-#: app/components/reading/SetRow.tsx:66
 #: app/components/results/index.tsx:34
 #: app/components/results/index.tsx:53
 #: app/routes/results.tsx:12
@@ -1375,7 +1333,6 @@ msgstr "もっともらしいですが、本文には書かれていません。
 #: app/components/home/test-list/TestAction.tsx:12
 #: app/components/kanji/chapter-list/QuizRow.tsx:34
 #: app/components/quiz/index.tsx:121
-#: app/components/reading/SetRow.tsx:78
 #: app/components/welcome/TrialTests.tsx:119
 msgid "Start"
 msgstr "始める"
@@ -1415,14 +1372,9 @@ msgstr "もう一度受ける"
 msgid "Take the quiz"
 msgstr "クイズを受ける"
 
-#: app/components/home/test-list/Figures.tsx:14
+#: app/components/home/test-list/Figures.tsx:24
 msgid "Taken"
 msgstr "受験済み"
-
-#: app/components/reading/GroupList.tsx:112
-#: app/components/reading/SetRow.tsx:54
-msgid "target {goal}"
-msgstr "目標 {goal}"
 
 #: app/components/results/TimeCard.tsx:41
 msgid "Target {goal}"
@@ -1577,10 +1529,6 @@ msgstr "時間"
 msgid "Time {time}, target {goal}"
 msgstr "時間 {time}、目標 {goal}"
 
-#: app/components/reading/GroupList.tsx:94
-msgid "To do"
-msgstr "未完了"
-
 #: app/components/layout/header/ThemeToggle.tsx:25
 msgid "Toggle dark mode"
 msgstr "ダークモードを切り替える"
@@ -1637,6 +1585,10 @@ msgstr "未回答"
 #: app/components/quiz/SubmitBar.tsx:67
 msgid "Unanswered questions count as wrong."
 msgstr "未回答の問題は不正解になります。"
+
+#: app/components/home/test-list/Figures.tsx:45
+msgid "Under the pass line"
+msgstr "合格ライン未満"
 
 #: app/components/card-session/CardControls.tsx:98
 msgid "undo"

@@ -33,7 +33,7 @@ Questions: 筆者の考えに合うものはどれか / 〜について正しい
 
 **中文 (430–600 characters).** One 評論 (a column with a claim), one 解説 (explains how or
 why something works: fast running is hard to learn because the nerve circuits are already
-fixed) and one エッセイ (the writer's experience leading to a view). Underlined parts are numbered ①②.
+fixed) and one エッセイ (the writer's experience leading to a view). Underlined parts are numbered ①② only when a passage has several, and the question copies the underline then asks with とあるが (①それとあるが、何のことか。); a single underline has no number.
 Typical question set: 1 × why ① (理由), 1 × what ② refers to (この場合とは
 どんな場合か: 指示語), 1 × the writer's conclusion (筆者によると、〜にはどうすればよいか).
 Sometimes one question is 〜の例として近いものはどれか: 4 new everyday cases; tag it 詳細.

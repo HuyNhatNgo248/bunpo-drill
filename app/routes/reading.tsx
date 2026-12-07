@@ -7,7 +7,6 @@ import { titleMeta } from "~/lib/i18n";
 import { JLPT_LEVELS } from "~/lib/payload";
 import { listReadingSets, toReadingHome } from "~/lib/reading.server";
 import { lastTabOf, ownerId } from "~/lib/users.server";
-import { revalidateUnlessPicked } from "~/lib/utils";
 
 export const meta = titleMeta(msg`Reading`);
 
@@ -24,9 +23,6 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 /** Switching from another tab shows its last data at once (tabCache.ts). */
 export const clientLoader = (args: Route.ClientLoaderArgs) => tabClientLoader(args);
-
-/** A group picked (`group`) the page shows by itself, so the sets aren't loaded again for it. */
-export const shouldRevalidate = revalidateUnlessPicked("group");
 
 export default function ReadingRoute({ loaderData }: Route.ComponentProps) {
   useRefreshStale(loaderData);

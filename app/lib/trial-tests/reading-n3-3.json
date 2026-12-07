@@ -1,509 +1,523 @@
 {
- "version": 1,
- "kind": "reading",
- "title": "総合 3",
- "level": "N3",
- "sections": [
-  {
-   "type": "reading-short",
-   "passages": [
+  "version": 1,
+  "kind": "reading",
+  "title": "総合 3",
+  "level": "N3",
+  "sections": [
     {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "私は、買い物に行く前に必ずメモを書くことにしている。以前は、何も書かずに店に行き、目についたものを次々にかごに入れていた。家に帰ってから、同じものがまだ冷蔵庫に残っていたことに気づき、使い切れずに捨ててしまうことも多かった。メモを書くのは面倒だと思う人もいるだろう。しかし、出かける前の数分で冷蔵庫の中を確かめるだけで、むだな買い物はずいぶん減る。小さな手間が、お金だけでなく食べ物も守ってくれるのではないだろうか。"
-      }
-     ],
-     "notes": [],
-     "questions": [
-      {
-       "id": "q1",
-       "prompt": "筆者の考えに合うものはどれか。",
-       "choices": [
-        "買い物のメモを書くのは面倒なので、続けるのは難しい。",
-        "冷蔵庫の中のものは、なるべく早く使い切るべきだ。",
-        "買い物の前に家にあるものを調べておけば、食べ物を捨てることが減る。",
-        "店では、目についたものを買うほうが楽しい。"
-       ],
-       "answerIndex": 2,
-       "kind": "主張",
-       "traps": [
-        "opposite",
-        "not-in-text",
-        null,
-        "not-in-text"
-       ],
-       "evidence": "小さな手間が、お金だけでなく食べ物も守ってくれるのではないだろうか。",
-       "explanation": "Checking the fridge first saves food from the bin: 3. 1 is the view the writer argues against, and 2 and 4 are never said."
-      }
-     ],
-     "tip": "The writer's view comes after しかし in the last two sentences."
+      "type": "reading-short",
+      "passages": [
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "買い物に行く前には、必要なものをメモに書くようにしている。それでも以前は、家にまだあるものを、また買ってきてしまうことがよくあった。店ではメモにないものはほとんど買わなかったので、ふしぎだった。原因は、メモの書き方にあった。会社から帰る電車の中で、冷蔵庫の中を思い出しながら書いていたのだ。今は、朝、家を出る前に冷蔵庫を開けて、中を一つずつ確かめながら書いている。ほんの数分の手間だが、同じものを買うことはほとんどなくなった。お金のむだだけでなく、食べ物のむだも減らせたと思う。"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": "この文章を書いた人が、以前、家にまだあるものをまた買ってしまうことが多かったのは、なぜか。",
+              "choices": [
+                "店で、メモに書いていないものまで買っていたから",
+                "冷蔵庫の中を自分の目で確かめずに、メモを書いていたから",
+                "朝、冷蔵庫を開けて書いたが、奥のものは見ていなかったから",
+                "電車の中で書いたメモを、店で見るのを忘れていたから"
+              ],
+              "answerIndex": 1,
+              "kind": "理由",
+              "traps": [
+                "opposite",
+                null,
+                "changed-detail",
+                "changed-detail"
+              ],
+              "evidence": "会社から帰る電車の中で、冷蔵庫の中を思い出しながら書いていたのだ。",
+              "explanation": "The list was written on the train from memory, without looking in the fridge: 2. 1 is ruled out by the sentence before (メモにないものはほとんど買わなかった); 3 is the writer's new morning habit, not the old cause, and nothing is said about the back of the fridge; 4 keeps the train but invents a forgotten list."
+            }
+          ],
+          "tip": "The cause comes one sentence after 原因は; the sentence about the shop rules out one choice, and the last lines describe the new habit, not the old one."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "お客様へ\nいつもご利用いただき、ありがとうございます。平日のランチの時間（午前11時〜午後2時）は、たいへん混み合っており、お料理をお出しするまでに30分ほどかかることがあります。お急ぎの方は、前の日までにお電話でご予約ください。ご来店の時間に合わせて、お席とお料理をご用意しておきます。なお、月曜日は定休日のため、お電話もお受けできません。また、お持ち帰りのお弁当は、当日の朝10時までにお電話いただければ、11時からお渡しできます。\nレストラン　ひまわり"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q2",
+              "prompt": "会社員の松本さんは、来週の火曜日の昼休みに、この店で早くランチを食べたい。どうすればいいか。",
+              "choices": [
+                "月曜日までに電話をして、席と料理を用意してもらう。",
+                "火曜日の朝10時までに電話をして、席と料理を用意してもらう。",
+                "火曜日に店に入ったら、早く出せる料理を選んで注文する。",
+                "日曜日までに電話をして、席と料理を用意してもらう。"
+              ],
+              "answerIndex": 3,
+              "kind": "条件",
+              "traps": [
+                "missed-condition",
+                "changed-detail",
+                "not-in-text",
+                null
+              ],
+              "evidence": "なお、月曜日は定休日のため、お電話もお受けできません。",
+              "explanation": "Hurried guests book by phone the day before, but Monday is a closed day with no phone, so Matsumoto must call by Sunday: 4. 1 misses the closed Monday; 2 uses the bento deadline (10 a.m. the same day) for a table; 3 is not offered in the notice."
+            }
+          ],
+          "lead": "以下は、あるレストランの入口に貼ってあったお知らせである。",
+          "tip": "Find the line for お急ぎの方, then check the なお line: the day before may be a day the shop is closed."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "あて先：tennis@example.ac.jp\n件名：今週の練習について\n送信日時：6月3日（水）18:10\n部員のみなさん\n今週土曜日の練習は、いつものテニスコートが使えなくなったため、日曜日の午後1時から第二コートで行います。第二コートは駅から遠いので、12時30分に駅の北口に集まってください。そこからみんなで行きます。ボールは、2年生が持ってきてください。雨が降った場合は中止にして、次の週に練習を2回行います。中止のときは、日曜日の朝8時までにメールで連絡します。\n部長　石井"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q3",
+              "prompt": "このメールを読んだ2年生の部員は、日曜日にどうしなければならないか。",
+              "choices": [
+                "ボールを持って、第二コートに午後1時に行く。",
+                "ボールは持たずに、駅の北口に12時30分に集まる。",
+                "ボールを持って、駅の北口に12時30分に集まる。",
+                "ボールは持たずに、第二コートに午後1時に行く。"
+              ],
+              "answerIndex": 2,
+              "kind": "詳細",
+              "traps": [
+                "changed-detail",
+                "missed-condition",
+                null,
+                "changed-detail"
+              ],
+              "evidence": "12時30分に駅の北口に集まってください。そこからみんなで行きます。ボールは、2年生が持ってきてください。",
+              "explanation": "Everyone meets at the north exit at 12:30 and walks over together, and second-years bring the balls: 3. 1 goes straight to the court at the start time, which is not what the mail asks; 2 misses that second-years bring the balls; 4 gets both wrong."
+            }
+          ],
+          "lead": "以下は、大学のテニス部の部長が部員に送ったメールである。",
+          "tip": "Two times and two places appear, and the ball line names one year: check both halves of each choice against the meeting line."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "新しい言葉を覚えるとき、私は、紙に書くだけでなく、<u>声に出して読むようにしている</u>。目で見て書くだけだと、そのときは分かったつもりでも、次の日には忘れてしまうことが多いからだ。声に出すと、目だけでなく耳からも言葉が入ってくるので、頭に残りやすい。それに、声を出しているうちに、発音がまちがっていることにも気がつく。最初は、周りの人に聞かれるのが少し恥ずかしかったが、今はもう慣れた。勉強の方法は人によってちがうが、私には、この方法が合っているようだ。"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q4",
+              "prompt": "<u>声に出して読むようにしている</u>とあるが、なぜか。",
+              "choices": [
+                "目と耳の両方を使うので、次の日まで言葉を覚えていられるから",
+                "周りの人に聞いてもらうと、発音のまちがいを教えてもらえるから",
+                "声に出すと、言葉の意味もその場でよく分かるようになるから",
+                "書くより時間がかからないので、毎日続けやすいから"
+              ],
+              "answerIndex": 0,
+              "kind": "理由",
+              "traps": [
+                null,
+                "changed-detail",
+                "changed-detail",
+                "not-in-text"
+              ],
+              "evidence": "声に出すと、目だけでなく耳からも言葉が入ってくるので、頭に残りやすい。",
+              "explanation": "Words come in through the ears as well as the eyes, so they stay until the next day: 1. 2 has other people correct the writer, but the writer notices the mistakes alone and was only shy of being heard; 3 turns 分かったつもり (only thinking you understand) into real understanding; 4 compares time with writing, which the text never does."
+            }
+          ],
+          "tip": "The reason runs over the two sentences after the underline; the line after それに is twisted in one choice, so check who notices the mistakes."
+        }
+      ]
     },
     {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "お客様へ\n本日は、ランチの時間にお客様が多く、料理をお出しするまでに、三十分ほどお時間をいただくことがあります。お急ぎの方は、サンドイッチやカレーなど、早くお出しできるメニューをお選びください。また、午後二時を過ぎると、すいてくるため、すぐにご案内できます。ご理解のほどよろしくお願いいたします。"
-      }
-     ],
-     "notes": [],
-     "questions": [
-      {
-       "id": "q2",
-       "prompt": "この紙は、急いでいる客に何をしてほしいと言っているか。",
-       "choices": [
-        "午後二時より前に、お店に来てほしい。",
-        "料理を、入口で先に注文しておいてほしい。",
-        "三十分ほど待ってから、注文してほしい。",
-        "早く出せるメニューを、選んでほしい。"
-       ],
-       "answerIndex": 3,
-       "kind": "詳細",
-       "traps": [
-        "opposite",
-        "not-in-text",
-        "changed-detail",
-        null
-       ],
-       "evidence": "お急ぎの方は、サンドイッチやカレーなど、早くお出しできるメニューをお選びください。",
-       "explanation": "Hurried guests are asked to choose quick dishes: 4. 1 is the opposite (it gets less crowded after 2 p.m.); 2 is not said; 3 mixes up the waiting time with the ordering."
-      }
-     ],
-     "lead": "以下は、あるレストランの前に貼ってあった紙である。"
+      "type": "reading-mid",
+      "passages": [
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "電車でお年寄りに席を譲るのはよいことだと、多くの人が考えている。しかし、実際には迷う人も少なくない。\nある鉄道会社が、電車で通勤する1,000人に調査を行った。「席を譲ったことがある」と答えた人は全体の75％で、そのうちの約40％は「断られたことがある」と答えた。断られたときの言葉で多かったのは「次の駅で降りますから」だ。また、「譲りたいと思ったのに、声をかけられなかった」という人も、全体の60％いた。\n声をかけられなかった理由で最も多かったのは「相手が本当に座りたいのか分からない」で45％、次が「断られたら恥ずかしい」で35％だった。つまり、多くの人は、譲りたい気持ちはあっても、相手の気持ちが分からずに迷っているのである。\nそこで、この会社は、<u>それ</u>を相手のほうから伝えてもらうことにした。座りたい人がかばんにつける「座席が必要です」というカードを作り、駅で配り始めた。席を譲れないのは勇気が足りないからだと思われがちだ。しかし、足りなかったのは勇気ではなく、相手の気持ちを知る方法だったのである。"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q5",
+              "prompt": "調査の結果について、正しいものはどれか。",
+              "choices": [
+                "席を譲った経験がある人は4分の3で、その4割ほどが断られたことがある。",
+                "席を譲った経験がある人は4分の3で、その6割ほどが断られたことがある。",
+                "席を譲った経験がある人は6割で、その4割ほどが断られたことがある。",
+                "席を譲った経験がある人は6割で、その4分の3が断られたことがある。"
+              ],
+              "answerIndex": 0,
+              "kind": "詳細",
+              "traps": [
+                null,
+                "changed-detail",
+                "changed-detail",
+                "changed-detail"
+              ],
+              "evidence": "「席を譲ったことがある」と答えた人は全体の75％で、そのうちの約40％は「断られたことがある」と答えた。",
+              "explanation": "75% have offered a seat and about 40% of them were turned down: 1. 2 takes 60% (the people who held back) for the refusals; 3 takes 60% for the people who offered; 4 swaps the two groups' figures."
+            },
+            {
+              "id": "q6",
+              "prompt": "<u>それ</u>とあるが、何のことか。",
+              "choices": [
+                "席を譲りたいと思っている、譲る側の気持ち",
+                "断られたら恥ずかしいという、譲る側の気持ち",
+                "席が必要かどうかという、譲られる側の気持ち",
+                "次の駅で降りるので座らなくていいという、相手の気持ち"
+              ],
+              "answerIndex": 2,
+              "kind": "指示語",
+              "traps": [
+                "changed-detail",
+                "true-not-answer",
+                null,
+                "changed-detail"
+              ],
+              "evidence": "つまり、多くの人は、譲りたい気持ちはあっても、相手の気持ちが分からずに迷っているのである。",
+              "explanation": "それ is what givers can't tell: whether the other person wants to sit, which the card now announces: 3. 1 is the giver's own wish, which they already know; 2 is a reason in the survey, not what the card passes on; 4 is one thing people said when refusing, not what the card says."
+            },
+            {
+              "id": "q7",
+              "prompt": "この文章を書いた人は、席を譲ることについて、どう考えているか。",
+              "choices": [
+                "譲る人が勇気を持てば、席を譲りやすくなる。",
+                "座りたい人が自分から知らせれば、席を譲りやすくなる。",
+                "譲る人が断られることに慣れれば、席を譲りやすくなる。",
+                "席を譲られた人が断らずに座れば、席を譲りやすくなる。"
+              ],
+              "answerIndex": 1,
+              "kind": "主張",
+              "traps": [
+                "opposite",
+                null,
+                "changed-detail",
+                "changed-detail"
+              ],
+              "evidence": "しかし、足りなかったのは勇気ではなく、相手の気持ちを知る方法だったのである。",
+              "explanation": "What was missing was a way to know the other person's wish, which the card supplies when the person who wants to sit makes it known: 2. 1 is the common view the writer rejects (勇気ではなく); 3 builds on the 35% who fear refusal, not the writer's point; 4 builds on the 40% who were refused."
+            }
+          ],
+          "tip": "The figures are all in paragraph 2: match each number to its group. それ points back to the end of paragraph 3; the writer's view is the last sentence."
+        },
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "数字は、物事を短く、分かりやすく伝えてくれる。しかし、その数字が何を表しているのかを知らないと、かえって判断をまちがえることがある。天気予報の「降水確率」は、そのよい例だ。\n「降水確率30％」という予報は、同じ予報が100回出されたら、そのうちの30回ぐらいは1ミリ以上の雨が降る、という意味である。雨の強さや、雨が降る時間の長さを表しているのではない。だから、30％でも大雨になることはあるし、90％でも少ししか降らないこともある。\n私の友人は、長い間、降水確率は雨が降る時間の長さを表していると思っていたそうだ。そのため、30％ぐらいの日は、<u>傘を持たずに出かけていた</u>。そして、何度も大雨にあって困ったという。\n私は、降水確率と一緒に、1時間に何ミリ降るかという予報も見るようにしている。90％でも、1時間に1ミリぐらいという予報なら、傘を持たずに出かける。反対に、30％でも、1時間に5ミリ以上という予報が出ていれば、傘を持っていく。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "降水確率",
+              "gloss": "雨や雪が降る可能性を、％で表した数字"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "prompt": "この文章を書いた人は、数字について、どのように考えているか。",
+              "choices": [
+                "数字は、細かくしすぎると、かえって分かりにくくなる。",
+                "数字は、短く伝えられるので、言葉で説明するよりまちがいが少ない。",
+                "数字は、雨の強さまでは表せないので、天気予報には向かない。",
+                "数字は、意味を知らないまま使うと、まちがった判断につながる。"
+              ],
+              "answerIndex": 3,
+              "kind": "主張",
+              "traps": [
+                "not-in-text",
+                "changed-detail",
+                "changed-detail",
+                null
+              ],
+              "evidence": "しかし、その数字が何を表しているのかを知らないと、かえって判断をまちがえることがある。",
+              "explanation": "The first paragraph says a number whose meaning you don't know can lead you to a wrong decision: 4. 1 is never said; 2 stretches 短く、分かりやすく into \"fewer mistakes than words\", the opposite of the point; 3 takes 降水確率 not showing strength and turns it against numbers in forecasts, though the writer uses another number (millimetres per hour)."
+            },
+            {
+              "id": "q9",
+              "prompt": "<u>傘を持たずに出かけていた</u>とあるが、なぜか。",
+              "choices": [
+                "30％なら、雨はほとんど降らないと思っていたから",
+                "30％なら、降っても弱い雨だと思っていたから",
+                "30％なら、雨が降る時間は長くないと思っていたから",
+                "30％なら、100回のうち70回は降らないと思っていたから"
+              ],
+              "answerIndex": 2,
+              "kind": "理由",
+              "traps": [
+                "changed-detail",
+                "changed-detail",
+                null,
+                "true-not-answer"
+              ],
+              "evidence": "私の友人は、長い間、降水確率は雨が降る時間の長さを表していると思っていたそうだ。",
+              "explanation": "The friend took the figure for how long it rains, so 30% meant a short rain: 3. 2 picks the other thing the figure doesn't show (strength), which the friend didn't mistake; 1 is not what the friend believed; 4 is close to the real meaning in paragraph 2, not the friend's idea."
+            },
+            {
+              "id": "q10",
+              "prompt": "この文章を書いた人が、傘を持って出かけるのは、どのような予報のときか。",
+              "choices": [
+                "降水確率が30％以上だという予報のとき",
+                "1時間に5ミリ以上降りそうだという予報のとき",
+                "1時間に1ミリ以上降りそうだという予報のとき",
+                "降水確率が90％以上だという予報のとき"
+              ],
+              "answerIndex": 1,
+              "kind": "詳細",
+              "traps": [
+                "changed-detail",
+                null,
+                "changed-detail",
+                "changed-detail"
+              ],
+              "evidence": "反対に、30％でも、1時間に5ミリ以上という予報が出ていれば、傘を持っていく。",
+              "explanation": "The writer takes an umbrella when 5 mm or more an hour is forecast, whatever the percentage: 2. 1 and 4 use the percentages, which the writer says don't decide it (even 90% with 1 mm means no umbrella); 3 uses the 1 mm figure, when the writer goes without one."
+            }
+          ],
+          "tip": "The writer's view is stated in the first paragraph, not at the end; the underline needs one step from the sentence before it; the umbrella rule is in the last two sentences, so check both numbers."
+        }
+      ]
     },
     {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "部員のみなさん\n来週の土曜日の練習は、体育館が使えなくなったため、中止になります。代わりに、日曜日の午後に、第二グラウンドで練習をします。集合時間は、午後一時です。雨が降ったときは、練習を休みにして、次の週に二回分の練習をする予定です。来られない人は、金曜日までに、副部長に連絡してください。\n部長"
-      }
-     ],
-     "notes": [],
-     "questions": [
-      {
-       "id": "q3",
-       "prompt": "このメールの内容に合っているものはどれか。",
-       "choices": [
-        "土曜日の練習は、体育館の代わりに、第二グラウンドで行う。",
-        "日曜日に雨が降ったときは、体育館で練習をすることになる。",
-        "練習に来られない人は、部長に直接連絡しなければならない。",
-        "土曜日の練習はなくなり、日曜日の午後に行う。"
-       ],
-       "answerIndex": 3,
-       "kind": "詳細",
-       "traps": [
-        "changed-detail",
-        "changed-detail",
-        "changed-detail",
-        null
-       ],
-       "evidence": "代わりに、日曜日の午後に、第二グラウンドで練習をします。",
-       "explanation": "Saturday is cancelled and practice moves to Sunday afternoon on Ground 2: 4. 1 mixes the day and the place; 2 is wrong (a rainy day means no practice); 3 changes who to contact (the vice captain)."
-      }
-     ],
-     "lead": "以下は、大学のサークルの部長が部員に送ったメールである。"
+      "type": "reading-long",
+      "passages": [
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "大学2年生の夏から、私は地域の公民館で、小学生に勉強を教えるボランティアをしている。始めたきっかけは、友人に誘われたことだった。人に教えた経験はなかったが、小学生の算数ぐらいなら簡単だろうと思っていた。\nしかし、<u>①その考えは甘かった</u>。ある日、3年生の女の子に引き算を教えていたとき、私が何度説明しても、彼女は首をかしげるばかりだった。女の子は、だんだんつまらなそうな顔になっていった。自分にとって当たり前のことを、わからない人にわかるように伝えるのは、思っていたよりずっと難しかったのである。\n困った私は、説明するのをやめて、彼女がどこでつまずいているのかを聞いてみることにした。すると、彼女は数字の大きさを比べるところで迷っていることがわかった。そこで、おはじきを使って一緒に数えてみると、彼女の顔がぱっと明るくなった。「わかった！」と言われたとき、<u>②私のほうがうれしくなってしまった</u>。\nこの経験から、教えるというのは、自分の知っていることを話すことではないと思うようになった。まず相手の話をよく聞き、何がわからないのかを一緒に探すことが、教えることの始まりなのではないだろうか。ボランティアは子どもたちのためと思って始めたが、実は私のほうが多くのことを学んでいるのかもしれない。今では、毎週土曜日が来るのが楽しみになっている。"
+            }
+          ],
+          "notes": [
+            {
+              "word": "公民館",
+              "gloss": "地域の人が集まって活動するための建物"
+            },
+            {
+              "word": "つまずいて",
+              "gloss": "（つまずく）途中でうまく進めなくなる"
+            },
+            {
+              "word": "おはじき",
+              "gloss": "子どもが遊びに使う、小さくて平たいガラスの玉"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q11",
+              "prompt": "<u>①その考えは甘かった</u>とあるが、どのような考えか。",
+              "choices": [
+                "教えた経験はなくても、小学生の計算なら楽に教えられるだろうという考え",
+                "友人に誘われたので、ボランティアも気軽にできるだろうという考え",
+                "ボランティアをすれば、子どもたちのためになるだろうという考え",
+                "引き算なら、一度説明すれば分かってもらえるだろうという考え"
+              ],
+              "answerIndex": 0,
+              "kind": "指示語",
+              "traps": [
+                null,
+                "changed-detail",
+                "true-not-answer",
+                "changed-detail"
+              ],
+              "evidence": "人に教えた経験はなかったが、小学生の算数ぐらいなら簡単だろうと思っていた。",
+              "explanation": "The writer thought primary-school maths would be easy to teach: 1. 2 makes the friend's invitation the reason it would be easy; 3 is from the last paragraph and isn't the idea that proved wrong; 4 narrows it to subtraction and invents \"once\"."
+            },
+            {
+              "id": "q12",
+              "prompt": "女の子がわかるようになるために、この文章を書いた人はどのようなことをしたか。",
+              "choices": [
+                "遊び道具を使って、女の子に一人で数えさせた。",
+                "数を比べる問題を、女の子と一緒に解いた。",
+                "数を比べる問題を、女の子に一人で解かせた。",
+                "遊び道具を使って、女の子と一緒に数えた。"
+              ],
+              "answerIndex": 3,
+              "kind": "詳細",
+              "traps": [
+                "changed-detail",
+                "changed-detail",
+                "changed-detail",
+                null
+              ],
+              "evidence": "おはじきを使って一緒に数えてみると",
+              "explanation": "The writer counted together with her using marbles: 4. 1 keeps the marbles but has her count alone; 2 and 3 turn the place she was stuck (comparing numbers) into exercises, which the writer never gave."
+            },
+            {
+              "id": "q13",
+              "prompt": "<u>②私のほうがうれしくなってしまった</u>とあるが、なぜか。",
+              "choices": [
+                "教え方を変えてみたら、女の子が分かってくれたから",
+                "何度もくり返した説明が、やっと女の子に伝わったから",
+                "女の子が、教え方が上手だとほめてくれたから",
+                "当たり前のことを伝える難しさが、よく分かったから"
+              ],
+              "answerIndex": 0,
+              "kind": "理由",
+              "traps": [
+                null,
+                "changed-detail",
+                "not-in-text",
+                "true-not-answer"
+              ],
+              "evidence": "そこで、おはじきを使って一緒に数えてみると、彼女の顔がぱっと明るくなった。",
+              "explanation": "Her face lit up once the writer tried a new way: 1. 2 credits the repeated explanation, which had failed; 4 is true of paragraph 2 but is not why the writer was happy; 3 is never said."
+            },
+            {
+              "id": "q14",
+              "prompt": "この文章で一番言いたいことは何か。",
+              "choices": [
+                "教えるときは、相手が分かるまで同じ説明をくり返すことが大切だ。",
+                "教えるときは、まず相手が何に困っているのかを聞くことが大切だ。",
+                "教えるときは、自分の知っていることを分かりやすく話すことが大切だ。",
+                "教えるときは、教える側も相手から学ぶ気持ちを持つことが大切だ。"
+              ],
+              "answerIndex": 1,
+              "kind": "主張",
+              "traps": [
+                "changed-detail",
+                null,
+                "opposite",
+                "true-not-answer"
+              ],
+              "evidence": "まず相手の話をよく聞き、何がわからないのかを一緒に探すことが、教えることの始まりなのではないだろうか。",
+              "explanation": "Teaching starts with listening and finding what the learner doesn't get: 2. 1 is the method that failed in paragraph 2; 3 is denied in the sentence before; 4 echoes the writer learning a lot, a side remark, not the main point."
+            }
+          ],
+          "tip": "① points back to the end of the first paragraph; the claim is in the middle of the last paragraph, not its closing lines."
+        }
+      ]
     },
     {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "新しい言葉を覚えるとき、私は、紙に書くだけでなく、声に出して読むようにしている。目で見るだけだと、そのときは分かったつもりでも、次の日には忘れてしまうことが多いからだ。声に出すと、耳からも情報が入るので、頭に残りやすい。それに、声を出しているうちに、発音のまちがいにも気づける。勉強の方法は人によってちがうが、私には、この方法が合っているようだ。"
-      }
-     ],
-     "notes": [],
-     "questions": [
-      {
-       "id": "q4",
-       "prompt": "筆者が、新しい言葉を声に出して読むのは、なぜか。",
-       "choices": [
-        "紙に書くだけでは、字がきれいにならないから。",
-        "声に出したほうが、早く読めるようになるから。",
-        "耳からも情報が入って、頭に残りやすくなるから。",
-        "勉強の方法は、人によって同じだと思っているから。"
-       ],
-       "answerIndex": 2,
-       "kind": "理由",
-       "traps": [
-        "not-in-text",
-        "changed-detail",
-        null,
-        "opposite"
-       ],
-       "evidence": "声に出すと、耳からも情報が入るので、頭に残りやすい。",
-       "explanation": "The ears get the information too, so it stays: 3. 1 is not said; 2 changes the detail (speed is never the point); 4 is the opposite (methods differ by person)."
-      }
-     ]
+      "type": "reading-info",
+      "passages": [
+        {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "あおば駅観光案内所　手ぶら観光サービス\n重い荷物は駅でお預かりして、ホテル・旅館やご自宅までお届けします。荷物を持たずに、町の観光をお楽しみください。"
+            },
+            {
+              "kind": "table",
+              "head": [
+                "サービス",
+                "お届け先",
+                "受付時間",
+                "お届け時間",
+                "料金（1個）"
+              ],
+              "rows": [
+                [
+                  "①　午前便",
+                  "あおば町内・ゆのさと温泉のホテル・旅館",
+                  "8:00〜11:00",
+                  "当日15:00ごろ",
+                  "800円"
+                ],
+                [
+                  "②　午後便",
+                  "あおば町内のホテル・旅館",
+                  "11:00〜14:00",
+                  "当日18:00ごろ",
+                  "1,000円"
+                ],
+                [
+                  "③　空港便",
+                  "ひばり空港",
+                  "8:00〜16:00",
+                  "次の日の11:00ごろ",
+                  "1,500円"
+                ],
+                [
+                  "④　自宅便",
+                  "全国のご自宅",
+                  "8:00〜17:00",
+                  "2〜4日後",
+                  "1,800円"
+                ],
+                [
+                  "⑤　駅あずかり（半日）",
+                  "あおば駅観光案内所",
+                  "8:00〜13:00",
+                  "当日17:00までにお受け取り",
+                  "300円"
+                ],
+                [
+                  "⑥　駅あずかり（1日）",
+                  "あおば駅観光案内所",
+                  "8:00〜17:00",
+                  "当日20:00までにお受け取り",
+                  "500円"
+                ]
+              ]
+            },
+            {
+              "kind": "text",
+              "text": "※料金は、重さ15kgまでの荷物1個の料金です。15kgをこえる荷物は、1個につき300円高くなります。\n※2個以上お預けの場合、2個目からは1個につき100円安くなります。\n※ゆのさと温泉へのお届けは、毎週水曜日はお休みです。\n※ゴルフバッグ・スキー板などの長い荷物は、①・②ではお預かりできません。\n※日曜日・祝日は、③・④の受付が15:00までになります。\n※料金は、お預けのときに現金でお支払いください。"
+            }
+          ],
+          "notes": [],
+          "questions": [
+            {
+              "id": "q15",
+              "prompt": "ヤンさんは、水曜日の午前10時30分にあおば駅に着いた。今夜は、ゆのさと温泉の旅館に泊まる。スーツケースを1個預けて、午後5時まであおば町を観光し、そのあと駅から電車で旅館に向かうつもりだ。ヤンさんが使えるサービスはどれか。",
+              "choices": [
+                "①",
+                "②",
+                "⑤",
+                "⑥"
+              ],
+              "answerIndex": 3,
+              "kind": "条件",
+              "traps": [
+                "missed-condition",
+                "missed-condition",
+                "missed-condition",
+                null
+              ],
+              "evidence": "※ゆのさと温泉へのお届けは、毎週水曜日はお休みです。",
+              "explanation": "Nothing goes to Yunosato on Wednesdays, so Yan must leave the case at the station and collect it after 5 p.m.: ⑥ (4). ① fits the time and goes to Yunosato, but not on Wednesday; ② only goes to hotels in Aoba; ⑤ must be collected by 17:00, while Yan is still sightseeing until 5."
+            },
+            {
+              "id": "q16",
+              "prompt": "ホセさんは、土曜日の午後1時に、スーツケース2個を持ってあおば駅に来た。スーツケースの重さは、1個が12kg、もう1個が18kgである。今夜はあおば町内のホテルに泊まるので、2個とも今日のうちにホテルに届けてもらいたい。料金はいくらか。",
+              "choices": [
+                "1,800円",
+                "1,900円",
+                "2,200円",
+                "2,300円"
+              ],
+              "answerIndex": 2,
+              "kind": "条件",
+              "traps": [
+                "missed-condition",
+                "missed-condition",
+                null,
+                "missed-condition"
+              ],
+              "evidence": "15kgをこえる荷物は、1個につき300円高くなります。",
+              "explanation": "At 1 p.m. only ② (11:00–14:00) is open: 1,000 + (1,000 − 100 for the second case) + 300 for the 18 kg case = 2,200 yen (3). 1 uses ①, whose desk closes at 11:00; 2 forgets the heavy-bag charge; 4 forgets the second-bag discount."
+            }
+          ],
+          "lead": "以下は、ある駅の観光案内所が出している、荷物を預かって届けるサービスの案内である。",
+          "tip": "Strike out services by the time you arrive first, then read every ※ note: one stops a destination on one weekday, one adds to a heavy bag and one takes off for a second bag."
+        }
+      ]
     }
-   ]
-  },
-  {
-   "type": "reading-mid",
-   "passages": [
-    {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "電車で席に座っていると、ときどき困ることがある。お年寄りが乗ってきたとき、席を譲るかどうか迷ってしまうのだ。以前、「どうぞ」と声をかけたら、「まだそんな年じゃありません」と少し怒ったように断られたことがある。<u>①それ以来</u>、声をかけるのがこわくなってしまった。\nところが先日、反対の立場を経験した。足をけがして松葉杖をついていたとき、高校生くらいの男の子が黙って立ち上がり、ドアのほうへ歩いていったのだ。何も言われなかったので、私も気をつかわずに座ることができた。\n席を譲られる側にも、いろいろな気持ちがある。言葉をかけられるとうれしい人もいれば、<u>②かえって負担に感じる</u>人もいるだろう。大切なのは、正しい方法を一つに決めることではなく、相手の立場になって考えてみることなのかもしれない。"
-      }
-     ],
-     "notes": [
-      {
-       "word": "松葉杖",
-       "gloss": "足をけがした人が、体を支えるために使う長い棒"
-      },
-      {
-       "word": "負担",
-       "gloss": "重く、つらいと感じること"
-      }
-     ],
-     "questions": [
-      {
-       "id": "q5",
-       "prompt": "<u>①それ以来</u>とあるが、いつからか。",
-       "choices": [
-        "お年寄りが、電車に乗ってきたときから",
-        "席を譲ろうとして、相手にいやな顔をされたときから",
-        "足をけがして、電車で座らせてもらったときから",
-        "高校生に、席を譲ったときから"
-       ],
-       "answerIndex": 1,
-       "kind": "指示語",
-       "traps": [
-        "changed-detail",
-        null,
-        "true-not-answer",
-        "changed-detail"
-       ],
-       "evidence": "以前、「どうぞ」と声をかけたら、「まだそんな年じゃありません」と少し怒ったように断られたことがある。",
-       "explanation": "それ is being turned down crossly when offering a seat: 2. 3 is in the text but happened later, and 1 and 4 change who and what."
-      },
-      {
-       "id": "q6",
-       "prompt": "<u>②かえって負担に感じる</u>とあるが、筆者は、なぜそう感じる人がいると考えているか。",
-       "choices": [
-        "席に座ると、降りる駅を過ぎてしまうのが心配になるから",
-        "立っているほうが、体のためによいと思っているから",
-        "話しかけられると、どう答えるか考えなければならず、気が重くなるから",
-        "周りの人に、けがをしていることを知られたくないから"
-       ],
-       "answerIndex": 2,
-       "kind": "理由",
-       "traps": [
-        "not-in-text",
-        "not-in-text",
-        null,
-        "not-in-text"
-       ],
-       "evidence": "何も言われなかったので、私も気をつかわずに座ることができた。",
-       "explanation": "The writer could sit at ease only because nothing was said, so being spoken to can be a weight: 3. 1, 2 and 4 aren't in the text."
-      },
-      {
-       "id": "q7",
-       "prompt": "筆者の考えに合うものはどれか。",
-       "choices": [
-        "席を譲るときは、相手がどう感じるかを想像することが大事だ。",
-        "お年寄りには、席を譲らないほうがいい。",
-        "席を譲るときは、必ず声をかけるべきだ。",
-        "席を譲るときは、黙って立ち上がるのがいちばんよい。"
-       ],
-       "answerIndex": 0,
-       "kind": "主張",
-       "traps": [
-        null,
-        "opposite",
-        "over-general",
-        "over-general"
-       ],
-       "evidence": "大切なのは、正しい方法を一つに決めることではなく、相手の立場になって考えてみることなのかもしれない。",
-       "explanation": "Think from the other person's side: 1. 3 and 4 each fix one right way, which the writer rejects, and 2 is never said."
-      }
-     ],
-     "tip": "① points back one sentence; the reason for ② is the boy episode in the middle paragraph."
-    },
-    {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "大学一年生の春、私は、駅前のコンビニで、アルバイトを始めた。最初の日は、レジの使い方も分からず、お客様が来るたびに、心臓がどきどきした。\n三日目のことだ。年配のお客様が、「ここの店員さんは、いつも元気がいいね」と言ってくださった。<u>①私は、その言葉がとてもうれしかった</u>。仕事がうまくできない私にも、できることがあると知ったからだ。それからは、むずかしいレジの操作ができなくても、大きな声であいさつすることだけは、忘れないようにした。\n半年たった今では、レジの仕事にもすっかり慣れた。後から入ってきた新しい人が落ち込んでいるときは、「元気な声は、それだけで立派な仕事ですよ」と言うようにしている。"
-      }
-     ],
-     "notes": [
-      {
-       "word": "年配",
-       "gloss": "年をとっている人"
-      }
-     ],
-     "questions": [
-      {
-       "id": "q8",
-       "prompt": "筆者が<u>①私は、その言葉がとてもうれしかった</u>のは、なぜか。",
-       "choices": [
-        "店の中で、はじめて客にほめられたから。",
-        "元気がいいと言われて、仕事に自信がついたから。",
-        "自分にもできることがあると分かったから。",
-        "年配のお客様が、また来ると言ってくれたから。"
-       ],
-       "answerIndex": 2,
-       "kind": "理由",
-       "traps": [
-        "changed-detail",
-        "changed-detail",
-        null,
-        "not-in-text"
-       ],
-       "evidence": "仕事がうまくできない私にも、できることがあると知ったからだ。",
-       "explanation": "It showed the writer that there was something they could do: 3. 1 and 2 stay close to the text but change the reason (the point is having something to do, not being praised or confident); 4 is not said."
-      },
-      {
-       "id": "q9",
-       "prompt": "筆者が、レジの操作ができなくても忘れないようにしたことは何か。",
-       "choices": [
-        "客の顔を、早く覚えること",
-        "新しい人に、仕事を教えること",
-        "客に、元気だとほめてもらうこと",
-        "大きな声で、あいさつをすること"
-       ],
-       "answerIndex": 3,
-       "kind": "詳細",
-       "traps": [
-        "not-in-text",
-        "true-not-answer",
-        "changed-detail",
-        null
-       ],
-       "evidence": "大きな声であいさつすることだけは、忘れないようにした。",
-       "explanation": "Greeting in a loud voice: 4. 1 is not said; 2 comes later, after the writer was used to the job; 3 is what the customer said, not what the writer decided to do."
-      },
-      {
-       "id": "q10",
-       "prompt": "筆者は、新しい人に何と言うようにしているか。",
-       "choices": [
-        "元気な声を出すより、仕事の手順を覚えることが大切だ。",
-        "元気な声を出すことも、立派な仕事の一つだ。",
-        "最初は、うまくできなくても心配しなくてよい。",
-        "声を出すのが苦手なら、ほかの仕事をしてもよい。"
-       ],
-       "answerIndex": 1,
-       "kind": "主張",
-       "traps": [
-        "opposite",
-        null,
-        "changed-detail",
-        "not-in-text"
-       ],
-       "evidence": "「元気な声は、それだけで立派な仕事ですよ」と言うようにしている。",
-       "explanation": "A cheerful voice is a real job in itself: 2. 1 is the opposite; 3 is a general comfort the writer doesn't say; 4 is not said."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "reading-long",
-   "passages": [
-    {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "大学二年生の夏から、私は地域の公民館で、小学生に勉強を教えるボランティアをしている。始めたきっかけは、友人に誘われたことだった。人に教えた経験はなかったが、小学生の算数ぐらいなら簡単だろうと思っていた。\nしかし、<u>①その考えは甘かった</u>。ある日、三年生の女の子に引き算を教えていたとき、私が何度説明しても、彼女は首をかしげるばかりだった。自分にとって当たり前のことを、わからない人にわかるように伝えるのは、思っていたよりずっと難しかったのである。\n困った私は、説明するのをやめて、彼女がどこでつまずいているのかを聞いてみることにした。すると、彼女は数字の大きさを比べるところで迷っていることがわかった。そこで、おはじきを使って一緒に数えてみると、彼女の顔がぱっと明るくなった。「わかった！」と言われたとき、<u>②私のほうがうれしくなってしまった</u>。\nこの経験から、教えるというのは、自分の知っていることを話すことではないと思うようになった。まず相手の話をよく聞き、何がわからないのかを一緒に探すことが、教えることの始まりなのではないだろうか。ボランティアは子どもたちのためと思って始めたが、実は私のほうが多くのことを学んでいるのかもしれない。"
-      }
-     ],
-     "notes": [
-      {
-       "word": "公民館",
-       "gloss": "地域の人が集まって活動するための建物"
-      },
-      {
-       "word": "つまずいて",
-       "gloss": "（つまずく）途中でうまく進めなくなる"
-      },
-      {
-       "word": "おはじき",
-       "gloss": "子どもが遊びに使う、小さくて平たいガラスの玉"
-      }
-     ],
-     "questions": [
-      {
-       "id": "q11",
-       "prompt": "<u>①その考えは甘かった</u>とあるが、どのような考えか。",
-       "choices": [
-        "友人と一緒なら、ボランティアも楽しいだろうという考え",
-        "小学生向けの計算なら、楽に教えられるだろうという考え",
-        "ボランティアは、子どもたちのためになるだろうという考え",
-        "引き算は、算数の中でいちばん簡単だという考え"
-       ],
-       "answerIndex": 1,
-       "kind": "指示語",
-       "traps": [
-        "not-in-text",
-        null,
-        "true-not-answer",
-        "changed-detail"
-       ],
-       "evidence": "人に教えた経験はなかったが、小学生の算数ぐらいなら簡単だろうと思っていた。",
-       "explanation": "The writer thought primary-school maths would be easy to teach: 2. 3 is from the last paragraph and isn't the idea that proved wrong, 4 narrows it to subtraction, and 1 is never said."
-      },
-      {
-       "id": "q12",
-       "prompt": "女の子がわかるようになるために、筆者はどのようなことをしたか。",
-       "choices": [
-        "同じ説明を、何度もくり返した。",
-        "ほかの三年生に、説明してもらった。",
-        "まず本人に困っているところを聞き、道具を使って数を確かめさせた。",
-        "引き算をやめて、数字の大きさを比べる練習だけをさせた。"
-       ],
-       "answerIndex": 2,
-       "kind": "詳細",
-       "traps": [
-        "true-not-answer",
-        "not-in-text",
-        null,
-        "changed-detail"
-       ],
-       "evidence": "困った私は、説明するのをやめて、彼女がどこでつまずいているのかを聞いてみることにした。",
-       "explanation": "The writer stopped explaining, asked where she was stuck, then counted with marbles: 3. 1 happened but didn't work, 4 changes what was done, and 2 is never said."
-      },
-      {
-       "id": "q13",
-       "prompt": "<u>②私のほうがうれしくなってしまった</u>とあるが、なぜか。",
-       "choices": [
-        "やり方を変えたことで、女の子が理解できるようになったから",
-        "女の子が、筆者の教え方をほめてくれたから",
-        "一回の説明で、女の子にわかってもらえたから",
-        "女の子が、算数を好きになったから"
-       ],
-       "answerIndex": 0,
-       "kind": "理由",
-       "traps": [
-        null,
-        "not-in-text",
-        "opposite",
-        "not-in-text"
-       ],
-       "evidence": "そこで、おはじきを使って一緒に数えてみると、彼女の顔がぱっと明るくなった。",
-       "explanation": "Her face lit up once the writer tried a new way: 1. 3 is the opposite (何度説明しても), and 2 and 4 are never said."
-      },
-      {
-       "id": "q14",
-       "prompt": "この文章で筆者が一番言いたいことは何か。",
-       "choices": [
-        "教えるときは、自分の知っていることをできるだけたくさん話すべきだ。",
-        "ボランティアは、子どもたちのためだけにするものだ。",
-        "算数は、道具を使って教えるのがいちばんよい。",
-        "人に教えることは、相手が何に困っているかを聞き出すところから始まる。"
-       ],
-       "answerIndex": 3,
-       "kind": "主張",
-       "traps": [
-        "opposite",
-        "opposite",
-        "over-general",
-        null
-       ],
-       "evidence": "まず相手の話をよく聞き、何がわからないのかを一緒に探すことが、教えることの始まりなのではないだろうか。",
-       "explanation": "Teaching starts with listening and finding what the learner doesn't get: 4. 1 is denied in the sentence before, 2 contradicts the last sentence, and 3 turns one example into a rule."
-      }
-     ],
-     "tip": "① points back to the end of the first paragraph; the claim is the middle sentence of the last paragraph."
-    }
-   ]
-  },
-  {
-   "type": "reading-info",
-   "passages": [
-    {
-     "blocks": [
-      {
-       "kind": "text",
-       "text": "みどり料理教室　6月のコース\n初めての方も、お気軽にご参加ください。どのコースも、作った料理はその場で食べられます。"
-      },
-      {
-       "kind": "table",
-       "head": [
-        "コース",
-        "日時",
-        "内容",
-        "料金（1回）"
-       ],
-       "rows": [
-        [
-         "A　はじめての和食",
-         "毎週火曜日　10:00〜12:00",
-         "みそしる、焼き魚など",
-         "2,500円"
-        ],
-        [
-         "B　パンづくり",
-         "毎週木曜日　18:30〜21:00",
-         "食パン、ロールパン",
-         "3,000円"
-        ],
-        [
-         "C　親子クッキング",
-         "第2・第4土曜日　10:00〜12:00",
-         "おにぎり、クッキー",
-         "親子1組　3,500円"
-        ],
-        [
-         "D　夜の中華料理",
-         "毎週金曜日　19:00〜21:00",
-         "ぎょうざ、チャーハン",
-         "3,200円"
-        ]
-       ]
-      },
-      {
-       "kind": "text",
-       "text": "※初めて参加する方は、1回目の料金が500円安くなります。\n※Cコースは、小学生以下の子どもと大人1人で参加してください。子どもを2人連れて参加する場合は、1,000円追加になります。\n※エプロンは各自お持ちください（教室で1枚200円で借りることもできます）。\n※申し込みは、参加する日の3日前までにお願いします。\n※材料はすべて教室で用意します。\n※申し込みを取り消す場合は、前の日までにお電話ください。当日の取り消しは、料金をいただきます。"
-      }
-     ],
-     "notes": [],
-     "questions": [
-      {
-       "id": "q15",
-       "prompt": "会社員の木村さんは、平日は午後6時45分に仕事が終わる。会社から教室までは10分かかる。週末は予定があって参加できない。木村さんはこの教室に初めて参加するつもりで、エプロンは持っていない。木村さんが参加できるコースの、1回目の料金はいくらか。",
-       "choices": [
-        "2,700円",
-        "3,200円",
-        "3,400円",
-        "2,900円"
-       ],
-       "answerIndex": 3,
-       "kind": "条件",
-       "traps": [
-        "missed-condition",
-        "missed-condition",
-        "missed-condition",
-        null
-       ],
-       "evidence": "※初めて参加する方は、1回目の料金が500円安くなります。",
-       "explanation": "Kimura arrives at 6:55, so only D (Friday 19:00) fits: 3,200 − 500 + 200 for an apron = 2,900 yen (4). 1 is course B (it starts too early) or forgets the apron, 2 misses both notes, and 3 misses the first-time discount."
-      },
-      {
-       "id": "q16",
-       "prompt": "山田さんは、小学1年生と3年生の子ども2人を連れて、Cコースに参加したい。山田さんは、前にもこの教室に来たことがある。エプロンは3人分持っている。料金はいくらか。",
-       "choices": [
-        "3,500円",
-        "4,500円",
-        "5,500円",
-        "4,000円"
-       ],
-       "answerIndex": 1,
-       "kind": "条件",
-       "traps": [
-        "missed-condition",
-        null,
-        "missed-condition",
-        "missed-condition"
-       ],
-       "evidence": "子どもを2人連れて参加する場合は、1,000円追加になります。",
-       "explanation": "Course C is 3,500 yen, plus 1,000 for a second child = 4,500 (2). 1 misses the extra charge, 3 charges it per child, and 4 takes the first-time discount Yamada can't have."
-      }
-     ],
-     "lead": "以下は、ある料理教室の案内である。",
-     "tip": "Rule out courses by time first, then add or take away each ※ note."
-    }
-   ]
-  }
- ]
+  ]
 }
