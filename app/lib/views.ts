@@ -180,9 +180,7 @@ export type PracticeView = {
   title: string;
   /** For the picker: the chapter's lessons, each kanji with how many words it has. */
   lessons: { title: string; page: number; kanji: { char: string; words: number }[] }[];
-  /** How many questions a round has. */
-  size: number;
-  /** null on the picker; the questions in random order. */
+  /** null on the picker; the questions in random order, all in one round. */
   test: { direction: PracticeDirection; questions: PracticeQuestion[] } | null;
 };
 

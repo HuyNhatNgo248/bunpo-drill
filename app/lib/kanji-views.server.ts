@@ -109,7 +109,6 @@ export function toPractice(
     chapter: chapter.chapter,
     title: chapter.title,
     lessons: chapter.lessons.map(({ title, page, kanji }) => ({ title, page, kanji: kanji.map(({ char, words }) => ({ char, words: words.length })) })),
-    size: SESSION_SIZE,
     test: test && {
       direction: test.direction,
       questions: shuffled(picked).map((word) => {

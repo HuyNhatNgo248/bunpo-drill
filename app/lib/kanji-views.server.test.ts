@@ -147,7 +147,6 @@ describe("toPractice", () => {
         { title: "ギフト", page: 20, kanji: [{ char: "贈", words: 2 }] },
         { title: "配達", page: 21, kanji: [{ char: "届", words: 1 }] },
       ],
-      size: SESSION_SIZE,
       test: null,
     });
   });

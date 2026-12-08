@@ -117,6 +117,14 @@ describe("Practice", () => {
     expect(screen.getByRole("status")).not.toHaveTextContent("Not right");
   });
 
+  it("asks every word picked in one round, however many there are", async () => {
+    const words = Array.from({ length: 25 }, (_, i) => buildChapterWord({ word: `招${"待".repeat(i + 1)}` }));
+    const big = buildKanjiChapter({ lessons: [buildLesson({ kanji: [buildHeadword({ words })] })] });
+    renderRoute(<Practice view={toPractice(big, { direction: "read", kanji: ["招"], wordIds: [] })} />, { url: "/kanji/N2/1/practice" });
+
+    expect(await screen.findByText("Answered 0 / 25")).toBeInTheDocument();
+  });
+
   it("starts a test on the kanji picked, by page or one by one, in the direction picked", async () => {
     renderRoute(<Practice view={toPractice(CHAPTER, null)} />, { url: "/kanji/N2/1/practice" });
 

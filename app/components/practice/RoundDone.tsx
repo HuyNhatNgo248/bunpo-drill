@@ -5,22 +5,17 @@ import { Card } from "~/components/ui/card";
 import type { Answered } from "./Question";
 
 /**
- * The end of a round: the score, and each miss with what was given and the answer. The ways on: the misses again, the
- * next round, or back to the chapter; the first of them in colour.
+ * The end of the test: the score, and each miss with what was given and the answer. The ways on: the misses again, or
+ * back to the chapter; the first of them in colour.
  */
 export function RoundDone({
   answered,
   retry,
-  onNextRound,
-  left,
   home,
 }: {
   answered: Answered[];
   /** The test again on the misses. */
   retry: string;
-  onNextRound: () => void;
-  /** Questions after this round. */
-  left: number;
   home: string;
 }) {
   const missed = answered.filter((each) => !each.right);
@@ -31,11 +26,6 @@ export function RoundDone({
       <Link key="retry" to={retry}>
         <Plural value={missed.length} one="Retry the miss" other="Retry the # misses" />
       </Link>
-    ),
-    left > 0 && (
-      <button key="next" type="button" onClick={onNextRound}>
-        <Trans>Next round</Trans>
-      </button>
     ),
     <Link key="home" to={home}>
       <Trans>Back to the chapter</Trans>
@@ -53,12 +43,6 @@ export function RoundDone({
           <Trans>
             {right} / {total} right
           </Trans>
-          {left > 0 && (
-            <>
-              {" · "}
-              <Plural value={left} one="# question left" other="# questions left" />
-            </>
-          )}
         </p>
       </Card>
 

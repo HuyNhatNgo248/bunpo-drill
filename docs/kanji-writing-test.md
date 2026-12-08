@@ -33,10 +33,10 @@ What's missing is this test, plus one sentence for every word (see "Before the t
      stroke or clear a box.
    - **読み:** the word is in kanji: `ペアのグラスを【贈った】。` Under it is a text field, and I type `おくった`.
 4. **Check:** the app shows what it read (書き) or what I typed (読み), ✓ or ✗, the right answer, the word's
-   meaning and the sentence in English. On ✗ there's a **"count it as right"** button, for a misread or a
-   reading the notes don't list. A **"Don't know"** button counts the question as missed and shows the answer.
-5. **End of a round:** my score, and each miss with my answer and the right one. Buttons: retry the
-   misses, next round, back to the chapter.
+   meaning and the sentence in English. A **"Don't know"** button counts the question as missed and shows the
+   answer.
+5. **End of the test:** my score, and each miss with my answer and the right one. Buttons: retry the
+   misses, back to the chapter.
 
 ## Spec
 
@@ -44,8 +44,8 @@ What's missing is this test, plus one sentence for every word (see "Before the t
 
 - One question per word of the chosen kanji, using that word's own sentence. Every listed word is
   tested, △ (rare) words included; words marked `⚠要確認` are not, as they never reach the app.
-- Random order, in **rounds of 20** (the flashcards' `SESSION_SIZE`). 6 kanji make about 30 questions,
-  and a whole chapter about 150.
+- Random order, **all in one round** (2026-12-09; it was rounds of 20 before). 6 kanji make about 30
+  questions, and a whole chapter about 150.
 - **One direction per test.** Mixing them would give answers away: a 読み question shows the kanji that a
   書き question asks for, and a 書き question shows the reading that a 読み question asks for.
 - The 【…】 part is tested as the sentence writes it, conjugation included: `贈った`/`おくった`, not

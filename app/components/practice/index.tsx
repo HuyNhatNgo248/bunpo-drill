@@ -14,8 +14,8 @@ import { Question, type Answered } from "./Question";
 import { RoundDone } from "./RoundDone";
 
 /**
- * A chapter's 書き・読み page: the picker, or a test on the words picked, in rounds of `view.size` questions. At the end of
- * a round its misses lose their learned mark, so the flashcards bring them back first.
+ * A chapter's 書き・読み page: the picker, or a test on every word picked, in one round. At its end the misses lose their
+ * learned mark, so the flashcards bring them back first.
  */
 export function Practice({ view }: { view: PracticeView }) {
   const { t } = useLingui();
@@ -68,11 +68,9 @@ function Test({
   const submit = useSubmit();
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [round, setRound] = useState(0);
   const [answered, setAnswered] = useState<Answered[]>([]);
-  const questions = test.questions.slice(round * view.size, (round + 1) * view.size);
+  const { questions } = test;
   const current = questions[answered.length];
-  const left = test.questions.length - (round + 1) * view.size;
   const home = back.to;
 
   useEffect(() => {
@@ -88,7 +86,7 @@ function Test({
     setAnswered(all);
     if (all.length < questions.length) return;
     const missed = all.filter((each) => !each.right).map((each) => each.question.wordId);
-    if (missed.length) void submit({ missed }, { method: "post", encType: "application/json", navigate: false, fetcherKey: `missed:${round}` });
+    if (missed.length) void submit({ missed }, { method: "post", encType: "application/json", navigate: false, fetcherKey: "missed" });
   };
 
   const count = `${answered.length} / ${questions.length}`;
@@ -103,30 +101,17 @@ function Test({
           <Trans>
             Answered {answered.length} / {questions.length}
           </Trans>
-          {test.questions.length > view.size && (
-            <span className="font-normal text-muted-foreground">
-              {" · "}
-              <Trans>
-                Round {round + 1} of {Math.ceil(test.questions.length / view.size)}
-              </Trans>
-            </span>
-          )}
         </ProgressCard>
         {failed ? (
           <p role="alert" className="text-body-sm text-primary-soft-foreground">
             <Trans>The handwriting reader didn't load. Reload the page to try again.</Trans>
           </p>
         ) : current ? (
-          <Question key={`${round}:${current.wordId}`} question={current} direction={test.direction} ready={ready} onNext={next} />
+          <Question key={current.wordId} question={current} direction={test.direction} ready={ready} onNext={next} />
         ) : (
           <RoundDone
             answered={answered}
             retry={practiceOf(view.level, view.chapter, { words: answered.filter((each) => !each.right).map((each) => each.question.wordId), dir: test.direction })}
-            onNextRound={() => {
-              setRound(round + 1);
-              setAnswered([]);
-            }}
-            left={left}
             home={home}
           />
         )}
