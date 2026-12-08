@@ -298,7 +298,7 @@ msgid "Almost the passage, with a time, number or name swapped."
 msgstr "Almost the passage, with a time, number or name swapped."
 
 #: app/components/card-session/FlipCard.tsx:52
-#: app/components/practice/Question.tsx:112
+#: app/components/practice/Question.tsx:114
 msgid "Answer"
 msgstr "Answer"
 
@@ -441,7 +441,7 @@ msgstr "Changing…"
 msgid "Chapter not found"
 msgstr "Chapter not found"
 
-#: app/components/practice/Question.tsx:142
+#: app/components/practice/Question.tsx:139
 #: app/components/quiz/CheckSection.tsx:55
 msgid "Check"
 msgstr "Check"
@@ -506,7 +506,7 @@ msgstr "Choose the best way to write the underlined word in kanji from 1, 2, 3 a
 msgid "Choose the most natural form for the （　） in a sentence, out of 4."
 msgstr "Choose the most natural form for the （　） in a sentence, out of 4."
 
-#: app/components/practice/KanjiBox.tsx:117
+#: app/components/practice/KanjiBox.tsx:93
 msgid "Clear, {label}"
 msgstr "Clear, {label}"
 
@@ -535,14 +535,6 @@ msgstr "Correct!"
 #: app/components/card-session/CardControls.tsx:89
 msgid "Couldn't save a word as learned. Check your connection."
 msgstr "Couldn't save a word as learned. Check your connection."
-
-#: app/components/practice/Question.tsx:128
-msgid "Count it as right"
-msgstr "Count it as right"
-
-#: app/components/practice/Question.tsx:101
-msgid "Counted as right"
-msgstr "Counted as right"
 
 #: app/components/layout/header/index.tsx:76
 #: app/components/login/LoginForm.tsx:69
@@ -604,7 +596,7 @@ msgstr "Didn't know"
 msgid "Direction"
 msgstr "Direction"
 
-#: app/components/practice/Question.tsx:139
+#: app/components/practice/Question.tsx:136
 msgid "Don't know"
 msgstr "Don't know"
 
@@ -763,7 +755,7 @@ msgstr "In the app each passage is timed. After you answer, the sentences that p
 msgid "In the same order and format as the grammar part of the JLPT. A full test has 15 questions per part, 45 in all."
 msgstr "In the same order and format as the grammar part of the JLPT. A full test has 15 questions per part, 45 in all."
 
-#: app/components/practice/Question.tsx:105
+#: app/components/practice/Question.tsx:107
 msgid "It read"
 msgstr "It read"
 
@@ -792,7 +784,7 @@ msgid "Kanji"
 msgstr "Kanji"
 
 #. placeholder {0}: box + 1
-#: app/components/practice/Question.tsx:81
+#: app/components/practice/Question.tsx:83
 msgid "Kanji {0} of {boxCount}"
 msgstr "Kanji {0} of {boxCount}"
 
@@ -871,7 +863,7 @@ msgstr "Level: {shown}"
 msgid "Like 「〜のに」, a result that goes against what you would expect follows. It was raining, yet the match went ahead."
 msgstr "Like 「〜のに」, a result that goes against what you would expect follows. It was raining, yet the match went ahead."
 
-#: app/components/practice/Question.tsx:91
+#: app/components/practice/Question.tsx:93
 msgid "Loading the handwriting reader…"
 msgstr "Loading the handwriting reader…"
 
@@ -911,7 +903,7 @@ msgstr "Matches the passage, but does not answer this question."
 msgid "Mid-length passages"
 msgstr "Mid-length passages"
 
-#: app/components/practice/Question.tsx:101
+#: app/components/practice/Question.tsx:103
 msgid "Missed"
 msgstr "Missed"
 
@@ -955,7 +947,7 @@ msgid "New password"
 msgstr "New password"
 
 #: app/components/card-session/CardControls.tsx:80
-#: app/components/practice/Question.tsx:132
+#: app/components/practice/Question.tsx:129
 msgid "Next"
 msgstr "Next"
 
@@ -1012,7 +1004,7 @@ msgstr "Not an official JLPT service. For exam dates and registration, see <0>jl
 msgid "Not learned yet. Study them again now, or they come back after the new cards."
 msgstr "Not learned yet. Study them again now, or they come back after the new cards."
 
-#: app/components/practice/Question.tsx:101
+#: app/components/practice/Question.tsx:103
 msgid "Not right"
 msgstr "Not right"
 
@@ -1207,10 +1199,6 @@ msgstr "Read a word written in kanji and choose how it is read."
 msgid "Read an essay or explanation and understand key words, causes and reasons."
 msgstr "Read an essay or explanation and understand key words, causes and reasons."
 
-#: app/components/practice/KanjiBox.tsx:114
-msgid "Read as"
-msgstr "Read as"
-
 #: app/lib/sections.ts:91
 msgid "Read each passage, then choose the best answer to each question from 1, 2, 3 and 4."
 msgstr "Read each passage, then choose the best answer to each question from 1, 2, 3 and 4."
@@ -1328,7 +1316,7 @@ msgstr "Review again"
 msgid "Reviewed · Undo"
 msgstr "Reviewed · Undo"
 
-#: app/components/practice/Question.tsx:101
+#: app/components/practice/Question.tsx:103
 msgid "Right"
 msgstr "Right"
 
@@ -1740,7 +1728,7 @@ msgstr "undo"
 msgid "Undo"
 msgstr "Undo"
 
-#: app/components/practice/KanjiBox.tsx:109
+#: app/components/practice/KanjiBox.tsx:90
 msgid "Undo a stroke, {label}"
 msgstr "Undo a stroke, {label}"
 
@@ -1870,7 +1858,7 @@ msgstr "Yes, retake"
 msgid "You sign in with it."
 msgstr "You sign in with it."
 
-#: app/components/practice/Question.tsx:105
+#: app/components/practice/Question.tsx:107
 msgid "You typed"
 msgstr "You typed"
 

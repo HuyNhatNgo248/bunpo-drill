@@ -86,7 +86,7 @@ start with the word's stem, so a bad sentence fails when it's sent, not during a
 - **読み:** my text and the answer are normalized (NFKC, katakana to hiragana, spaces and a trailing `。`
   removed), then must match exactly. Any of the word's listed readings counts: 寄贈 accepts both きぞう and
   きそう.
-- "Count it as right" makes the question count as right.
+- No "Count it as right": removed 2026-12-09, as it let a wrong answer pass. A misread is a miss, and comes back next round.
 - Answers are checked in the browser. It's a self-test, so the answers being in the page is fine.
 
 ### Progress
@@ -108,9 +108,9 @@ start with the word's stem, so a bad sentence fails when it's sent, not during a
   `extractFeatures(…, 20)`, `coarseClassification`, `fineClassification`. These are undocumented internals,
   but the copy in the repo doesn't change. Remove its leftover debug `console.log` (it logs whenever 委 is a
   candidate).
-- **Read each box as soon as I finish it**, when I move to the next box or stop writing for a moment, and
-  show what it read under the box. Reading takes about 40 ms, so there's no wait. If it misread, I rewrite
-  the box before checking. This gives nothing away, since it only shows what I wrote.
+- **Read the boxes only on Check** (changed 2026-12-09). Reading each box as soon as writing stopped, with
+  what it read shown under the box, made strokes lag on the phone with our own model (2026-12-08). I didn't
+  need it anyway. Reading runs in a Web Worker (`recognize.worker.ts`), so the page never waits for it.
 - **Patterns:** ship them as JSON with the coordinates rounded to whole numbers: 0.47 MB gzipped instead of
   2.3 MB, with the same results (see research). Import the file as an asset, so it gets a hashed name and
   `server.ts` serves it with a one-year cache. Load it only on the test page.
@@ -208,7 +208,8 @@ The mock test's rule stays as it is: its questions never reuse the notes' `例�
 
 - **Misreads add up over a word.** In the research, KanjiCanvas read 81–89% of single kanji right first
   time. At that rate, a correctly written 3-kanji word passes only 55–70% of the time. Reading each box as
-  I finish it, so I can rewrite it, is the main fix. "Count it as right" covers the rest.
+  I finish it, so I can rewrite it, is the main fix. "Count it as right" covers the rest. (Both were dropped
+  on 2026-12-09: our own model reads 99.5% right, so a misread is just a miss.)
 - **How well it reads my own finger writing is still unknown.** The research used generated writing.
   Step 3 checks my real writing. If it reads too badly: a self-check for 書き, where the app shows my
   writing next to the answer and I mark ✓ or ✗ myself. That needs no recognizer at all.

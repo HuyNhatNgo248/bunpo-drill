@@ -6,7 +6,7 @@ import type { Stroke } from "./helpers/recognize";
 
 function renderBox() {
   const onChange = vi.fn<(change: (strokes: Stroke[]) => Stroke[]) => void>();
-  renderWithCatalog(<KanjiBox strokes={[]} onChange={onChange} ready={false} disabled={false} label="Kanji 1 of 1" />);
+  renderWithCatalog(<KanjiBox strokes={[]} onChange={onChange} disabled={false} label="Kanji 1 of 1" />);
   const box = screen.getByRole("img", { name: "Kanji 1 of 1" });
   box.setPointerCapture = vi.fn();
   return { box, added: () => onChange.mock.calls.map(([change]) => change([])) };

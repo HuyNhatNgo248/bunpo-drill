@@ -298,7 +298,7 @@ msgid "Almost the passage, with a time, number or name swapped."
 msgstr "本文とほぼ同じで、時刻・数・名前の一つだけが変えてあります。"
 
 #: app/components/card-session/FlipCard.tsx:52
-#: app/components/practice/Question.tsx:112
+#: app/components/practice/Question.tsx:114
 msgid "Answer"
 msgstr "答え"
 
@@ -441,7 +441,7 @@ msgstr "変更中…"
 msgid "Chapter not found"
 msgstr "章が見つかりません"
 
-#: app/components/practice/Question.tsx:142
+#: app/components/practice/Question.tsx:139
 #: app/components/quiz/CheckSection.tsx:55
 msgid "Check"
 msgstr "採点する"
@@ -506,7 +506,7 @@ msgstr "＿＿＿の言葉を漢字で書くとき、最もよいものを1・2�
 msgid "Choose the most natural form for the （　） in a sentence, out of 4."
 msgstr "文の（　）に入る、いちばん自然な形を4つから選びます。"
 
-#: app/components/practice/KanjiBox.tsx:117
+#: app/components/practice/KanjiBox.tsx:93
 msgid "Clear, {label}"
 msgstr "消す（{label}）"
 
@@ -535,14 +535,6 @@ msgstr "正解！"
 #: app/components/card-session/CardControls.tsx:89
 msgid "Couldn't save a word as learned. Check your connection."
 msgstr "「覚えた」を保存できませんでした。接続を確認してください。"
-
-#: app/components/practice/Question.tsx:128
-msgid "Count it as right"
-msgstr "正解にする"
-
-#: app/components/practice/Question.tsx:101
-msgid "Counted as right"
-msgstr "正解にしました"
 
 #: app/components/layout/header/index.tsx:76
 #: app/components/login/LoginForm.tsx:69
@@ -604,7 +596,7 @@ msgstr "わからなかった"
 msgid "Direction"
 msgstr "出題の向き"
 
-#: app/components/practice/Question.tsx:139
+#: app/components/practice/Question.tsx:136
 msgid "Don't know"
 msgstr "わからない"
 
@@ -763,7 +755,7 @@ msgstr "アプリでは文章ごとに時間を計ります。答えると、根
 msgid "In the same order and format as the grammar part of the JLPT. A full test has 15 questions per part, 45 in all."
 msgstr "JLPTの「文法」パートと同じ順番・同じ形式です。各問題15問、合計45問です。"
 
-#: app/components/practice/Question.tsx:105
+#: app/components/practice/Question.tsx:107
 msgid "It read"
 msgstr "読み取り"
 
@@ -792,7 +784,7 @@ msgid "Kanji"
 msgstr "漢字"
 
 #. placeholder {0}: box + 1
-#: app/components/practice/Question.tsx:81
+#: app/components/practice/Question.tsx:83
 msgid "Kanji {0} of {boxCount}"
 msgstr "漢字 {0} / {boxCount}"
 
@@ -871,7 +863,7 @@ msgstr "レベル：{shown}"
 msgid "Like 「〜のに」, a result that goes against what you would expect follows. It was raining, yet the match went ahead."
 msgstr "「〜のに」と同じで、予想と違う結果が続きます。雨なのに、試合は行われた。"
 
-#: app/components/practice/Question.tsx:91
+#: app/components/practice/Question.tsx:93
 msgid "Loading the handwriting reader…"
 msgstr "手書きの読み取りを準備しています…"
 
@@ -911,7 +903,7 @@ msgstr "本文には合っていますが、この問いの答えではありま
 msgid "Mid-length passages"
 msgstr "内容理解（中文）"
 
-#: app/components/practice/Question.tsx:101
+#: app/components/practice/Question.tsx:103
 msgid "Missed"
 msgstr "不正解"
 
@@ -955,7 +947,7 @@ msgid "New password"
 msgstr "新しいパスワード"
 
 #: app/components/card-session/CardControls.tsx:80
-#: app/components/practice/Question.tsx:132
+#: app/components/practice/Question.tsx:129
 msgid "Next"
 msgstr "次へ"
 
@@ -1012,7 +1004,7 @@ msgstr "日本語能力試験（JLPT）の公式サービスではありませ�
 msgid "Not learned yet. Study them again now, or they come back after the new cards."
 msgstr "まだ覚えていません。今すぐもう一度学ぶか、新しいカードのあとにまた出ます。"
 
-#: app/components/practice/Question.tsx:101
+#: app/components/practice/Question.tsx:103
 msgid "Not right"
 msgstr "不正解"
 
@@ -1207,10 +1199,6 @@ msgstr "漢字で書かれた語の読み方を選びます。"
 msgid "Read an essay or explanation and understand key words, causes and reasons."
 msgstr "評論や解説を読み、キーワードや原因・理由を理解します。"
 
-#: app/components/practice/KanjiBox.tsx:114
-msgid "Read as"
-msgstr "読み取り："
-
 #: app/lib/sections.ts:91
 msgid "Read each passage, then choose the best answer to each question from 1, 2, 3 and 4."
 msgstr "次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。"
@@ -1328,7 +1316,7 @@ msgstr "もう一度復習する"
 msgid "Reviewed · Undo"
 msgstr "復習済み · 元に戻す"
 
-#: app/components/practice/Question.tsx:101
+#: app/components/practice/Question.tsx:103
 msgid "Right"
 msgstr "正解"
 
@@ -1740,7 +1728,7 @@ msgstr "元に戻す"
 msgid "Undo"
 msgstr "元に戻す"
 
-#: app/components/practice/KanjiBox.tsx:109
+#: app/components/practice/KanjiBox.tsx:90
 msgid "Undo a stroke, {label}"
 msgstr "一画戻す（{label}）"
 
@@ -1870,7 +1858,7 @@ msgstr "はい、受け直す"
 msgid "You sign in with it."
 msgstr "ログインに使います。"
 
-#: app/components/practice/Question.tsx:105
+#: app/components/practice/Question.tsx:107
 msgid "You typed"
 msgstr "入力"
 

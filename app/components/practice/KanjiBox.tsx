@@ -1,30 +1,23 @@
 import { useLingui } from "@lingui/react/macro";
 import { Eraser, Undo2 } from "lucide-react";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent } from "react";
 import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
-import { firstGuess, type Stroke } from "./helpers/recognize";
-
-/** How long after the last stroke a box counts as finished and is read. */
-const SETTLE_MS = 600;
+import type { Stroke } from "./helpers/recognize";
 
 /**
  * One kanji to write: a box that records strokes with a finger, a pen or a mouse (pointer events, so the page doesn't
- * scroll under the finger), with Undo stroke and Clear under it. Once writing stops for a moment it shows what it read,
- * so a misread can be written again before checking.
+ * scroll under the finger), with Undo stroke and Clear under it. It is read only on Check, so writing never waits for it.
  */
 export function KanjiBox({
   strokes,
   onChange,
-  ready,
   disabled,
   label,
 }: {
   strokes: Stroke[];
   /** Takes how the strokes change, so quick strokes each build on the last. */
   onChange: (change: (strokes: Stroke[]) => Stroke[]) => void;
-  /** The recognizer has loaded. */
-  ready: boolean;
   disabled: boolean;
   /** "Kanji 1 of 2", for the box and its buttons. */
   label: string;
@@ -33,7 +26,6 @@ export function KanjiBox({
   const canvas = useRef<HTMLCanvasElement>(null);
   /** The stroke being drawn, and the pointer drawing it; a second finger or a palm is ignored. */
   const drawing = useRef<{ pointer: number; stroke: Stroke } | null>(null);
-  const [settled, setSettled] = useState(true);
 
   useEffect(() => {
     const box = canvas.current;
@@ -50,12 +42,6 @@ export function KanjiBox({
     return () => observer.disconnect();
   }, [strokes]);
 
-  useEffect(() => {
-    setSettled(false);
-    const timer = setTimeout(() => setSettled(true), SETTLE_MS);
-    return () => clearTimeout(timer);
-  }, [strokes]);
-
   const point = (event: PointerEvent<HTMLCanvasElement>): [number, number] => {
     const rect = event.currentTarget.getBoundingClientRect();
     return [event.clientX - rect.left, event.clientY - rect.top];
@@ -65,7 +51,6 @@ export function KanjiBox({
     if (disabled || drawing.current) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     drawing.current = { pointer: event.pointerId, stroke: [point(event)] };
-    setSettled(false);
   };
 
   const move = (event: PointerEvent<HTMLCanvasElement>) => {
@@ -81,13 +66,9 @@ export function KanjiBox({
     const { stroke } = drawing.current;
     drawing.current = null;
     // A cancelled touch (the system took it) is no stroke.
-    if (event.type === "pointercancel") {
-      draw(event.currentTarget, strokes);
-      setSettled(true);
-    } else onChange((all) => [...all, stroke]);
+    if (event.type === "pointercancel") draw(event.currentTarget, strokes);
+    else onChange((all) => [...all, stroke]);
   };
-
-  const guess = settled && ready ? firstGuess(strokes) : "";
 
   return (
     <div className="flex flex-col items-center gap-1.5">
@@ -109,11 +90,6 @@ export function KanjiBox({
         <Button type="button" variant="ghost" size="icon" disabled={disabled || strokes.length === 0} onClick={() => onChange((all) => all.slice(0, -1))} aria-label={t`Undo a stroke, ${label}`}>
           <Undo2 aria-hidden="true" />
         </Button>
-        {/* What it read, said again by a screen reader each time it changes. */}
-        <span aria-live="polite" lang="ja" className="font-jp text-xl font-semibold">
-          {guess && <span className="sr-only">{t`Read as`} </span>}
-          {guess}
-        </span>
         <Button type="button" variant="ghost" size="icon" disabled={disabled || strokes.length === 0} onClick={() => onChange(() => [])} aria-label={t`Clear, ${label}`}>
           <Eraser aria-hidden="true" />
         </Button>

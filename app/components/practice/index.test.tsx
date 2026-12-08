@@ -1,11 +1,13 @@
-import { screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
+// KanjiVG's strokes (https://kanjivg.tagaini.net/, by Ulrich Apel, CC BY-SA 3.0).
+import kanjivg from "#mocks/kanjivg-strokes.json";
 import { buildChapterWord, buildHeadword, buildKanjiChapter, buildLesson } from "#mocks/factories/kanji";
 import { buildPracticeView } from "#mocks/factories/views";
 import { recordingAction } from "#tests/helpers/actions";
 import { renderRoute } from "#tests/helpers/render";
+import { stubRecognizer } from "#tests/helpers/worker";
 import { toPractice } from "~/lib/kanji-views.server";
 import type { PracticeDirection } from "~/lib/views";
 import { Practice } from ".";
@@ -64,16 +66,13 @@ describe("Practice", () => {
     await waitFor(() => expect(requests).toEqual([{ method: "POST", path: "/kanji/N2/1/practice", body: { missed: [INVITE_ID] } }]));
   });
 
-  it("counts a wrong answer as right when asked, and a Don't know as missed", async () => {
+  it("counts a Don't know as missed", async () => {
     const requests = renderTest("read");
 
-    await answer("しょうだいじょう");
-    await userEvent.click(screen.getByRole("button", { name: "Count it as right" }));
-    expect(screen.getByRole("status")).toHaveTextContent("Counted as right");
+    await answer("ショウタイジョウ");
     await userEvent.click(screen.getByRole("button", { name: "Next" }));
     await userEvent.click(await screen.findByRole("button", { name: "Don't know" }));
     expect(screen.getByRole("status")).toHaveTextContent("Missed");
-    expect(screen.queryByRole("button", { name: "Count it as right" })).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Next" }));
 
     expect(await screen.findByText("1 / 2 right")).toBeInTheDocument();
@@ -81,7 +80,7 @@ describe("Practice", () => {
   });
 
   it("gives 書き a box per kanji with the kana printed between them, and checks only once every box is written", async () => {
-    vi.stubGlobal("fetch", async () => new Response(readFileSync("app/lib/kanji-model/model.bin")));
+    stubRecognizer();
     renderTest("write");
 
     expect(await screen.findByText("しょうたいじょう")).toBeInTheDocument();
@@ -94,6 +93,28 @@ describe("Practice", () => {
     expect(await screen.findByText("まねく")).toBeInTheDocument();
     expect(screen.getAllByRole("img", { name: /^Kanji \d of 1$/ })).toHaveLength(1);
     expect(screen.getByText("く")).toBeInTheDocument();
+  });
+
+  it("reads the boxes when Check is pressed, and nothing before", async () => {
+    stubRecognizer();
+    renderTest("write");
+    await userEvent.click(await screen.findByRole("button", { name: "Don't know" }));
+    await userEvent.click(screen.getByRole("button", { name: "Next" }));
+
+    const box = await screen.findByRole("img", { name: "Kanji 1 of 1" });
+    box.setPointerCapture = vi.fn();
+    for (const [first, ...rest] of kanjivg["招"] as [number, number][][]) {
+      fireEvent.pointerDown(box, { pointerId: 1, buttons: 1, clientX: first![0], clientY: first![1] });
+      for (const [x, y] of rest) fireEvent.pointerMove(box, { pointerId: 1, buttons: 1, clientX: x, clientY: y });
+      fireEvent.pointerUp(box, { pointerId: 1, buttons: 0 });
+    }
+    expect(screen.queryByText("招")).toBeNull();
+
+    const check = screen.getByRole("button", { name: "Check" });
+    await waitFor(() => expect(check).toBeEnabled());
+    await userEvent.click(check);
+    expect(await screen.findByRole("status")).toHaveTextContent("It read 招く");
+    expect(screen.getByRole("status")).not.toHaveTextContent("Not right");
   });
 
   it("starts a test on the kanji picked, by page or one by one, in the direction picked", async () => {

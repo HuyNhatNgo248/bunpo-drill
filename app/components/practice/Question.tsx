@@ -16,8 +16,8 @@ export type Answered = { question: PracticeQuestion; given: string; right: boole
 
 /**
  * One question: the word's sentence, the word underlined, then a box per kanji to write it (書き) or a field to type its
- * reading (読み). Check shows what was read or typed, ✓ or ✗, the answer, its meaning and the sentence in English; on ✗,
- * "Count it as right" covers a misread. Don't know counts it missed and shows the answer. Next goes on.
+ * reading (読み). Check shows what was read or typed, ✓ or ✗, the answer, its meaning and the sentence in English.
+ * Don't know counts it missed and shows the answer. Next goes on.
  */
 export function Question({
   question,
@@ -35,23 +35,26 @@ export function Question({
   const write = direction === "write";
   const [typed, setTyped] = useState("");
   const [strokes, setStrokes] = useState<Stroke[][]>(() => question.boxes.filter((part) => part.box).map(() => []));
-  const [checked, setChecked] = useState<{ given: string; right: boolean; counted: boolean } | null>(null);
+  const [checked, setChecked] = useState<{ given: string; right: boolean } | null>(null);
+  // 書き: the boxes are being read (in the recognizer's worker, a moment on a phone).
+  const [checking, setChecking] = useState(false);
   const blank = write ? !ready || strokes.some((box) => box.length === 0) : normalizeReading(typed) === "";
-  const right = checked !== null && (checked.right || checked.counted);
+  const right = checked?.right ?? false;
   // Each box's place among the boxes, by its place in the word.
   const boxIndex = question.boxes.map((_, i) => question.boxes.slice(0, i).filter((part) => part.box).length);
   const boxCount = strokes.length;
 
-  const check = () => {
-    const given = write ? readAs(question.boxes, strokes.map(firstGuess)) : typed.trim();
-    setChecked({ given, right: write ? given === question.answers[0] : isRightReading(typed, question.answers), counted: false });
+  const check = async () => {
+    setChecking(true);
+    const given = write ? readAs(question.boxes, await Promise.all(strokes.map(firstGuess))) : typed.trim();
+    setChecked({ given, right: write ? given === question.answers[0] : isRightReading(typed, question.answers) });
   };
 
   // Enter checks the answer, then goes on.
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (checked) onNext({ question, given: checked.given, right });
-    else if (!blank) check();
+    else if (!blank && !checking) void check();
   };
 
   return (
@@ -76,7 +79,6 @@ export function Question({
                   key={i}
                   strokes={strokes[box]!}
                   onChange={(change) => setStrokes((all) => all.map((each, j) => (j === box ? change(each) : each)))}
-                  ready={ready}
                   disabled={checked !== null}
                   label={t`Kanji ${box + 1} of ${boxCount}`}
                 />
@@ -98,7 +100,7 @@ export function Question({
           <Card role="status" className={cn("flex flex-col gap-2 p-4 md:p-6", right ? "border-success-border bg-success-soft" : "border-primary-border bg-primary-soft")}>
             <p className={cn("flex items-center gap-1.5 font-semibold", right ? "text-success" : "text-primary-soft-foreground")}>
               {right ? <Check aria-hidden="true" className="size-5" /> : <X aria-hidden="true" className="size-5" />}
-              {checked.counted ? <Trans>Counted as right</Trans> : right ? <Trans>Right</Trans> : checked.given ? <Trans>Not right</Trans> : <Trans>Missed</Trans>}
+              {right ? <Trans>Right</Trans> : checked.given ? <Trans>Not right</Trans> : <Trans>Missed</Trans>}
             </p>
             {checked.given && (
               <p className="text-body-sm">
@@ -123,11 +125,6 @@ export function Question({
             <p className="text-body-sm text-subtle-foreground">{question.translation}</p>
           </Card>
           <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end">
-            {!right && checked.given && (
-              <Button type="button" variant="outline" onClick={() => setChecked({ ...checked, counted: true })}>
-                <Trans>Count it as right</Trans>
-              </Button>
-            )}
             <Button type="submit" autoFocus className="font-semibold md:px-6">
               <Trans>Next</Trans>
             </Button>
@@ -135,10 +132,10 @@ export function Question({
         </>
       ) : (
         <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end">
-          <Button type="button" variant="outline" onClick={() => setChecked({ given: "", right: false, counted: false })}>
+          <Button type="button" variant="outline" onClick={() => setChecked({ given: "", right: false })}>
             <Trans>Don't know</Trans>
           </Button>
-          <Button type="submit" disabled={blank} className="font-semibold md:px-6">
+          <Button type="submit" disabled={blank || checking} className="font-semibold md:px-6">
             <Trans>Check</Trans>
           </Button>
         </div>
