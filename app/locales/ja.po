@@ -506,7 +506,7 @@ msgstr "＿＿＿の言葉を漢字で書くとき、最もよいものを1・2�
 msgid "Choose the most natural form for the （　） in a sentence, out of 4."
 msgstr "文の（　）に入る、いちばん自然な形を4つから選びます。"
 
-#: app/components/practice/KanjiBox.tsx:114
+#: app/components/practice/KanjiBox.tsx:117
 msgid "Clear, {label}"
 msgstr "消す（{label}）"
 
@@ -1207,7 +1207,7 @@ msgstr "漢字で書かれた語の読み方を選びます。"
 msgid "Read an essay or explanation and understand key words, causes and reasons."
 msgstr "評論や解説を読み、キーワードや原因・理由を理解します。"
 
-#: app/components/practice/KanjiBox.tsx:111
+#: app/components/practice/KanjiBox.tsx:114
 msgid "Read as"
 msgstr "読み取り："
 
@@ -1740,7 +1740,7 @@ msgstr "元に戻す"
 msgid "Undo"
 msgstr "元に戻す"
 
-#: app/components/practice/KanjiBox.tsx:106
+#: app/components/practice/KanjiBox.tsx:109
 msgid "Undo a stroke, {label}"
 msgstr "一画戻す（{label}）"
 

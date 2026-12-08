@@ -70,6 +70,8 @@ export function KanjiBox({
 
   const move = (event: PointerEvent<HTMLCanvasElement>) => {
     if (drawing.current?.pointer !== event.pointerId) return;
+    // The pen or mouse button is already up but its pointerup never came (let go past the edge): the stroke is over.
+    if (event.buttons === 0) return end(event);
     drawing.current.stroke.push(point(event));
     draw(event.currentTarget, [...strokes, drawing.current.stroke]);
   };
@@ -97,6 +99,7 @@ export function KanjiBox({
         onPointerMove={move}
         onPointerUp={end}
         onPointerCancel={end}
+        onLostPointerCapture={end}
         className={cn(
           "size-28 touch-none rounded-box border-2 border-dashed border-input bg-card text-foreground md:size-36",
           disabled ? "cursor-default" : "cursor-crosshair",

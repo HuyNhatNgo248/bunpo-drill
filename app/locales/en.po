@@ -506,7 +506,7 @@ msgstr "Choose the best way to write the underlined word in kanji from 1, 2, 3 a
 msgid "Choose the most natural form for the （　） in a sentence, out of 4."
 msgstr "Choose the most natural form for the （　） in a sentence, out of 4."
 
-#: app/components/practice/KanjiBox.tsx:114
+#: app/components/practice/KanjiBox.tsx:117
 msgid "Clear, {label}"
 msgstr "Clear, {label}"
 
@@ -1207,7 +1207,7 @@ msgstr "Read a word written in kanji and choose how it is read."
 msgid "Read an essay or explanation and understand key words, causes and reasons."
 msgstr "Read an essay or explanation and understand key words, causes and reasons."
 
-#: app/components/practice/KanjiBox.tsx:111
+#: app/components/practice/KanjiBox.tsx:114
 msgid "Read as"
 msgstr "Read as"
 
@@ -1740,7 +1740,7 @@ msgstr "undo"
 msgid "Undo"
 msgstr "Undo"
 
-#: app/components/practice/KanjiBox.tsx:106
+#: app/components/practice/KanjiBox.tsx:109
 msgid "Undo a stroke, {label}"
 msgstr "Undo a stroke, {label}"
 
