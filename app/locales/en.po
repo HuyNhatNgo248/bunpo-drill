@@ -506,7 +506,7 @@ msgstr "Choose the best way to write the underlined word in kanji from 1, 2, 3 a
 msgid "Choose the most natural form for the （　） in a sentence, out of 4."
 msgstr "Choose the most natural form for the （　） in a sentence, out of 4."
 
-#: app/components/practice/KanjiBox.tsx:116
+#: app/components/practice/KanjiBox.tsx:135
 msgid "Clear, {label}"
 msgstr "Clear, {label}"
 
@@ -631,6 +631,10 @@ msgstr "Enter your account's email address. We'll send a link to choose a new pa
 #: app/components/login/index.tsx:23
 msgid "Enter your username or email address, and your password."
 msgstr "Enter your username or email address, and your password."
+
+#: app/components/practice/KanjiBox.tsx:130
+msgid "Eraser, {label}"
+msgstr "Eraser, {label}"
 
 #: app/components/error-pages/ErrorPage.tsx:27
 msgid "Error {status}"
@@ -1728,7 +1732,7 @@ msgstr "undo"
 msgid "Undo"
 msgstr "Undo"
 
-#: app/components/practice/KanjiBox.tsx:113
+#: app/components/practice/KanjiBox.tsx:120
 msgid "Undo a stroke, {label}"
 msgstr "Undo a stroke, {label}"
 

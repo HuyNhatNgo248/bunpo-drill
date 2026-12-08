@@ -506,9 +506,9 @@ msgstr "＿＿＿の言葉を漢字で書くとき、最もよいものを1・2�
 msgid "Choose the most natural form for the （　） in a sentence, out of 4."
 msgstr "文の（　）に入る、いちばん自然な形を4つから選びます。"
 
-#: app/components/practice/KanjiBox.tsx:116
+#: app/components/practice/KanjiBox.tsx:135
 msgid "Clear, {label}"
-msgstr "消す（{label}）"
+msgstr "全部消す（{label}）"
 
 #: app/components/ui/sheet.tsx:79
 msgid "Close"
@@ -631,6 +631,10 @@ msgstr "アカウントのメールアドレスを入力してください。新
 #: app/components/login/index.tsx:23
 msgid "Enter your username or email address, and your password."
 msgstr "ユーザー名またはメールアドレスと、パスワードを入力してください。"
+
+#: app/components/practice/KanjiBox.tsx:130
+msgid "Eraser, {label}"
+msgstr "消しゴム（{label}）"
 
 #: app/components/error-pages/ErrorPage.tsx:27
 msgid "Error {status}"
@@ -1728,7 +1732,7 @@ msgstr "元に戻す"
 msgid "Undo"
 msgstr "元に戻す"
 
-#: app/components/practice/KanjiBox.tsx:113
+#: app/components/practice/KanjiBox.tsx:120
 msgid "Undo a stroke, {label}"
 msgstr "一画戻す（{label}）"
 
