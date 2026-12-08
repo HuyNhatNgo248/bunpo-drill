@@ -1,6 +1,6 @@
 import { toQuizView, toResultsView, toSubmission } from "~/lib/grading.server";
-import { toFlashcards } from "~/lib/kanji-views.server";
-import type { ChapterSummary, FlashCard, FlashcardsView, QuizView, ResultsView, ReviewChip, TestSummary } from "~/lib/views";
+import { toFlashcards, toPractice } from "~/lib/kanji-views.server";
+import type { ChapterSummary, FlashCard, FlashcardsView, PracticeView, QuizView, ResultsView, ReviewChip, TestSummary } from "~/lib/views";
 import { buildKanjiChapter, buildKanjiTestPayload, WORD_ID } from "./kanji";
 import { GRAMMAR_ID } from "./payload";
 import { buildReadingPayload } from "./reading";
@@ -104,4 +104,9 @@ export function buildReadingQuizView(overrides: Partial<QuizView> = {}): QuizVie
 export function buildReadingResultsView(overrides: Partial<ResultsView> = {}): ResultsView {
   const test = buildStoredTest({ payload: buildReadingPayload() });
   return { ...toResultsView(test, toSubmission(test.payload, { q1: 0 }, [133])), ...overrides };
+}
+
+/** The 書き・読み picker of `buildKanjiChapter()`: its one lesson, ギフト, with 招. */
+export function buildPracticeView(overrides: Partial<PracticeView> = {}): PracticeView {
+  return { ...toPractice(buildKanjiChapter(), null), ...overrides };
 }

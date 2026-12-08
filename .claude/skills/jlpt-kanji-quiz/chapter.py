@@ -3,13 +3,16 @@
 
     python3 chapter.py N2 "<notes folder>/第1章.md" > "$TMPDIR/kanji-chapter-N2-1.json"
 
-Words marked ⚠要確認 are left out. Exits 1 on a line it can't parse, so nothing half-built is sent.
+Words marked ⚠要確認 are left out, with their sentences. Every other word needs exactly one sentence,
+`  - 例（word）：…【…】…｜English`. Exits 1 on a line it can't parse, or on a word without its sentence, so nothing
+half-built is sent.
 """
 import json, re, sys
 
 HEAD = re.compile(r"^- \*\*(.)\*\*（(\d+)）([^／]*)／(.*?) — (.*)$")
 OTHER = re.compile(r"^- \*\*(.)\*\* ([^／]*)／(.*)$")
 WORD = re.compile(r"(△?)([^、（]+)（([^｜）]+)｜([^）]*)）")
+EXAMPLE = re.compile(r"^  - 例（([^）]+)）：(.*)$")
 
 
 def readings(s):
@@ -24,6 +27,7 @@ def parse(level, text):
     out = {"version": 1, "level": level, "chapter": chapter, "title": title or f"第{chapter}{unit}", "lessons": [], "otherKanji": []}
     lesson = kanji = None
     other = False
+    heads = []  # (line, headword, its ⚠ words) for the check at the end
     for n, line in enumerate(text.splitlines(), 1):
         if line.startswith("## "):
             other = line.strip() == "## 他の漢字"
@@ -33,9 +37,20 @@ def parse(level, text):
                     sys.exit(f"chapter.py: line {n}: lesson heading without （p.N）: {line}")
                 lesson = {"title": h[1].strip(), "page": int(h[2]), "kanji": []}
                 out["lessons"].append(lesson)
-        elif line.startswith("  - 例："):
-            sentence, _, meaning = line[len("  - 例："):].partition("｜")
-            kanji.setdefault("examples", []).append({"sentence": sentence.strip(), "meaning": meaning.strip()})
+        elif line.startswith("  - 例"):
+            e = EXAMPLE.match(line)
+            # The English follows the ｜ after the last 】: a 【来た｜きた】 holds a ｜ of its own.
+            cut = e[2].find("｜", e[2].rfind("】") + 1) if e and "】" in e[2] else -1
+            if kanji is None or cut < 0:
+                sys.exit(f"chapter.py: line {n}: write a sentence as '  - 例（word）：…【…】…｜English': {line}")
+            word, rest = e[1].strip(), e[2]
+            if word in heads[-1][2]:
+                continue
+            if word not in [w["word"] for w in kanji["words"]]:
+                sys.exit(f"chapter.py: line {n}: 例（{word}） is not one of {kanji['char']}'s words: {line}")
+            if word in [x["word"] for x in kanji["examples"]]:
+                sys.exit(f"chapter.py: line {n}: {word} has a sentence already: {line}")
+            kanji["examples"].append({"word": word, "sentence": rest[:cut].strip(), "meaning": rest[cut + 1 :].strip()})
         elif line.startswith("- **"):
             if other:
                 o = OTHER.match(line)
@@ -49,16 +64,30 @@ def parse(level, text):
             found = WORD.findall(h[5])
             if len(found) != h[5].count("｜"):  # a word the regex skipped would vanish from the cards
                 sys.exit(f"chapter.py: line {n}: read {len(found)} of {h[5].count('｜')} words: {line}")
-            words = []
+            words, unsure = [], set()
             for rare, word, reading, meaning in found:
                 if "⚠" in word + reading + meaning:
+                    unsure.add(word.replace("⚠要確認", "").strip())
                     continue
-                w = {"word": word.strip(), "reading": reading.split("／")[0].strip(), "meaning": meaning.strip()}
+                first, *others = [r.strip() for r in reading.split("／")]
+                w = {"word": word.strip(), "reading": first}
+                if others:
+                    w["otherReadings"] = others
+                w["meaning"] = meaning.strip()
                 if rare:
                     w["rare"] = True
                 words.append(w)
-            kanji = {"char": h[1], "strokes": int(h[2]), "kun": readings(h[3]), "on": readings(h[4]), "words": words}
+            kanji = {"char": h[1], "strokes": int(h[2]), "kun": readings(h[3]), "on": readings(h[4]), "words": words, "examples": []}
             lesson["kanji"].append(kanji)
+            heads.append((n, kanji, unsure))
+    missing = [
+        f"line {n}: no 例（{w['word']}）： sentence"
+        for n, k, _ in heads
+        for w in k["words"]
+        if w["word"] not in [x["word"] for x in k["examples"]]
+    ]
+    if missing:
+        sys.exit("chapter.py: every word needs one sentence:\n" + "\n".join(missing))
     return out
 
 

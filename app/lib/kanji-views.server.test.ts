@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { buildChapterWord, buildHeadword, buildKanjiChapter, buildLesson, WORD_ID } from "#mocks/factories/kanji";
-import { chapterWords, SESSION_SIZE, toFlashcards, toKanjiHome } from "./kanji-views.server";
+import { buildChapterWord, buildExample, buildHeadword, buildKanjiChapter, buildLesson, WORD_ID } from "#mocks/factories/kanji";
+import { chapterWords, SESSION_SIZE, toFlashcards, toKanjiHome, toPractice } from "./kanji-views.server";
 
-/** 招 with 招待状 and 招く and a sentence, then 待 with 待合室: two lessons, in the book's order. */
+/** 招 with 招待状 and 招く, then 待 with 待合室: two lessons, in the book's order, each word with its sentence. */
 const CHAPTER = buildKanjiChapter({
   lessons: [
     buildLesson({
       kanji: [
         buildHeadword({
           words: [buildChapterWord(), buildChapterWord({ word: "招く", reading: "まねく", meaning: "to invite" })],
-          examples: [{ sentence: "友人を食事に【招いた】。", meaning: "I invited a friend to dinner." }],
+          examples: [buildExample(), { word: "招く", sentence: "友人を食事に【招いた】。", meaning: "I invited a friend to dinner." }],
         }),
       ],
     }),
@@ -57,10 +57,18 @@ describe("toFlashcards", () => {
       ],
       headword: "待",
       related: [],
-      examples: [],
+      examples: [{ sentence: { before: "友人に結婚式の", word: "待合室", after: "を送った。" }, meaning: "A sentence with 待合室." }],
     });
     expect(view.cards[0]?.related).toEqual([{ word: "招待状", reading: "しょうたいじょう" }]);
-    expect(view.cards[0]?.examples).toEqual([{ sentence: { before: "友人を食事に", word: "招いた", after: "。" }, meaning: "I invited a friend to dinner." }]);
+  });
+
+  it("shows a card's own sentence first, then its kanji's other words', three at most", () => {
+    const words = ["招く", "招待", "招集", "手招き"].map((word) => buildChapterWord({ word, reading: "まねく" }));
+    const many = buildKanjiChapter({ lessons: [buildLesson({ kanji: [buildHeadword({ words })] })], otherKanji: [{ char: "待", kun: [], on: [] }, { char: "集", kun: [], on: [] }, { char: "手", kun: [], on: [] }] });
+
+    const card = toFlashcards(many, new Set(), undefined, ["n2-c1-招集"]).cards[0]!;
+
+    expect(card.examples.map(({ sentence }) => sentence.word)).toEqual(["招集", "招く", "招待"]);
   });
 
   it("gives only the words asked for, a quiz's misses, learned or not", () => {
@@ -106,6 +114,74 @@ describe("toFlashcards", () => {
       id: "20261031-aaaaaa",
       result: null,
     });
+  });
+});
+
+describe("toPractice", () => {
+  /** 贈 with 贈る and 寄贈 (read きぞう or きそう), and 届 with 届ける, each in its sentence. */
+  const GIFTS = buildKanjiChapter({
+    lessons: [
+      buildLesson({
+        kanji: [
+          buildHeadword({
+            char: "贈",
+            words: [buildChapterWord({ word: "贈る", reading: "おくる", meaning: "to give" }), buildChapterWord({ word: "寄贈", reading: "きぞう", otherReadings: ["きそう"], meaning: "donation" })],
+            examples: [
+              { word: "贈る", sentence: "ペアのグラスを【贈った】。", meaning: "I gave a pair of glasses." },
+              { word: "寄贈", sentence: "本を図書館に【寄贈】した。", meaning: "I donated books to the library." },
+            ],
+          }),
+        ],
+      }),
+      buildLesson({ title: "配達", page: 21, kanji: [buildHeadword({ char: "届", words: [buildChapterWord({ word: "届ける", reading: "とどける", meaning: "to deliver" })] })] }),
+    ],
+    otherKanji: [{ char: "寄", kun: ["よ-る"], on: ["キ"] }],
+  });
+
+  it("gives the picker the chapter's lessons and kanji, each with how many words it has", () => {
+    expect(toPractice(GIFTS, null)).toEqual({
+      level: "N2",
+      chapter: 1,
+      title: "生活-1",
+      lessons: [
+        { title: "ギフト", page: 20, kanji: [{ char: "贈", words: 2 }] },
+        { title: "配達", page: 21, kanji: [{ char: "届", words: 1 }] },
+      ],
+      size: SESSION_SIZE,
+      test: null,
+    });
+  });
+
+  it("asks 書き on each word of the kanji picked, in its sentence in hiragana, the answer as the sentence writes it", () => {
+    const { test } = toPractice(GIFTS, { direction: "write", kanji: ["贈"], wordIds: [] });
+
+    expect(test?.direction).toBe("write");
+    expect(test?.questions.find((question) => question.word === "贈る")).toEqual({
+      wordId: "n2-c1-贈る",
+      word: "贈る",
+      reading: "おくる",
+      meaning: "to give",
+      sentence: { before: "ペアのグラスを", word: "おくった", after: "。" },
+      translation: "I gave a pair of glasses.",
+      answers: ["贈った"],
+      boxes: [
+        { text: "贈", box: true },
+        { text: "った", box: false },
+      ],
+    });
+    expect(test?.questions.map((question) => question.word).sort()).toEqual(["寄贈", "贈る"]);
+  });
+
+  it("asks 読み in the sentence as written, any of the word's readings counting", () => {
+    const question = toPractice(GIFTS, { direction: "read", kanji: ["贈"], wordIds: [] }).test?.questions.find(({ word }) => word === "寄贈");
+
+    expect(question).toMatchObject({ sentence: { before: "本を図書館に", word: "寄贈", after: "した。" }, answers: ["きぞう", "きそう"] });
+  });
+
+  it("asks only the words of a round's misses, whatever their kanji", () => {
+    const { test } = toPractice(GIFTS, { direction: "read", kanji: [], wordIds: ["n2-c1-届ける"] });
+
+    expect(test?.questions.map((question) => [question.word, question.answers])).toEqual([["届ける", ["とどける"]]]);
   });
 });
 

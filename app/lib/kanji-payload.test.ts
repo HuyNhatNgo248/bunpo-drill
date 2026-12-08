@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
   buildChapterWord,
+  buildExample,
   buildHeadword,
   buildKanjiChapter,
   buildKanjiReadingQuestion,
@@ -12,7 +13,7 @@ import {
   buildWritingSection,
   WORD_ID,
 } from "#mocks/factories/kanji";
-import { kanjiChapterSchema, kanjiTestPayloadSchema, splitTarget, wordId } from "./kanji-payload";
+import { boxesOf, hiraganaOf, kanjiChapterSchema, kanjiTestPayloadSchema, splitTarget, wordId } from "./kanji-payload";
 
 /** The paths and messages a schema reports, or a failure when it accepts the input. */
 function issuesOf(schema: z.ZodType, input: unknown) {
@@ -44,7 +45,7 @@ describe("kanjiChapterSchema", () => {
     });
 
     it("reports a word that is in the chapter twice", () => {
-      const twice = buildHeadword({ words: [buildChapterWord(), buildChapterWord()] });
+      const twice = buildHeadword({ words: [buildChapterWord(), buildChapterWord()], examples: [buildExample()] });
 
       expect(issuesOf(kanjiChapterSchema, buildKanjiChapter({ lessons: [buildLesson({ kanji: [twice] })] }))).toEqual([
         { path: "lessons.0.kanji.0.words.1.word", message: '"招待状" is in the chapter twice.' },
@@ -60,29 +61,91 @@ describe("kanjiChapterSchema", () => {
     });
 
     it("does not ask for readings of the repeat mark 々", () => {
-      const doudou = buildHeadword({ char: "堂", words: [buildChapterWord({ word: "堂々", reading: "どうどう" })], examples: [] });
+      const doudou = buildHeadword({ char: "堂", words: [buildChapterWord({ word: "堂々", reading: "どうどう" })] });
       const chapter = buildKanjiChapter({ lessons: [buildLesson({ kanji: [doudou] })], otherKanji: [] });
 
       expect(kanjiChapterSchema.parse(chapter)).toEqual(chapter);
     });
   });
 
-  describe("rule 3: the example sentences", () => {
-    /** The chapter with its one kanji, 招, given `sentences`. */
-    const withExamples = (...sentences: string[]) =>
-      buildKanjiChapter({ lessons: [buildLesson({ kanji: [buildHeadword({ examples: sentences.map((sentence) => ({ sentence, meaning: "…" })) })] })] });
+  describe("rule 3: a sentence for every word", () => {
+    /** The chapter with 招's words 招待状 and 招く, given `examples`. */
+    const withExamples = (...examples: { word: string; sentence: string }[]) =>
+      buildKanjiChapter({
+        lessons: [
+          buildLesson({
+            kanji: [
+              buildHeadword({
+                words: [buildChapterWord(), buildChapterWord({ word: "招く", reading: "まねく" })],
+                examples: examples.map((example) => ({ ...example, meaning: "…" })),
+              }),
+            ],
+          }),
+        ],
+      });
 
-    it("accepts sentences with one 【】 around a word with the kanji, conjugated or not", () => {
-      const chapter = withExamples("友人を食事に【招いた】。", "【招待状】が届いた。");
+    it("accepts one sentence per word, its 【】 conjugated, or with its own reading", () => {
+      const chapter = withExamples({ word: "招待状", sentence: "【招待状】が届いた。" }, { word: "招く", sentence: "友人を食事に【招いた｜まねいた】。" });
 
       expect(kanjiChapterSchema.parse(chapter)).toEqual(chapter);
     });
 
-    it("reports a sentence without 【】, with two, or around a word without the kanji", () => {
-      expect(issuesOf(kanjiChapterSchema, withExamples("招待状が届いた。", "【招待状】と【招く】", "【手紙】が届いた。"))).toEqual(
-        [0, 1, 2].map((e) => ({ path: `lessons.0.kanji.0.examples.${e}.sentence`, message: "The sentence must contain one 【…】 around a word with 招." })),
+    it("reports a word without a sentence, a word with two, and a sentence for a word the kanji doesn't list", () => {
+      const chapter = withExamples(
+        { word: "招待状", sentence: "【招待状】が届いた。" },
+        { word: "招待状", sentence: "【招待状】を送った。" },
+        { word: "招待", sentence: "【招待】された。" },
       );
+
+      expect(issuesOf(kanjiChapterSchema, chapter)).toEqual([
+        { path: "lessons.0.kanji.0.examples.1.word", message: '"招待状" has two sentences.' },
+        { path: "lessons.0.kanji.0.examples.2.word", message: '"招待" is not one of 招\'s words.' },
+        { path: "lessons.0.kanji.0.words.1.word", message: '"招く" has no example sentence.' },
+      ]);
     });
+
+    it("reports a sentence without one 【】 that starts with the word up to its last kanji", () => {
+      const message = "The sentence must contain one 【…】 around 招く, starting with 招 (or with its reading after ｜: 【招…｜…】).";
+      for (const sentence of ["友人を招いた。", "【招いた】と【招く】", "【手招き】した。", "【招待状】を送った。"]) {
+        expect(issuesOf(kanjiChapterSchema, withExamples({ word: "招待状", sentence: "【招待状】が届いた。" }, { word: "招く", sentence }))).toEqual([
+          { path: "lessons.0.kanji.0.examples.1.sentence", message },
+        ]);
+      }
+    });
+  });
+});
+
+describe("hiraganaOf", () => {
+  it("reads the 【】 part as the word's reading says, the conjugation as written", () => {
+    // The table in docs/kanji-writing-test.md.
+    expect(
+      [
+        ["贈る", "おくる", "贈った"],
+        ["届ける", "とどける", "届けて"],
+        ["気を配る", "きをくばる", "気を配って"],
+        ["盛ん", "さかん", "盛んな"],
+        ["転職中", "てんしょくちゅう", "転職中"],
+        ["引っ越し", "ひっこし", "引っ越し"],
+        ["カツ丼", "かつどん", "カツ丼"],
+        ["堂々", "どうどう", "堂々と"],
+      ].map(([word, reading, target]) => hiraganaOf(word!, reading!, target!)),
+    ).toEqual(["おくった", "とどけて", "きをくばって", "さかんな", "てんしょくちゅう", "ひっこし", "かつどん", "どうどうと"]);
+  });
+
+  it("takes a reading the sentence gives, where the conjugation changes the kanji's (来る → 来た)", () => {
+    expect(hiraganaOf("来る", "くる", "来た｜きた")).toBe("きた");
+  });
+
+  it("gives null when the part doesn't start with the word, or a kanji would be left", () => {
+    expect([hiraganaOf("贈る", "おくる", "送った"), hiraganaOf("招待", "しょうたい", "招待状")]).toEqual([null, null]);
+  });
+});
+
+describe("boxesOf", () => {
+  it("makes each kanji a box and prints the kana, 々 included", () => {
+    const parts = (written: string) => boxesOf(written).map(({ text, box }) => (box ? `[${text}]` : text)).join("");
+
+    expect(["贈った", "気を配って", "引っ越し", "転職中", "堂々と"].map(parts)).toEqual(["[贈]った", "[気]を[配]って", "[引]っ[越]し", "[転][職][中]", "[堂]々と"]);
   });
 });
 

@@ -6,31 +6,14 @@ import { Flashcards } from "~/components/flashcards";
 import { requireUserId } from "~/lib/auth.server";
 import { chapterNotFound } from "~/lib/errors";
 import { localeFromMatches, translate } from "~/lib/i18n";
-import { getChapter, latestKanjiTests, learnedIds, markLearned, markUnlearned } from "~/lib/kanji.server";
+import { chapterOf, latestKanjiTests, learnedIds, levelOf, markLearned, markUnlearned } from "~/lib/kanji.server";
 import { chapterWords, toFlashcards } from "~/lib/kanji-views.server";
 import { cardsOf } from "~/lib/links";
 import { chapterTitle } from "~/lib/sections";
-import { LEVELS } from "~/lib/payload";
 
 export function meta({ matches, loaderData }: Route.MetaArgs) {
   const name = translate(localeFromMatches(matches), msg`Flashcards`);
   return [{ title: loaderData ? `${chapterTitle(loaderData.cards.lesson?.title ?? loaderData.cards.title)} · ${name} · 文法ドリル` : `${name} · 文法ドリル` }];
-}
-
-/** The level of /kanji/:level/…, or a 404. */
-function levelOf(params: { level: string }) {
-  const level = LEVELS.find((candidate) => candidate === params.level);
-  if (!level) throw chapterNotFound();
-  return level;
-}
-
-/** The chapter of /kanji/:level/:chapter/cards, or a 404 when its words haven't been sent. */
-async function chapterOf(params: { level: string; chapter: string }) {
-  const level = levelOf(params);
-  const number = Number(params.chapter);
-  const chapter = Number.isInteger(number) ? await getChapter(level, number) : null;
-  if (!chapter) throw chapterNotFound();
-  return chapter;
 }
 
 export async function loader({ request, params }: Route.LoaderArgs) {

@@ -4,7 +4,7 @@ import type { ChapterWord, KanjiChapter, KanjiQuestion, KanjiTestPayload } from 
  * Builders for the kanji formats in app/lib/kanji-payload.ts.
  *
  * `buildKanjiChapter()` is the smallest chapter that the schema accepts: N2 1章 生活-1, one lesson (ギフト, p.20) with one
- * headword, 招, and its one word, 招待状. `buildKanjiTestPayload()` tests that word once in each 問題 (q1 漢字読み,
+ * headword, 招, and its one word, 招待状, with its sentence. `buildKanjiTestPayload()` tests that word once in each 問題 (q1 漢字読み,
  * q2 表記). Each builder takes the fields to replace and fills the rest.
  */
 
@@ -20,8 +20,15 @@ export function buildChapterWord(overrides: Partial<ChapterWord> = {}): ChapterW
   return { word: "招待状", reading: "しょうたいじょう", meaning: "invitation card", ...overrides };
 }
 
+/** The example sentence of `word`, which every word needs: 友人に結婚式の【招待状】を送った。 */
+export function buildExample(word: ChapterWord = buildChapterWord()): Headword["examples"][number] {
+  return { word: word.word, sentence: `友人に結婚式の【${word.word}】を送った。`, meaning: `A sentence with ${word.word}.` };
+}
+
+/** 招 with its words, 招待状 when none are given, and a sentence for each of them. */
 export function buildHeadword(overrides: Partial<Headword> = {}): Headword {
-  return { char: "招", strokes: 8, kun: ["まね-く"], on: ["ショウ"], words: [buildChapterWord()], ...overrides };
+  const words = overrides.words ?? [buildChapterWord()];
+  return { char: "招", strokes: 8, kun: ["まね-く"], on: ["ショウ"], words, examples: words.map((word) => buildExample(word)), ...overrides };
 }
 
 export function buildLesson(overrides: Partial<Lesson> = {}): Lesson {

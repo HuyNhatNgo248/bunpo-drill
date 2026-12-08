@@ -154,6 +154,38 @@ export type FlashcardsView = {
   quiz: ChapterSummary["quiz"];
 };
 
+/** Which way a 書き・読み test goes: write a word's kanji from its reading, or type the reading of its kanji. */
+export type PracticeDirection = "write" | "read";
+
+/** A 書き・読み question: a word in its own sentence, to write or to read. */
+export type PracticeQuestion = {
+  wordId: string;
+  word: string;
+  reading: string;
+  meaning: string;
+  /** The sentence, its word underlined: in hiragana to write it, as written to read it. */
+  sentence: Underlined;
+  /** The sentence in English. */
+  translation: string;
+  /** The underlined part as written (書き), or each of its readings in hiragana, any of which counts (読み). */
+  answers: string[];
+  /** 書き: the written part as boxes, a kanji to write in each, the kana between them printed. */
+  boxes: { text: string; box: boolean }[];
+};
+
+/** A chapter's 書き・読み page: its picker, or a test on the words picked. */
+export type PracticeView = {
+  level: Level;
+  chapter: number;
+  title: string;
+  /** For the picker: the chapter's lessons, each kanji with how many words it has. */
+  lessons: { title: string; page: number; kanji: { char: string; words: number }[] }[];
+  /** How many questions a round has. */
+  size: number;
+  /** null on the picker; the questions in random order. */
+  test: { direction: PracticeDirection; questions: PracticeQuestion[] } | null;
+};
+
 /** The kanji page of one level: its chapters. */
 export type KanjiHomeView = {
   level: JlptLevel;

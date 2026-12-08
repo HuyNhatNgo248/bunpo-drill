@@ -98,7 +98,18 @@
                         "type": "string",
                         "maxLength": 40,
                         "pattern": "^[^\\p{Script=Han}]+$",
-                        "description": "Its reading in hiragana: \"ぞうとうひん\"."
+                        "description": "Its reading in hiragana: \"ぞうとうひん\". Of two readings, the first: \"きぞう\"."
+                      },
+                      "otherReadings": {
+                        "description": "Its other readings, when the book gives more than one: [\"きそう\"].",
+                        "minItems": 1,
+                        "maxItems": 3,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 40,
+                          "pattern": "^[^\\p{Script=Han}]+$"
+                        }
                       },
                       "meaning": {
                         "type": "string",
@@ -121,17 +132,23 @@
                   "description": "Its example words, in the book's order. Each one contains the kanji."
                 },
                 "examples": {
-                  "description": "Sentences the flashcards show with the kanji's words: 3, each new (not the book's), each on a different word.",
-                  "maxItems": 5,
+                  "minItems": 1,
+                  "maxItems": 12,
                   "type": "array",
                   "items": {
                     "type": "object",
                     "properties": {
+                      "word": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20,
+                        "description": "The word of `words` the sentence is for: \"贈る\"."
+                      },
                       "sentence": {
                         "type": "string",
                         "minLength": 1,
                         "maxLength": 80,
-                        "description": "A natural sentence with one of the kanji's words in 【 】, exactly once; a verb may be conjugated: \"友人の結婚祝いに、グラスを【贈った】。\"."
+                        "description": "A natural sentence with the word in 【 】, exactly once, conjugated as the sentence needs: \"友人の結婚祝いに、グラスを【贈った】。\". When the conjugation changes the kanji's reading (来る → 来た), the reading follows a ｜: 【来た｜きた】."
                       },
                       "meaning": {
                         "type": "string",
@@ -141,11 +158,13 @@
                       }
                     },
                     "required": [
+                      "word",
                       "sentence",
                       "meaning"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "description": "One sentence for each of its words, each new (not the book's). The flashcards show them, and the writing and reading test asks them."
                 }
               },
               "required": [
@@ -153,7 +172,8 @@
                 "strokes",
                 "kun",
                 "on",
-                "words"
+                "words",
+                "examples"
               ],
               "additionalProperties": false
             }
@@ -215,6 +235,6 @@
   ],
   "additionalProperties": false,
   "title": "漢字マスター chapter",
-  "description": "Body of POST /api/kanji/chapters: the words of one chapter, for its flashcards. Sending a chapter again replaces it.\nRules the server also enforces:\n1. Every word contains its headword, and a word appears once in the chapter.\n2. Every kanji in a word is a headword of the chapter or is listed in otherKanji.\n3. Every example sentence has one 【…】, around a word with its kanji.",
+  "description": "Body of POST /api/kanji/chapters: the words of one chapter, for its flashcards. Sending a chapter again replaces it.\nRules the server also enforces:\n1. Every word contains its headword, and a word appears once in the chapter.\n2. Every kanji in a word is a headword of the chapter or is listed in otherKanji.\n3. Every word of a kanji has exactly one example sentence, and the sentence has one 【…】, which starts with the word up to its last kanji (贈る → 【贈った】).",
   "$id": "https://bunpo-drill.local/schema/kanji-chapter.v1.json"
 }

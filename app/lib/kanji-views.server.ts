@@ -1,21 +1,33 @@
-import { splitTarget, wordId, type ChapterWord, type KanjiChapter } from "./kanji-payload";
+import { boxesOf, hiraganaOf, splitTarget, wordId, type ChapterWord, type KanjiChapter } from "./kanji-payload";
 import type { LatestKanjiTest } from "./kanji.server";
 import type { Level } from "./payload";
-import type { ChapterSummary, FlashCard, FlashcardsView, KanjiHomeView } from "./views";
+import type { ChapterSummary, FlashCard, FlashcardsView, KanjiHomeView, PracticeDirection, PracticeView } from "./views";
 
 /**
  * What the kanji pages show, worked out from a chapter and its learned marks and quizzes, which kanji.server.ts reads.
  * Nothing here touches the database, so the views can be built anywhere, the test factories included.
  */
 
-/** A word of a chapter, with its id and where the book has it: under which kanji, in which lesson. */
-export type BookWord = ChapterWord & { id: string; headword: string; lesson: { title: string; page: number } };
+/** A word of a chapter, with its id, its sentence and where the book has it: under which kanji, in which lesson. */
+export type BookWord = ChapterWord & {
+  id: string;
+  headword: string;
+  lesson: { title: string; page: number };
+  example: KanjiChapter["lessons"][number]["kanji"][number]["examples"][number];
+};
 
 /** Every word of a chapter, in the book's order. */
 export function chapterWords(chapter: KanjiChapter): BookWord[] {
   return chapter.lessons.flatMap(({ title, page, kanji }) =>
-    kanji.flatMap(({ char, words }) =>
-      words.map((word) => ({ ...word, id: wordId(chapter.level, chapter.chapter, word.word), headword: char, lesson: { title, page } })),
+    kanji.flatMap(({ char, words, examples }) =>
+      words.map((word) => ({
+        ...word,
+        id: wordId(chapter.level, chapter.chapter, word.word),
+        headword: char,
+        lesson: { title, page },
+        // The schema gives every word one sentence.
+        example: examples.find((example) => example.word === word.word)!,
+      })),
     ),
   );
 }
@@ -50,7 +62,6 @@ export function toFlashcards(
     ...chapter.otherKanji.map(({ char, kun, on }) => [char, { char, kun, on, strokes: null }] as const),
     ...chapter.lessons.flatMap((lesson) => lesson.kanji.map(({ char, kun, on, strokes }) => [char, { char, kun, on, strokes }] as const)),
   ]);
-  const examples = new Map(chapter.lessons.flatMap((lesson) => lesson.kanji.map(({ char, examples = [] }) => [char, examples] as const)));
   return {
     level: chapter.level,
     chapter: chapter.chapter,
@@ -75,8 +86,49 @@ export function toFlashcards(
       related: all
         .filter((other) => other.headword === word.headword && other.id !== word.id)
         .map(({ word: related, reading }) => ({ word: related, reading })),
-      examples: (examples.get(word.headword) ?? []).map(({ sentence, meaning }) => ({ sentence: splitTarget(sentence), meaning })),
+      // Its own sentence first, then two of its kanji's other words.
+      examples: [word, ...all.filter((other) => other.headword === word.headword && other.id !== word.id)]
+        .slice(0, 3)
+        .map(({ example }) => ({ sentence: splitTarget(example.sentence), meaning: example.meaning })),
     })),
+  };
+}
+
+/**
+ * A chapter's 書き・読み page: without `test`, its picker; with it, a question on each word of the kanji picked, or on each
+ * of `wordIds` (a round's misses), in random order. Each word is asked in its own sentence, as the sentence writes it.
+ */
+export function toPractice(
+  chapter: KanjiChapter,
+  test: { direction: PracticeDirection; kanji: string[]; wordIds: string[] } | null,
+): PracticeView {
+  const words = chapterWords(chapter);
+  const picked = test ? words.filter((word) => test.kanji.includes(word.headword) || test.wordIds.includes(word.id)) : [];
+  return {
+    level: chapter.level,
+    chapter: chapter.chapter,
+    title: chapter.title,
+    lessons: chapter.lessons.map(({ title, page, kanji }) => ({ title, page, kanji: kanji.map(({ char, words }) => ({ char, words: words.length })) })),
+    size: SESSION_SIZE,
+    test: test && {
+      direction: test.direction,
+      questions: shuffled(picked).map((word) => {
+        const { before, word: written, after } = splitTarget(word.example.sentence);
+        const target = word.example.sentence.match(/【([^】]*)】/)![1]!;
+        // The schema checked the main reading; another one may not fit the sentence, and then it isn't asked for.
+        const readings = [word.reading, ...(word.otherReadings ?? [])].flatMap((reading) => hiraganaOf(word.word, reading, target) ?? []);
+        return {
+          wordId: word.id,
+          word: word.word,
+          reading: word.reading,
+          meaning: word.meaning,
+          sentence: { before, word: test.direction === "write" ? readings[0]! : written, after },
+          translation: word.example.meaning,
+          answers: test.direction === "write" ? [written] : [...new Set(readings)],
+          boxes: boxesOf(written),
+        };
+      }),
+    },
   };
 }
 

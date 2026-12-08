@@ -1,6 +1,7 @@
 # 書き・読み: kanji writing and reading test
 
-Status: planned, not built (2026-12-07).
+Status: built (2026-12-08). Not live yet: chapters 1–19 must be filled in and sent again with the deploy (see
+"Send the chapters again"), and it hasn't been tried on the Galaxy.
 
 Goal: test whether I remember a chapter's kanji, both ways, on my Samsung Galaxy (finger or S Pen). It
 works like Skritter, but uses the words and chapters of 漢字マスター.
@@ -113,7 +114,8 @@ start with the word's stem, so a bad sentence fails when it's sent, not during a
 - **Patterns:** ship them as JSON with the coordinates rounded to whole numbers: 0.47 MB gzipped instead of
   2.3 MB, with the same results (see research). Import the file as an asset, so it gets a hashed name and
   `server.ts` serves it with a one-year cache. Load it only on the test page.
-- **Missing kanji:** the patterns cover every headword, but not 妓 (舞妓) or 吾 (吾輩). Add those two
+- **Missing kanji:** the patterns cover every headword, but not 妓 (舞妓) or 吾 (吾輩). Done: both are taken from
+  PR #14 (see `app/lib/kanji-canvas/LICENSE.txt`). Add those two
   patterns (draw them with the project's jTegaki tool, or take them from the KanjiVG patterns in its PR #14),
   or skip those two words in 書き.
 - **Stroke count:** it only considers kanji within 2 fewer to 1 more strokes than I drew. A kanji written
@@ -135,48 +137,48 @@ listed about 2,775 words and had about 1,620 sentences, so about **1,150 words h
 (Counted with a quick script over the notes, so the numbers are close but not exact.)
 A reading on its own can't be a question, because readings repeat (こうか is 効果, 高価, 硬貨…).
 
-- [ ] **Notes format:** one sentence per word, tagged with its word: `  - 例（贈答品）：お中元の【贈答品】には…｜English`.
+- [x] **Notes format:** one sentence per word, tagged with its word: `  - 例（贈答品）：お中元の【贈答品】には…｜English`.
       Change the format in `.claude/skills/jlpt-kanji-quiz-terminal/SKILL.md` (step 3).
-- [ ] **`chapter.py`:** read `例（word）：`, and fail on a word without a sentence or a sentence whose word
+- [x] **`chapter.py`:** read `例（word）：`, and fail on a word without a sentence or a sentence whose word
       isn't listed. Keep every reading of a word, not only the first (`寄贈（きぞう／きそう）`).
-- [ ] **`jlpt-kanji-quiz` skill (step 2):** it needs a sentence for every word. Add a "fill in" step: if a
+- [x] **`jlpt-kanji-quiz` skill (step 2):** it needs a sentence for every word. Add a "fill in" step: if a
       chapter's notes already have `例：` lines, tag the existing ones with their word and write only the
       missing ones. Today the skill leaves a file with `例：` lines alone.
-- [ ] **`app/lib/kanji-payload.ts`:** each example gets a `word`, and each word gets its other readings
+- [x] **`app/lib/kanji-payload.ts`:** each example gets a `word`, and each word gets its other readings
       (`otherReadings`, optional). New rules: every word has exactly one example, and its 【…】 starts with
       the word's stem. Raise `examples` from 5 to 12 (the most words a kanji has). Then `pnpm schema`.
 - [ ] **Send the chapters again:** fill in and send chapters 1–19, one skill run each, and skim the new
       sentences. Ship the schema change and the new chapters together: `toChapter` hides a saved chapter
       that no longer matches the schema, so the old chapters would disappear from the app until they're
       sent again.
-- [ ] **Flashcards:** a card shows its own word's sentence first, not all of the kanji's sentences
-      (`toFlashcards` in `app/lib/kanji-views.server.ts`).
+- [x] **Flashcards:** a card shows its own word's sentence first, not all of the kanji's sentences
+      (`toFlashcards` in `app/lib/kanji-views.server.ts`). It shows its own sentence, then two of its kanji's other words'.
 
 The mock test's rule stays as it is: its questions never reuse the notes' `例：` sentences.
 
 ## App work
 
-- [ ] `app/lib/kanji-payload.ts`: `hiraganaOf(word, reading, target)` (the 【…】 part in hiragana), shared
+- [x] `app/lib/kanji-payload.ts`: `hiraganaOf(word, reading, target)` (the 【…】 part in hiragana), shared
       with the new server rule, plus a test with the table above.
-- [ ] `app/lib/kanji-views.server.ts`: `toPractice(chapter, kanji, direction)` builds the questions: word
+- [x] `app/lib/kanji-views.server.ts`: `toPractice(chapter, kanji, direction)` builds the questions: word
       id, sentence before and after, prompt, accepted answers, meanings. Plus a test.
-- [ ] `app/lib/kanji-payload.ts`: `boxesOf(answer)` splits an answer into kanji boxes and printed kana
+- [x] `app/lib/kanji-payload.ts`: `boxesOf(answer)` splits an answer into kanji boxes and printed kana
       (`気を配って` → 気, を, 配, って), plus a test.
-- [ ] KanjiCanvas: copy `kanji-canvas.js` (without its debug logs) with its MIT license, and its patterns as
+- [x] KanjiCanvas: copy `kanji-canvas.js` (without its debug logs) with its MIT license, and its patterns as
       JSON with whole-number coordinates, plus 妓 and 吾 if those words stay in.
-- [ ] `app/routes/practice.tsx` at `/kanji/:level/:chapter/practice`:
+- [x] `app/routes/practice.tsx` at `/kanji/:level/:chapter/practice`:
   - Without `?kanji=`, it shows the picker. `?kanji=贈,渡,配&dir=write` (or `dir=read`) runs a test, and
     `?words=` retries the misses.
   - The action takes `{ "missed": [wordId…] }` and calls `markUnlearned`.
   - Add it to `app/routes.ts`, and add `practiceOf()` to `app/lib/links.ts`.
-- [ ] `app/components/practice/`: `Picker` (kanji and direction), `KanjiBox` (one KanjiCanvas canvas, undo
+- [x] `app/components/practice/`: `Picker` (kanji and direction), `KanjiBox` (one KanjiCanvas canvas, undo
       stroke, clear), `ReadingField`, `Question`, `RoundDone`. Reuse `UnderlinedSentence`, `ProgressHeader` and the
       card-session pieces where they fit.
-- [ ] `app/components/kanji/chapter-list/`: the 書き・読み button on each chapter.
-- [ ] Translations: `pnpm i18n:extract`, the English and Japanese text in `app/locales/*.po`, then
+- [x] `app/components/kanji/chapter-list/`: the 書き・読み button on each chapter.
+- [x] Translations: `pnpm i18n:extract`, the English and Japanese text in `app/locales/*.po`, then
       `pnpm i18n:check`.
-- [ ] Colors only from the theme tokens in `app/tailwind.css`, no raw palette colors.
-- [ ] Route test in `app/routes/__tests__/`. `pnpm precommit` passes.
+- [x] Colors only from the theme tokens in `app/tailwind.css`, no raw palette colors.
+- [x] Route test in `app/routes/__tests__/`. `pnpm precommit` passes.
 - [ ] Try it on the Galaxy with a finger and with the S Pen: both directions, a whole page, a misread,
       the retry of misses.
 

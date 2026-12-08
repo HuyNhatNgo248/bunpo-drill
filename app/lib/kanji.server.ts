@@ -1,5 +1,6 @@
 import { desc, eq, and, inArray, sql } from "drizzle-orm";
 import { orm } from "./db.server";
+import { chapterNotFound } from "./errors";
 import { kanjiChapterSchema, type KanjiChapter } from "./kanji-payload";
 import { LEVELS, type Level } from "./payload";
 import { kanjiChapters, learnedWords, progress, tests } from "./schema.server";
@@ -25,6 +26,22 @@ export async function getChapter(level: Level, chapter: number): Promise<KanjiCh
     .from(kanjiChapters)
     .where(and(eq(kanjiChapters.level, level), eq(kanjiChapters.chapter, chapter)));
   return row ? toChapter(row.payload) : null;
+}
+
+/** The level of /kanji/:level/…, or a 404. */
+export function levelOf(params: { level: string }): Level {
+  const level = LEVELS.find((candidate) => candidate === params.level);
+  if (!level) throw chapterNotFound();
+  return level;
+}
+
+/** The chapter of /kanji/:level/:chapter/…, or a 404 when its words haven't been sent. */
+export async function chapterOf(params: { level: string; chapter: string }): Promise<KanjiChapter> {
+  const level = levelOf(params);
+  const number = Number(params.chapter);
+  const chapter = Number.isInteger(number) ? await getChapter(level, number) : null;
+  if (!chapter) throw chapterNotFound();
+  return chapter;
 }
 
 /** A level's chapters, first chapter first. */

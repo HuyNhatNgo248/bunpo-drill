@@ -19,6 +19,7 @@ export default [
   route("account", "routes/account.tsx"),
   route("info/:subject", "routes/info.tsx"),
   route("kanji/:level/:chapter/cards", "routes/flashcards.tsx"),
+  route("kanji/:level/:chapter/practice", "routes/practice.tsx"),
   route("tests/:id", "routes/quiz.tsx"),
   route("tests/:id/results", "routes/results.tsx"),
   route("tests/:id/retake", "routes/helpers/retake.ts"),

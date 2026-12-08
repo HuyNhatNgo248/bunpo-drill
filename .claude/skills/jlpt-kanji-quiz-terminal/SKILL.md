@@ -29,9 +29,9 @@ Arguments: $ARGUMENTS
 
 Notes live in `~/Documents/JLPT 🇯🇵/N2/N2 漢字 ノート/` as `第N章.md`, one per chapter.
 
-**If the chapter's notes file exists, read it without its `例：` lines and skip to step 4.**
+**If the chapter's notes file exists, read it without its `例` lines and skip to step 4.**
 Those lines are half the file and the quiz may not reuse them:
-`grep -v '例：' "$HOME/Documents/JLPT 🇯🇵/N2/N2 漢字 ノート/第N章.md"` (one `grep` for all the
+`grep -v '^  - 例' "$HOME/Documents/JLPT 🇯🇵/N2/N2 漢字 ノート/第N章.md"` (one `grep` for all the
 chapters asked for).
 
 Otherwise build it from the book (`~/Documents/JLPT 🇯🇵/N2/N2 漢字マスター.pdf`, a scan
@@ -57,8 +57,8 @@ on readings (katakana) and example words with furigana; △ marks less common wo
 Save the notes in this shape, one section per lesson page, then one section for every
 other kanji that appears in the words. The app's flashcards (`jlpt-kanji-quiz`) read the
 same notes, so every word has a short English meaning after `｜`, every kanji of every
-word has its readings, as a headword or under 他の漢字, and every headword has three `例：`
-sentences, which the flashcards show:
+word has its readings, as a headword or under 他の漢字, and every word has one `例（word）：`
+sentence, which the flashcards show and the app's 書き・読み test asks:
 
 ```markdown
 # 第1章 生活-1（p.20–24）
@@ -66,11 +66,12 @@ sentences, which the flashcards show:
 ## ギフト（p.20）
 
 - **贈**（18）おく-る／ゾウ・ソウ — 贈る（おくる｜to give as a gift）、贈り物（おくりもの｜a present）、贈答品（ぞうとうひん｜gifts, given and received）、△寄贈（きぞう／きそう｜donation）
-  - 例：友人の結婚祝いに、ペアのグラスを【贈った】。｜I gave my friend a pair of glasses as a wedding present.
-  - 例：母の日の【贈り物】に、カーネーションの花束を選んだ。｜For Mother's Day, I chose a bouquet of carnations as a present.
-  - 例：お中元の【贈答品】には、毎年同じお菓子を選んでいる。｜Every year I choose the same sweets as our summer gift.
+  - 例（贈る）：友人の結婚祝いに、ペアのグラスを【贈った】。｜I gave my friend a pair of glasses as a wedding present.
+  - 例（贈り物）：母の日の【贈り物】に、カーネーションの花束を選んだ。｜For Mother's Day, I chose a bouquet of carnations as a present.
+  - 例（贈答品）：お中元の【贈答品】には、毎年同じお菓子を選んでいる。｜Every year I choose the same sweets as our summer gift.
+  - 例（寄贈）：卒業生が、学校の図書館に本を【寄贈】した。｜The graduates donated books to the school library.
 - **渡**（12）わた-る・わた-す／ト — 渡る（わたる｜to cross）、渡す（わたす｜to hand over）、渡り鳥（わたりどり｜migratory bird）、渡航（とこう｜travel abroad）
-  - 例：…
+  - 例（渡る）：…
 
 ## 他の漢字
 
@@ -79,13 +80,19 @@ sentences, which the flashcards show:
 - **鳥** とり／チョウ
 ```
 
-Write the `例：` sentences yourself: a natural N2-level sentence of at most 80 characters with
-one of the kanji's words in 【 】, conjugated as the sentence needs (【贈った】), then its
-English after `｜`. Each of the three uses a different word (a △ word only when the kanji has
-too few), and none copies the book's example phrases.
+Write the `例` sentences yourself, one for every word of the kanji, △ words included, each
+tagged with its word as the word list writes it, without the △: `例（寄贈）：`. Each is a natural
+N2-level sentence of at most 80 characters with its word in 【 】, conjugated as the sentence
+needs (【贈った】), then its English after `｜`. None copies the book's example phrases.
 
-A notes file from before this format (no stroke counts, meanings, 例 or 他の漢字) still works
-here; add the missing parts the next time you read the chapter's pages.
+The 【…】 must start with the word up to its last kanji, written the same way (贈る →
+【贈った】, 引っ越し → 【引っ越しの】, not 【引越し】): the app reads its hiragana from the
+word's reading. Where the conjugation changes the kanji's reading (来る → 来た), give the
+reading after `｜` inside the brackets: `【来た｜きた】`. A word marked `⚠要確認` needs no sentence.
+
+A notes file from before this format (no stroke counts, meanings, 例 or 他の漢字, or three
+untagged `例：` sentences per kanji) still works here; add the missing parts the next time you
+read the chapter's pages.
 
 The furigana is small. Check every reading against what you know; if the scan and your
 knowledge disagree, or you can't read it, mark the word `⚠要確認` and never quiz it.
@@ -101,7 +108,7 @@ Use the trap patterns from `kanji-format.md` (read in step 1; don't read it agai
   4 spellings: the right one plus same-sound or same-shape swaps (2×2 grids for
   compounds, related-meaning kanji with the same okurigana for verbs and adjectives).
 - Write every sentence new. The word comes from the notes; the sentence around it never
-  copies the book's example phrases (not プレゼントを贈る for 贈る) or the notes' `例：`
+  copies the book's example phrases (not プレゼントを贈る for 贈る) or the notes' `例`
   sentences, which the flashcards show: new situation, new collocation where the word
   allows one.
 - Use N2-level words; skip △ words unless the chapter runs short. Spread the questions

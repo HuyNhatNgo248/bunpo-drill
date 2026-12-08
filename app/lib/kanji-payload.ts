@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { answerIndex, choices, LEVELS, questionId, type Level } from "./payload";
+import { toHiragana } from "./utils";
 
 /**
  * The kanji formats, version 1, which Claude POSTs with the jlpt-kanji-quiz skill: a chapter of 漢字マスター (the words
@@ -36,9 +37,12 @@ const kun = z
   .describe('Kun readings in hiragana, okurigana after a hyphen: ["おく-る"]. Empty when it has none.');
 const on = z.array(z.string().min(1)).describe('On readings in katakana: ["ゾウ", "ソウ"]. Empty when it has none.');
 
+const reading = z.string().regex(NO_KANJI).max(40);
+
 export const chapterWordSchema = z.strictObject({
   word: z.string().min(1).max(20).describe('The word as the book writes it: "贈答品", "贈る".'),
-  reading: z.string().regex(NO_KANJI).max(40).describe('Its reading in hiragana: "ぞうとうひん".'),
+  reading: reading.describe('Its reading in hiragana: "ぞうとうひん". Of two readings, the first: "きぞう".'),
+  otherReadings: z.array(reading).min(1).max(3).optional().describe('Its other readings, when the book gives more than one: ["きそう"].'),
   meaning: z.string().min(1).max(80).describe('A short English meaning: "gifts, given and received".'),
   rare: z.boolean().optional().describe("true for a word the book marks △ (less common)."),
 });
@@ -52,17 +56,20 @@ export const headwordSchema = z.strictObject({
   examples: z
     .array(
       z.strictObject({
+        word: z.string().min(1).max(20).describe('The word of `words` the sentence is for: "贈る".'),
         sentence: z
           .string()
           .min(1)
           .max(80)
-          .describe("A natural sentence with one of the kanji's words in 【 】, exactly once; a verb may be conjugated: \"友人の結婚祝いに、グラスを【贈った】。\"."),
+          .describe(
+            "A natural sentence with the word in 【 】, exactly once, conjugated as the sentence needs: \"友人の結婚祝いに、グラスを【贈った】。\". When the conjugation changes the kanji's reading (来る → 来た), the reading follows a ｜: 【来た｜きた】.",
+          ),
         meaning: z.string().min(1).max(200).describe("The sentence in English."),
       }),
     )
-    .max(5)
-    .optional()
-    .describe("Sentences the flashcards show with the kanji's words: 3, each new (not the book's), each on a different word."),
+    .min(1)
+    .max(12)
+    .describe("One sentence for each of its words, each new (not the book's). The flashcards show them, and the writing and reading test asks them."),
 });
 
 const chapterObject = z.strictObject({
@@ -96,7 +103,7 @@ export const kanjiChapterSchema = chapterObject
       "Rules the server also enforces:",
       "1. Every word contains its headword, and a word appears once in the chapter.",
       "2. Every kanji in a word is a headword of the chapter or is listed in otherKanji.",
-      "3. Every example sentence has one 【…】, around a word with its kanji.",
+      "3. Every word of a kanji has exactly one example sentence, and the sentence has one 【…】, which starts with the word up to its last kanji (贈る → 【贈った】).",
     ].join("\n"),
   });
 
@@ -175,9 +182,40 @@ export type KanjiQuestion = z.infer<typeof kanjiQuestionSchema>;
  */
 export function splitTarget(prompt: string): { before: string; word: string; after: string } {
   const [before = "", rest = ""] = prompt.split("【");
-  const [word = "", after = ""] = rest.split("】");
-  return { before, word, after };
+  const [target = "", after = ""] = rest.split("】");
+  // 【来た｜きた】 shows 来た; hiraganaOf reads the rest.
+  return { before, word: target.split("｜")[0]!, after };
 }
+
+/**
+ * The 【…】 part of a word's sentence in hiragana: its start, the word up to its last kanji (the stem), read as the
+ * word's reading says, then the rest as written. A part may give its reading after ｜, for a conjugation that changes the
+ * kanji's reading: 【来た｜きた】. null when the part doesn't start with the stem, or a kanji would be left.
+ *
+ * @example
+ * hiraganaOf("贈る", "おくる", "贈った"); // -> "おくった"
+ * hiraganaOf("気を配る", "きをくばる", "気を配って"); // -> "きをくばって"
+ */
+export function hiraganaOf(word: string, reading: string, target: string): string | null {
+  const [written = "", given] = target.split("｜");
+  const tail = word.match(/[^\p{Script=Han}]*$/u)![0];
+  const stem = word.slice(0, word.length - tail.length);
+  if (!written.startsWith(stem) || !reading.endsWith(toHiragana(tail))) return null;
+  const hiragana = given ?? reading.slice(0, reading.length - tail.length) + written.slice(stem.length);
+  return NO_KANJI.test(hiragana) ? hiragana : null;
+}
+
+/**
+ * A word as 書き writes it: each kanji a box, and the kana between them (and 々) printed.
+ *
+ * @example
+ * boxesOf("気を配って"); // -> [{ text: "気", box: true }, { text: "を", box: false }, { text: "配", box: true }, { text: "って", box: false }]
+ */
+export const boxesOf = (written: string): { text: string; box: boolean }[] =>
+  written
+    .split(/((?!々)\p{Script=Han})/u)
+    .filter(Boolean)
+    .map((text) => ({ text, box: kanjiOf(text).length > 0 }));
 
 // The checks take the shapes before refinement, so a schema's type doesn't depend on its own check.
 type RawChapter = z.infer<typeof chapterObject>;
@@ -198,15 +236,28 @@ function checkChapter(chapter: RawChapter, ctx: z.RefinementCtx) {
     ),
   );
   chapter.lessons.forEach((lesson, l) =>
-    lesson.kanji.forEach((headword, k) =>
-      headword.examples?.forEach(({ sentence }, e) => {
+    lesson.kanji.forEach((headword, k) => {
+      const path = ["lessons", l, "kanji", k];
+      const sentences = new Set<string>();
+      headword.examples.forEach(({ word, sentence }, e) => {
+        const listed = headword.words.find((each) => each.word === word);
+        if (!listed) return ctx.addIssue({ code: "custom", path: [...path, "examples", e, "word"], message: `"${word}" is not one of ${headword.char}'s words.` });
+        if (sentences.has(word)) ctx.addIssue({ code: "custom", path: [...path, "examples", e, "word"], message: `"${word}" has two sentences.` });
+        sentences.add(word);
         const targets = [...sentence.matchAll(TARGET)].map((match) => match[1]!);
-        if (targets.length !== 1 || !targets[0]!.includes(headword.char)) {
-          const path = ["lessons", l, "kanji", k, "examples", e, "sentence"];
-          ctx.addIssue({ code: "custom", path, message: `The sentence must contain one 【…】 around a word with ${headword.char}.` });
+        if (targets.length !== 1 || hiraganaOf(word, listed.reading, targets[0]!) === null) {
+          const stem = word.replace(/[^\p{Script=Han}]*$/u, "");
+          ctx.addIssue({
+            code: "custom",
+            path: [...path, "examples", e, "sentence"],
+            message: `The sentence must contain one 【…】 around ${word}, starting with ${stem} (or with its reading after ｜: 【${stem}…｜…】).`,
+          });
         }
-      }),
-    ),
+      });
+      headword.words.forEach(({ word }, w) => {
+        if (!sentences.has(word)) ctx.addIssue({ code: "custom", path: [...path, "words", w, "word"], message: `"${word}" has no example sentence.` });
+      });
+    }),
   );
 }
 

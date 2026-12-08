@@ -41,3 +41,11 @@ export const revalidateUnlessPicked =
  * clock(227); // -> "3:47"
  */
 export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+
+/**
+ * Katakana as hiragana; the rest stays as it is.
+ *
+ * @example
+ * toHiragana("カツ丼"); // -> "かつ丼"
+ */
+export const toHiragana = (text: string) => text.replace(/[ァ-ヶ]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60));

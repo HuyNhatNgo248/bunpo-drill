@@ -7,12 +7,13 @@ import type { Level } from "~/lib/payload";
 import { chapterTitle } from "~/lib/sections";
 import type { ChapterSummary } from "~/lib/views";
 import { LessonRow } from "./LessonRow";
+import { PracticeRow } from "./PracticeRow";
 import { QuizRow } from "./QuizRow";
 
 /**
  * A level's `chapters` (at least one) as topics, one at a time, like the weeks of the mock tests: the topics to pick
- * from, then the topic picked: its lessons in the book's order, then its quiz. The topic is in the address (`chapter`);
- * without one, or one that isn't there, it is the first with a word left to learn.
+ * from, then the topic picked: its lessons in the book's order, then its 書き・読み test and its quiz. The topic is in the
+ * address (`chapter`); without one, or one that isn't there, it is the first with a word left to learn.
  */
 export function ChapterList({ level, chapters }: { level: Level; chapters: ChapterSummary[] }) {
   const { t } = useLingui();
@@ -72,6 +73,7 @@ export function ChapterList({ level, chapters }: { level: Level; chapters: Chapt
             ))}
           </ul>
         </section>
+        <PracticeRow level={level} chapter={chapter} />
         {quiz && <QuizRow quiz={quiz} />}
       </section>
     </div>

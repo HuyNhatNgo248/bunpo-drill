@@ -52,11 +52,19 @@ Arguments: $ARGUMENTS
 ## 2. The chapter's notes
 
 Notes live in the level's notes folder (table above) as `第N章.md` (`第N課.md` for N5 and
-N4). This skill needs the full format: stroke counts, a meaning per word, three `例：`
-sentences per kanji and a 他の漢字 section. **If the file exists and has `例：` lines, don't
+N4). This skill needs the full format: stroke counts, a meaning per word, one `例（word）：`
+sentence per word and a 他の漢字 section. **If the file exists and has `例（` lines, don't
 open it yet**: step 3 converts it with a script, and step 4 reads only its word lines.
 
-Only if the file is missing, or is in the older format without them, follow step 3 of
+**If it has untagged `例：` lines instead** (the older format: three sentences per kanji), fill
+it in before step 3. Kanji by kanji, tag each existing sentence with the word in its 【…】
+(`例：` → `例（贈る）：`), then write a sentence for each word that has none, following step 3 of
+`../jlpt-kanji-quiz-terminal/SKILL.md` (its rules for the `例` lines). Keep the sentences that
+are there. Run `chapter.py` (step 3) after: it names any word still without its sentence.
+Then show the user the new sentences of the chapter in a few lines each, as they are new and
+the user should skim them.
+
+Only if the file is missing, or is in an older format without stroke counts or meanings, follow step 3 of
 `../jlpt-kanji-quiz-terminal/SKILL.md` (next to this skill) for the notes format and the
 rules for reading the scan, with the level in place of N2: example sentences at the level,
 using only kanji of the level or below. Read the chapter's pages and write or complete it.
@@ -70,8 +78,9 @@ Never send a word marked `⚠要確認`.
 
 **Never write the chapter JSON by hand.** `chapter.py` (next to this file) converts the notes
 into it (the contract is `chapter.schema.json`, generated from `app/lib/kanji-payload.ts`).
-It keeps the book's order, sets `rare` for △ words, takes the first of two readings, copies
-the `例：` lines as `examples` and drops words marked `⚠要確認`. From the app's folder
+It keeps the book's order, sets `rare` for △ words, keeps every reading after the first as `otherReadings`,
+copies each `例（word）：` line as that word's example and drops words marked `⚠要確認` with
+their sentences. From the app's folder
 (`~/Downloads/bunpo-drill`):
 
 ```sh
@@ -79,17 +88,18 @@ python3 .claude/skills/jlpt-kanji-quiz/chapter.py <level> "<notes folder>/第N�
   && bash .claude/skills/jlpt-kanji-quiz/post.sh chapter "$TMPDIR/kanji-chapter-<level>-<N>.json"
 ```
 
-If `chapter.py` names a line it can't read, or the server rejects the chapter (a word without
-its headword, a word twice, a kanji without readings, an example without one 【…】 around a
-word with its kanji), fix that line in the notes and run it again.
+If `chapter.py` names a line it can't read or a word without its sentence, or the server
+rejects the chapter (a word without its headword, a word twice, a kanji without readings, a
+sentence without one 【…】 that starts with its word up to the last kanji), fix that line in
+the notes and run it again.
 
 Sending a chapter again replaces its words and keeps their learned marks, so resend it
 whenever the notes change.
 
 ## 4. Write the questions
 
-Read the chapter's words without the `例：` lines, which are half the file and may not be
-reused: `grep -v '例：' "<notes folder>/第N章.md"`.
+Read the chapter's words without the `例` lines, which are most of the file and may not be
+reused: `grep -v '^  - 例' "<notes folder>/第N章.md"`.
 
 Read the level's format file once per request, not once per chapter. `../jlpt-kanji-quiz-terminal/kanji-format.md` is N2's,
 from the official sample. For another level, read `kanji-format-<level>.md` next to it; if
@@ -115,7 +125,7 @@ Then:
 - **表記** (`kanji-writing`, not at N1): a natural sentence with one chapter word in 【 】, written in
   hiragana. 4 spellings, each with kanji: the right one and same-sound or same-shape swaps.
 - Write every sentence new: never the book's example phrases, not even with a word swapped,
-  nor the notes' `例：` sentences, which the flashcards show.
+  nor the notes' `例` sentences, which the flashcards show and the 書き・読み test asks.
 - Words at the test's level; skip △ words unless the chapter runs short. Outside 【 】, use
   only kanji at the level or below. Spread the questions over the
   chapter's lessons, and test each word once per test.
