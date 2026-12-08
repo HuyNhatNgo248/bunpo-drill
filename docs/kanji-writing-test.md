@@ -263,6 +263,41 @@ little. "Messy" means more of all that, plus wobble and strokes that start or st
 
 **What this doesn't tell:** how my own finger writing compares with the generated writing. That's step 3.
 
+## Our own recognizer (2026-12-08)
+
+On the real app, KanjiCanvas read my writing badly. It compares strokes, in order, with one drawing per kanji, so
+stroke order and joined strokes throw it off (57% and 70% in the research above). It's replaced by a small image
+recognizer of our own: it reads the shape of what I wrote, so order and joins don't matter.
+
+- **Data:** [ETL9B](https://etlcdb.db.aist.go.jp/) (200 people's handwriting) was the plan, but its site didn't
+  answer from any network on 2026-12-08. So the data is generated: [KanjiVG](https://kanjivg.tagaini.net/)'s
+  strokes for each kanji (CC BY-SA 3.0, credited on the 書き page), redrawn 120 times the way a finger writes them
+  (shaky, shifted, uneven width, ends cut short or run on, now and then two strokes joined), plus the Mac's
+  Japanese fonts: 教科書体, Tsukushi Maru, Hiragino, Yu, Toppan, Osaka. ETL9B can be added later with `etl.py`.
+- **Characters:** 2,207: all jōyō kanji and every kanji in the notes (丼 included).
+- **Held out:** the Klee font, the one most like handwriting, to measure on a style training never saw.
+- **Model:** 6 convolution layers on a 48x48 image of the box, 3.9M parameters, about 78M multiply-adds. Each
+  box is scaled to fill the image and centred, the same way in training and in the app, so writing size and place
+  don't matter. Training also bends, stretches, thickens and thins each sample.
+- **Training:** on this Mac's CPU, about half an hour an epoch, 10 epochs. No cost.
+- **In the app:** `app/lib/kanji-model/`: int8 weights (`model.bin`, about 4 MB, fetched when a 書き test
+  starts) and `net.ts`, which draws the strokes and runs the model in plain JS, no library. A dot-product layout
+  runs it in 130 ms per kanji on this Mac (a naive loop took 327 ms), so 100–200 ms on a phone. Its tests compare
+  it with `golden.json`, which `export.py` writes: the Python model's best 5 for a few images, and an image the
+  Python side drew, so the app draws exactly what training drew. Only the first guess counts, as before.
+- **Code:** `scripts/kanji-model/`: `synth.py` makes the data, `etl.py` reads ETL9B if it's ever available,
+  `train.py` trains, and `export.py` writes the app's files and checks that the int8 model reads like the trained
+  one. The Python 3.12 + PyTorch 2.2.2 venv, KanjiVG, the data and the checkpoints are in `~/kanji-model`.
+
+Steps:
+
+- [x] Generate the data and train (`caffeinate -i`; a stopped run carries on from its last epoch). 348,703
+  drawings, 10 epochs of about 32 minutes; Klee, the font held out, is read 100% right from epoch 4.
+- [x] Export to `app/lib/kanji-model/` (3.5 MB). Measure on KanjiCanvas's reference drawings, which a person drew and
+  training never saw: 99.5% right first of 2,207, 99.6% of the 1,139 kanji in the notes. The misses are look-alikes
+  (社→祉, 肝→肢, 液→涼, 衛→街, 析→林).
+- [ ] Try it on the Galaxy, with a finger and the S Pen.
+
 ## Open questions
 
 - Should 書き test the okurigana too? That needs boxes for kana as well, and a check that KanjiCanvas

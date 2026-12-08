@@ -131,12 +131,12 @@ function Test({
           />
         )}
         {test.direction === "write" && (
-          // KanjiCanvas's license asks for a link back.
+          // The recognizer learned from KanjiVG's strokes, whose license (CC BY-SA 3.0) asks for credit.
           <p className="text-center text-xs text-muted-foreground">
             <Trans>
-              Handwriting read by{" "}
-              <a href="https://github.com/asdfjkl/kanjicanvas" target="_blank" rel="noreferrer">
-                KanjiCanvas
+              Handwriting recognizer trained on{" "}
+              <a href="https://kanjivg.tagaini.net/" target="_blank" rel="noreferrer">
+                KanjiVG
               </a>
             </Trans>
           </p>

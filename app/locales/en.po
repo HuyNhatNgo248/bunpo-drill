@@ -719,8 +719,8 @@ msgid "Grammar, kanji and reading practice"
 msgstr "Grammar, kanji and reading practice"
 
 #: app/components/practice/index.tsx:136
-msgid "Handwriting read by <0>KanjiCanvas</0>"
-msgstr "Handwriting read by <0>KanjiCanvas</0>"
+msgid "Handwriting recognizer trained on <0>KanjiVG</0>"
+msgstr "Handwriting recognizer trained on <0>KanjiVG</0>"
 
 #: app/components/login/index.tsx:36
 msgid "Have an account? <0>Sign in</0>"

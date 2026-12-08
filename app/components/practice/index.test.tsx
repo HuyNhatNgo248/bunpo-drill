@@ -1,11 +1,11 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildChapterWord, buildHeadword, buildKanjiChapter, buildLesson } from "#mocks/factories/kanji";
 import { buildPracticeView } from "#mocks/factories/views";
 import { recordingAction } from "#tests/helpers/actions";
 import { renderRoute } from "#tests/helpers/render";
-import patterns from "~/lib/kanji-canvas/ref-patterns.json";
 import { toPractice } from "~/lib/kanji-views.server";
 import type { PracticeDirection } from "~/lib/views";
 import { Practice } from ".";
@@ -81,7 +81,7 @@ describe("Practice", () => {
   });
 
   it("gives 書き a box per kanji with the kana printed between them, and checks only once every box is written", async () => {
-    vi.stubGlobal("fetch", async () => ({ json: async () => patterns }));
+    vi.stubGlobal("fetch", async () => new Response(readFileSync("app/lib/kanji-model/model.bin")));
     renderTest("write");
 
     expect(await screen.findByText("しょうたいじょう")).toBeInTheDocument();
