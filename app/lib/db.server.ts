@@ -1,7 +1,8 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { createClient, type Client } from "@libsql/client";
-import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
+import type { Client } from "@libsql/client";
+import type { LibSQLDatabase } from "drizzle-orm/libsql";
+import { drizzle } from "drizzle-orm/libsql/web";
 import type { BatchItem, BatchResponse } from "drizzle-orm/batch";
 import "./env.server.ts";
 
@@ -163,6 +164,8 @@ async function connect() {
     mkdirSync(dir, { recursive: true });
     url = `file:${path.join(dir, "bunpo.db")}`;
   }
+  // Turso goes through the web client: the default one loads libSQL's native module, which Vercel's function bundle lacks.
+  const { createClient } = url.startsWith("file:") ? await import("@libsql/client") : await import("@libsql/client/web");
   const client = createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN });
   await client.batch(Object.values(SCHEMA), "write");
   await migrate(client);
